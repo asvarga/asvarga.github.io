@@ -1,0 +1,269 @@
+/* Space Race: a dark, standalone page. Racer colors come from data.json. */
+
+:root {
+  --bg: #05070f;
+  --panel: rgb(18 24 44 / 72%);
+  --line: rgb(140 160 220 / 22%);
+  --fg: #e8ecf8;
+  --dim: #8d97b5;
+  --accent: #ffd36e;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: max(14px, env(safe-area-inset-top)) 16px 2rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0.2rem 0 0.3rem;
+  font-size: 2rem;
+  letter-spacing: 0.02em;
+}
+
+h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+}
+
+.lede {
+  margin: 0 0 0.2rem;
+  font-size: 1.1rem;
+  max-width: 50rem;
+}
+
+.dim {
+  color: var(--dim);
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.crumbs {
+  margin: 0;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-top: 1rem;
+  backdrop-filter: blur(4px);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 0 1rem;
+}
+
+@media (width < 760px) {
+  .cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The track */
+
+#track {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#track .stage-line {
+  stroke: var(--line);
+  stroke-dasharray: 3 5;
+}
+
+#track .stage-label {
+  fill: var(--dim);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+#track .lane {
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+#track .progress {
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+#track .pin {
+  cursor: pointer;
+}
+
+#track .pin:hover circle,
+#track .pin.selected circle {
+  stroke: var(--fg);
+  stroke-width: 2;
+}
+
+#track .pin.planned circle {
+  fill: var(--bg);
+  stroke-dasharray: 2 2;
+}
+
+#track .racer-mark {
+  font-size: 22px;
+  dominant-baseline: central;
+  text-anchor: middle;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  margin-right: 0.35em;
+  vertical-align: -0.05em;
+}
+
+/* Timeline */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.filters button {
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid var(--racer, var(--line));
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  cursor: pointer;
+}
+
+.filters button[aria-pressed="false"] {
+  opacity: 0.4;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 26rem;
+  overflow: auto;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 0.6rem;
+  padding: 0.4rem 0.5rem;
+  border-left: 3px solid var(--racer);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.timeline li + li {
+  margin-top: 0.3rem;
+}
+
+.timeline li:hover,
+.timeline li.selected {
+  background: rgb(255 255 255 / 6%);
+}
+
+.timeline li.planned {
+  border-left-style: dashed;
+  color: var(--dim);
+}
+
+.timeline time {
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+  font-size: 0.85rem;
+}
+
+.timeline .today {
+  border-left-color: var(--accent);
+  color: var(--accent);
+  cursor: default;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.status {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+
+.foot {
+  margin-top: 1.2rem;
+  max-width: 50rem;
+}
+
+/* Sources */
+
+.sources {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+}
+
+.sources li + li {
+  margin-top: 0.25rem;
+}
+
+.timeline a.small {
+  font-size: 0.8rem;
+}
+
+#sources summary {
+  cursor: pointer;
+}
+
+#sources summary h2 {
+  display: inline;
+}

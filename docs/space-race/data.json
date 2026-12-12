@@ -1,0 +1,109 @@
+{
+  "updated": "2026-12-12",
+  "headline": "PLACEHOLDER: one line on where the race stands right now.",
+  "goal": "PLACEHOLDER: the finish line, e.g. the first crewed landing",
+  "stages": [
+    {
+      "id": "launch",
+      "label": "Heavy launch"
+    },
+    {
+      "id": "orbit",
+      "label": "Crewed orbit"
+    },
+    {
+      "id": "flyby",
+      "label": "Crewed flyby"
+    },
+    {
+      "id": "lander",
+      "label": "Lander test"
+    },
+    {
+      "id": "landing",
+      "label": "Crewed landing"
+    }
+  ],
+  "racers": [
+    {
+      "id": "a",
+      "name": "Racer A",
+      "emoji": "🚀",
+      "color": "#5ea8ff",
+      "summary": "PLACEHOLDER",
+      "sources": [
+        {
+          "title": "PLACEHOLDER official program page",
+          "publisher": "PLACEHOLDER publisher",
+          "url": "https://example.com/",
+          "date": "2026-01-01"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "name": "Racer B",
+      "emoji": "🛰️",
+      "color": "#ff6b5e",
+      "summary": "PLACEHOLDER",
+      "sources": [
+        {
+          "title": "PLACEHOLDER official program page",
+          "publisher": "PLACEHOLDER publisher",
+          "url": "https://example.com/",
+          "date": "2026-01-01"
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "date": "2025-01-01",
+      "racer": "a",
+      "stage": "launch",
+      "status": "done",
+      "title": "PLACEHOLDER milestone",
+      "detail": "Sample entry: replace with real content.",
+      "sources": [
+        {
+          "title": "PLACEHOLDER article title",
+          "publisher": "PLACEHOLDER publisher",
+          "url": "https://example.com/",
+          "date": "2026-01-01"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-01",
+      "racer": "b",
+      "stage": "orbit",
+      "status": "done",
+      "title": "PLACEHOLDER milestone",
+      "detail": "Sample entry: replace with real content.",
+      "sources": [
+        {
+          "title": "PLACEHOLDER article title",
+          "publisher": "PLACEHOLDER publisher",
+          "url": "https://example.com/",
+          "date": "2026-01-01"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-01",
+      "racer": "a",
+      "stage": "flyby",
+      "status": "planned",
+      "title": "PLACEHOLDER upcoming milestone",
+      "detail": "Planned entries draw as hollow markers ahead of the racer.",
+      "sources": [
+        {
+          "title": "PLACEHOLDER article title",
+          "publisher": "PLACEHOLDER publisher",
+          "url": "https://example.com/",
+          "date": "2026-01-01"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Space Race · Alexander Varga</title>
+    <meta name="description" content="Where the current space race stands: every contender's progress from launch pad to landing, updated after each major milestone." />
+    <!-- Stub: drop noindex (and add a home-page card) once the real content is in. -->
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://asvarga.com/space-race/" />
+    <link rel="icon" href="/files/triangle-wave.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <main>
+      <header>
+        <p class="crumbs"><a href="/">← Home</a></p>
+        <h1>Space Race</h1>
+        <p id="headline" class="lede"></p>
+        <p class="dim small">Updated <time id="updated"></time> · Goal: <span id="goal"></span></p>
+      </header>
+
+      <section class="card track-card" aria-label="Progress toward the goal">
+        <svg id="track" role="img" aria-label="Each racer's progress from Earth to the goal"></svg>
+        <ul id="legend" class="legend"></ul>
+      </section>
+
+      <div class="cols">
+        <section class="card">
+          <h2>Milestones</h2>
+          <div id="filters" class="filters" role="group" aria-label="Show racers"></div>
+          <ol id="timeline" class="timeline"></ol>
+        </section>
+        <section class="card" id="detail" aria-live="polite">
+          <h2>Details</h2>
+          <p class="dim">Pick a milestone on the track or in the list.</p>
+        </section>
+      </div>
+
+      <details class="card" id="sources">
+        <summary><h2>Sources <span id="source-count" class="dim"></span></h2></summary>
+        <div id="all-sources"></div>
+      </details>
+
+      <p class="dim small foot">
+        All information here comes from public sources: space agencies' and launch providers' own
+        announcements and mission pages, and news reporting. Every milestone links to the articles it's
+        drawn from, and every source is listed above. This is an unofficial summary, not affiliated with
+        any agency or company on it.
+      </p>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
