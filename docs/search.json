@@ -237,6 +237,18 @@
    "text": "Solve puzzles like Sudoku, Akari and graph coloring by reduction to SAT, then watch the solver’s discoveries projected back into the puzzle, with the CDCL search steppable one event at a time. Runs in your browser via WebAssembly."
   },
   {
+   "url": "https://asvarga.com/space-race/",
+   "kind": "project",
+   "title": "Space Race",
+   "date": null,
+   "tags": [
+    "space",
+    "pretty"
+   ],
+   "summary": "Where the current space race stands: every contender's progress from launch pad to landing, updated after each major milestone, with links to the public sources.",
+   "text": "Where the current space race stands: every contender's progress from launch pad to landing, updated after each major milestone, with links to the public sources."
+  },
+  {
    "url": "https://asvarga.com/splotch/",
    "kind": "project",
    "title": "Paint Splotch Shadertoy",
