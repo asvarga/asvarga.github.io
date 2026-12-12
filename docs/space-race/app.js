@@ -279,6 +279,13 @@ function show(id, { focus = false, scroll = false } = {}) {
   if (scroll && $(".tabs").getBoundingClientRect().top < 0) $(".tabs").scrollIntoView();
 }
 
+// Keep the address in step with the tab, where the frame allows it.
+function setHash(id, push) {
+  try {
+    history[push ? "pushState" : "replaceState"](null, "", `#${id}`);
+  } catch {}
+}
+
 // #<tab> opens a tab; #src-N opens Sources at entry N.
 function route() {
   const hash = decodeURIComponent(location.hash.slice(1));
@@ -294,7 +301,7 @@ document.addEventListener("click", (e) => {
   const id = a.getAttribute("href").slice(1);
   if (!panels.has(id)) return;
   e.preventDefault();
-  if (location.hash !== `#${id}`) history.pushState(null, "", `#${id}`);
+  if (location.hash !== `#${id}`) setHash(id, true);
   show(id, { scroll: true });
 });
 
@@ -305,7 +312,7 @@ $(".tabs").addEventListener("keydown", (e) => {
   if (j == null) return;
   e.preventDefault();
   const t = tabs[(j + tabs.length) % tabs.length];
-  history.replaceState(null, "", t.getAttribute("href"));
+  setHash(nameOf(t), false);
   show(nameOf(t), { focus: true });
 });
 
