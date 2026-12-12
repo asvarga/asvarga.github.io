@@ -1,246 +1,314 @@
-// Space Race: renders data.json. To update after a milestone, edit only
-// data.json: add a milestone (or flip a "planned" one to "done"), bump
-// "updated", and maybe the "headline". Nothing here needs to change.
+// Space Race 2027. The words live in index.html; what changes often lives in
+// data.json, so most updates are a data.json edit:
 //
-// data.json shape:
-//   updated     "YYYY-MM-DD"
-//   headline    one line on where things stand
-//   goal        the finish line, in words
-//   stages      [{id, label}] in order, Earth to goal
-//   racers      [{id, name, emoji, color, summary, sources}]
-//   milestones  [{date, racer, stage, status: done|planned|slipped, title, detail, sources}]
-//   sources     [{title, publisher, url, date}]: first one is the primary
+//   updated     "YYYY-MM-DD", shown at the top
+//   categories  [{id, label, color}]: news topics, in filter order. Add one
+//               (say "pop culture") and give items that cat.
+//   news        [{date, when?, cat, camp: us|cn|mid, title, text, src}]
+//               date is "YYYY-MM-DD", "YYYY-MM" or "YYYY"; when overrides how
+//               it's shown ("1–10 Apr 2026"). Newest first on the page.
+//               link: optional, the URL (one of its claims' sources) that the
+//               item's Read link opens; otherwise the first source.
+//   years       the timeline: [{id, label, us, cn, ot}], each lane a list of
+//               {s: done|slipped|target|none, t, key?, src}
+//   claims      {id: {label, sources: [{title, publisher, url, date}], note}}
 //
-// Everything on the page comes from public sources, and every claim should
-// link to them: give each milestone at least one source (the agency's or
-// company's own announcement first, then reporting), and each racer its
-// official program pages. The page lists them per milestone and all together
-// at the bottom.
+// Everything on the page comes from public sources. Any claim in index.html
+// cites one with <a class="cite" data-cite="id"></a>, and news items and
+// timeline entries with "src": [ids]. Each id must be in claims with at least
+// one source (the agency's or company's own page first, then reporting); the
+// page numbers them in order of first appearance, links each number straight
+// to the first source, and lists them all on the Sources tab. A cite whose
+// claim has no sources yet stays hidden.
 
-const SVG = "http://www.w3.org/2000/svg";
-const $ = (id) => document.getElementById(id);
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-function el(tag, attrs = {}, text) {
-  const ns = ["svg", "g", "circle", "line", "path", "text", "title"].includes(tag);
-  const node = ns ? document.createElementNS(SVG, tag) : document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-  if (text != null) node.textContent = text;
-  return node;
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "style") el.style.cssText = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  el.append(...kids.flat().filter((k) => k != null && k !== false));
+  return el;
 }
 
-const fmt = (iso) =>
-  new Date(iso + "T00:00:00").toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function fmtDate(iso, long = false) {
+  if (!iso) return "";
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!m) return String(y);
+  const mon = long ? new Date(y, m - 1).toLocaleString("en-GB", { month: "long" }) : MONTHS[m - 1];
+  return d ? `${d} ${mon} ${y}` : `${mon} ${y}`;
+}
 
 const data = await (await fetch("data.json", { cache: "no-cache" })).json();
-const racers = new Map(data.racers.map((r) => [r.id, r]));
-const stageIndex = new Map(data.stages.map((s, i) => [s.id, i]));
-const milestones = data.milestones
-  .map((m, i) => ({ ...m, i }))
-  .sort((a, b) => a.date.localeCompare(b.date));
-const shown = new Set(data.racers.map((r) => r.id));
-let selected = Number(location.hash.match(/^#m(\d+)$/)?.[1] ?? NaN);
+const claims = data.claims ?? {};
+const has = (id) => claims[id]?.sources?.length > 0;
 
-$("headline").textContent = data.headline;
-$("updated").textContent = fmt(data.updated);
-$("updated").dateTime = data.updated;
-$("goal").textContent = data.goal;
+// ---------- Citations
 
-// ---- The track: Earth on the left, the goal on the right, one lane per racer.
-
-const W = 1000, LANE = 56, TOP = 34;
-const H = TOP + LANE * data.racers.length + 10;
-const X0 = 70, X1 = W - 70;
-const stageX = (i) => X0 + ((X1 - X0) * (i + 1)) / (data.stages.length + 1);
-const laneY = (r) => TOP + LANE * (data.racers.indexOf(r) + 0.5);
-
-function drawTrack() {
-  const svg = $("track");
-  svg.replaceChildren();
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-
-  // Earth and goal
-  svg.append(el("circle", { cx: 18, cy: H / 2, r: 34, fill: "#2f6fd6", opacity: 0.85 }));
-  svg.append(el("circle", { cx: W - 18, cy: H / 2, r: 26, fill: "#c9c9c2", opacity: 0.85 }));
-
-  data.stages.forEach((s, i) => {
-    const x = stageX(i);
-    svg.append(el("line", { class: "stage-line", x1: x, x2: x, y1: TOP - 8, y2: H - 6 }));
-    svg.append(el("text", { class: "stage-label", x, y: TOP - 14 }, s.label));
-  });
-
-  for (const r of data.racers) {
-    const y = laneY(r);
-    const mine = milestones.filter((m) => m.racer === r.id && stageIndex.has(m.stage));
-    const reached = Math.max(-1, ...mine.filter((m) => m.status === "done").map((m) => stageIndex.get(m.stage)));
-    const g = el("g", { opacity: shown.has(r.id) ? 1 : 0.15 });
-    g.append(el("line", { class: "lane", x1: X0 - 20, x2: X1, y1: y, y2: y }));
-    if (reached >= 0) {
-      g.append(el("line", { class: "progress", x1: X0 - 20, x2: stageX(reached), y1: y, y2: y, stroke: r.color }));
-    }
-    // Several milestones at one stage fan out a little.
-    const perStage = new Map();
-    for (const m of mine) {
-      const k = perStage.get(m.stage) ?? 0;
-      perStage.set(m.stage, k + 1);
-      const pin = el("g", { class: `pin ${m.status}${m.i === selected ? " selected" : ""}`, tabindex: 0 });
-      pin.append(el("circle", { cx: stageX(stageIndex.get(m.stage)) + k * 12, cy: y, r: 7, fill: r.color, stroke: r.color }));
-      pin.append(el("title", {}, `${fmt(m.date)}: ${m.title}`));
-      pin.addEventListener("click", () => select(m.i));
-      pin.addEventListener("keydown", (e) => e.key === "Enter" && select(m.i));
-      g.append(pin);
-    }
-    g.append(el("text", { class: "racer-mark", x: reached >= 0 ? stageX(reached) : X0 - 20, y: y - 20 }, r.emoji));
-    svg.append(g);
-  }
-}
-
-function drawLegend() {
-  $("legend").replaceChildren(
-    ...data.racers.map((r) => {
-      const li = el("li");
-      li.append(el("span", { class: "swatch", style: `background:${r.color}` }), r.name);
-      for (const src of r.sources ?? []) li.append(" ", sourceLink({ ...src, title: src.publisher || "Program" }));
-      return li;
-    })
-  );
-}
-
-// ---- Sources
-
-function sourceLink(src) {
-  const a = el("a", { href: src.url, target: "_blank", rel: "noopener" }, src.title || src.url);
-  a.append(el("span", { "aria-label": "(external)" }, " ↗"));
+const order = []; // claim ids in order of first appearance
+const number = new Map();
+function cite(id) {
+  const a = h("a", { class: "cite", "data-cite": id });
+  fill(a);
   return a;
 }
-
-function sourceList(sources = []) {
-  if (!sources.length) return el("p", { class: "dim small" }, "Source to come.");
-  const ul = el("ul", { class: "sources" });
-  for (const src of sources) {
-    const li = el("li");
-    li.append(sourceLink(src));
-    const by = [src.publisher, src.date && fmt(src.date)].filter(Boolean).join(", ");
-    if (by) li.append(el("span", { class: "dim" }, ` · ${by}`));
-    ul.append(li);
+function fill(a) {
+  const id = a.dataset.cite;
+  if (!has(id)) return;
+  if (!number.has(id)) {
+    order.push(id);
+    number.set(id, order.length);
   }
-  return ul;
+  const n = number.get(id);
+  const [first] = claims[id].sources;
+  a.textContent = n;
+  a.href = first.url;
+  a.target = "_blank";
+  a.rel = "noopener";
+  const more = claims[id].sources.length > 1 ? ` (+${claims[id].sources.length - 1} more on the Sources tab)` : "";
+  a.title = `${first.publisher ? first.publisher + ": " : ""}${first.title}${more}`;
+  a.setAttribute("aria-label", `Source ${n}: ${a.title}`);
 }
 
-// Every source on the page, deduplicated by URL, newest first.
-function drawAllSources() {
-  const all = new Map();
-  for (const x of [...data.racers, ...milestones]) for (const src of x.sources ?? []) all.set(src.url, src);
-  const list = [...all.values()].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
-  $("all-sources").replaceChildren(sourceList(list));
-  $("source-count").textContent = `(${list.length})`;
+// ---------- Static bits drawn from attributes
+
+for (const el of $$(".steps")) {
+  for (let i = 0; i < 4; i++) el.append(h("span", { class: i < +el.dataset.steps ? "sg on" : "sg" }));
 }
+for (const el of $$(".waffle")) {
+  for (let i = 0; i < +el.dataset.total; i++) el.append(h("span", { class: i < +el.dataset.on ? "on" : "" }));
+}
+for (const el of $$("[data-tankers]")) {
+  for (let i = 0; i < +el.dataset.tankers; i++) el.append(h("span", { class: "rk us-dash" }));
+}
+$("#updated").textContent = $("#compiled").textContent = fmtDate(data.updated, true);
+$("#updated").dateTime = data.updated;
 
-// ---- Filters and timeline
+// Number the page's own citations first, in reading order across the tabs.
+$$(".cite").forEach(fill);
 
-function drawFilters() {
-  $("filters").replaceChildren(
-    ...data.racers.map((r) => {
-      const b = el("button", { "aria-pressed": shown.has(r.id), style: `--racer:${r.color}` }, `${r.emoji} ${r.name}`);
-      b.addEventListener("click", () => {
-        shown.has(r.id) ? shown.delete(r.id) : shown.add(r.id);
-        render();
-      });
-      return b;
-    })
+// ---------- News
+
+const cats = new Map(data.categories.map((c) => [c.id, c]));
+const news = [...data.news].sort((a, b) => b.date.localeCompare(a.date));
+const CAMP = { us: "var(--us)", cn: "var(--cn)", mid: "var(--grey)" };
+
+function newsItem(n) {
+  const c = cats.get(n.cat);
+  const src = (n.src ?? []).filter(has);
+  // "link" picks which of the claims' articles the item's Read link opens.
+  const all = src.flatMap((id) => claims[id].sources);
+  const first = all.find((s) => s.url === n.link) ?? all[0];
+  return h(
+    "li",
+    { class: "news", style: `--camp:${CAMP[n.camp] ?? "var(--grey)"}` },
+    h("time", { datetime: n.date }, n.when ?? fmtDate(n.date)),
+    h(
+      "div",
+      { class: "body" },
+      h("h3", { class: "title" }, n.title, src.map(cite)),
+      n.text ? h("p", { class: "p" }, n.text) : null,
+      h(
+        "div",
+        { class: "meta" },
+        c ? h("span", { class: "topic", style: `--tc:${c.color}` }, c.label) : null,
+        first
+          ? h("a", { class: "read", href: first.url, target: "_blank", rel: "noopener" }, `${first.publisher || "Source"} ↗`)
+          : null
+      )
+    )
   );
 }
 
-function drawTimeline() {
-  const today = new Date().toISOString().slice(0, 10);
-  const items = [];
-  let markedToday = false;
-  for (const m of milestones) {
-    if (!shown.has(m.racer)) continue;
-    if (!markedToday && m.date > today) {
-      items.push(el("li", { class: "today", style: "--racer:var(--accent)" }, "▸ Today"));
-      markedToday = true;
-    }
-    const r = racers.get(m.racer);
-    const li = el("li", { class: `${m.status}${m.i === selected ? " selected" : ""}`, style: `--racer:${r?.color}` });
-    li.append(el("time", { datetime: m.date }, fmt(m.date)));
-    const body = el("div");
-    body.append(el("div", {}, `${r?.emoji ?? ""} ${m.title}`));
-    if (m.status !== "done") body.append(el("div", { class: "status" }, m.status));
-    const primary = m.sources?.[0];
-    if (primary) {
-      const a = sourceLink({ ...primary, title: primary.publisher || "Source" });
-      a.classList.add("small");
-      a.addEventListener("click", (e) => e.stopPropagation());
-      body.append(a);
-    }
-    li.append(body);
-    li.addEventListener("click", () => select(m.i));
-    items.push(li);
+let topic = "all";
+function drawNews() {
+  const counts = new Map();
+  for (const n of news) counts.set(n.cat, (counts.get(n.cat) ?? 0) + 1);
+  const chips = [{ id: "all", label: "All", color: "#6B7488" }, ...data.categories.filter((c) => counts.get(c.id))];
+  $("#cats").replaceChildren(
+    ...chips.map((c) =>
+      h(
+        "button",
+        { "aria-pressed": String(c.id === topic), onclick: () => ((topic = c.id), drawNews()) },
+        h("span", { class: "dot", style: `background:${c.color}` }),
+        c.label,
+        h("span", { class: "count" }, c.id === "all" ? news.length : counts.get(c.id))
+      )
+    )
+  );
+  const shown = news.filter((n) => topic === "all" || n.cat === topic);
+  $("#news-list").replaceChildren(...(shown.length ? shown.map(newsItem) : [h("li", { class: "empty" }, "Nothing here yet.")]));
+}
+drawNews();
+$("#latest").replaceChildren(...news.slice(0, 4).map(newsItem));
+
+// ---------- Timeline
+
+const TAG = { done: "DONE", slipped: "SLIPPED", target: "TARGET", none: "NONE" };
+const DOT = { us: "var(--us)", cn: "var(--cn)", ot: "var(--grey)" };
+let year = data.years.find((y) => y.id === String(new Date().getFullYear() + 1))?.id ?? data.years[0].id;
+
+function drawYears() {
+  $("#years").replaceChildren(
+    ...data.years.map((y) =>
+      h(
+        "button",
+        { "aria-pressed": String(y.id === year), onclick: () => ((year = y.id), drawYears()) },
+        h("span", { class: "y" }, y.label),
+        h(
+          "span",
+          { class: "dots", "aria-hidden": "true" },
+          ["us", "cn", "ot"].flatMap((k) => y[k].filter((e) => e.s !== "none").map(() => h("span", { style: `background:${DOT[k]}` })))
+        )
+      )
+    )
+  );
+  const sel = data.years.find((y) => y.id === year);
+  $$(".sel-label").forEach((el) => (el.textContent = sel.label));
+  for (const k of ["us", "cn", "ot"]) {
+    const list = sel[k].length ? sel[k] : [{ s: "none", t: "No dated milestones" }];
+    $(`#lane-${k}`).replaceChildren(
+      ...list.map((e) =>
+        h(
+          "div",
+          { class: "ev" },
+          h("span", { class: `tg ${e.s}` }, TAG[e.s]),
+          h("span", { class: e.key ? "key-ev" : null }, e.t, (e.src ?? []).map(cite))
+        )
+      )
+    );
   }
-  $("timeline").replaceChildren(...items);
+}
+// Number the timeline's citations in year order, not in whichever year opens first.
+for (const y of data.years) for (const k of ["us", "cn", "ot"]) for (const e of y[k]) (e.src ?? []).forEach((id) => fill(h("a", { "data-cite": id })));
+drawYears();
+
+// ---------- Map: highlight a camp
+
+$("#camps").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const camp = b.dataset.camp;
+  $$("#camps button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  $$(".map [data-camp]").forEach((g) => {
+    const c = g.dataset.camp;
+    g.classList.toggle("dim", camp !== "all" && c !== camp && c !== "B");
+  });
+});
+
+// ---------- Sources
+
+$("#biblio").replaceChildren(
+  ...order.map((id, i) => {
+    const c = claims[id];
+    return h(
+      "li",
+      { id: `src-${i + 1}` },
+      h("span", { class: "n" }, i + 1),
+      h("span", { class: "claim" }, c.label ?? id),
+      h(
+        "ul",
+        {},
+        c.sources.map((s) =>
+          h(
+            "li",
+            {},
+            h("a", { href: s.url, target: "_blank", rel: "noopener" }, s.title || s.url, " ↗"),
+            h("span", { class: "by" }, " · " + [s.publisher, s.date && fmtDate(s.date)].filter(Boolean).join(", "))
+          )
+        )
+      ),
+      c.note ? h("span", { class: "note" }, c.note) : null
+    );
+  })
+);
+
+// ---------- Count up the headline numbers, once
+
+let counted = false;
+function countUp() {
+  if (counted || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  counted = true;
+  const els = $$(".num[data-count]");
+  const t0 = performance.now();
+  const step = (t) => {
+    const p = Math.min(1, (t - t0) / 1200);
+    const e = 1 - Math.pow(1 - p, 3);
+    for (const el of els) el.textContent = Math.round(+el.dataset.count * e) + (el.dataset.suffix ?? "");
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
-function drawDetail() {
-  const m = milestones.find((m) => m.i === selected);
-  if (!m) return;
-  const r = racers.get(m.racer);
-  const stage = data.stages[stageIndex.get(m.stage)];
-  const box = $("detail");
-  box.replaceChildren(el("h2", {}, m.title));
-  box.append(el("p", { class: "dim small" }, [fmt(m.date), r?.name, stage?.label, m.status].filter(Boolean).join(" · ")));
-  if (m.detail) box.append(el("p", {}, m.detail));
-  box.append(sourceList(m.sources));
-}
+// ---------- Tabs
 
-function select(i) {
-  selected = i;
-  history.replaceState(null, "", `#m${i}`);
-  render();
-}
+const tabs = $$('[role="tab"]');
+// Tabs are addressed by #name; their panels are #panel-name, so the browser
+// never jumps to a panel on its own.
+const nameOf = (t) => t.getAttribute("href").slice(1);
+const panels = new Map(tabs.map((t) => [nameOf(t), $(`#${t.getAttribute("aria-controls")}`)]));
 
-function render() {
-  drawTrack();
-  drawFilters();
-  drawTimeline();
-  drawDetail();
-}
-
-drawLegend();
-drawAllSources();
-render();
-
-// ---- Starfield
-
-const canvas = $("stars");
-const ctx = canvas.getContext("2d");
-let stars = [];
-
-function resize() {
-  const dpr = devicePixelRatio || 1;
-  canvas.width = innerWidth * dpr;
-  canvas.height = innerHeight * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  stars = Array.from({ length: Math.round((innerWidth * innerHeight) / 2500) }, () => ({
-    x: Math.random() * innerWidth,
-    y: Math.random() * innerHeight,
-    r: Math.random() * 1.2 + 0.2,
-    p: Math.random() * Math.PI * 2,
-  }));
-}
-
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-function twinkle(t) {
-  ctx.clearRect(0, 0, innerWidth, innerHeight);
-  for (const s of stars) {
-    ctx.globalAlpha = still ? 0.7 : 0.45 + 0.45 * Math.sin(s.p + t / 900);
-    ctx.fillStyle = "#fff";
-    ctx.beginPath();
-    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-    ctx.fill();
+function show(id, { focus = false, scroll = false } = {}) {
+  if (!panels.has(id)) id = "overview";
+  for (const t of tabs) {
+    const on = nameOf(t) === id;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    if (on) {
+      t.scrollIntoView({ block: "nearest", inline: "nearest" });
+      if (focus) t.focus();
+    }
   }
-  if (!still) requestAnimationFrame(twinkle);
+  for (const [pid, p] of panels) {
+    const on = pid === id;
+    if (on && p.hidden) {
+      p.hidden = false;
+      p.classList.remove("enter");
+      void p.offsetWidth;
+      p.classList.add("enter");
+    } else if (!on) p.hidden = true;
+  }
+  if (id === "overview") countUp();
+  if (scroll && $(".tabs").getBoundingClientRect().top < 0) $(".tabs").scrollIntoView();
 }
 
-addEventListener("resize", () => (resize(), still && twinkle(0)));
-resize();
-requestAnimationFrame(twinkle);
+// #<tab> opens a tab; #src-N opens Sources at entry N.
+function route() {
+  const hash = decodeURIComponent(location.hash.slice(1));
+  if (/^src-\d+$/.test(hash)) {
+    show("sources");
+    $(`#${hash}`)?.scrollIntoView();
+  } else show(hash);
+}
+
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const id = a.getAttribute("href").slice(1);
+  if (!panels.has(id)) return;
+  e.preventDefault();
+  if (location.hash !== `#${id}`) history.pushState(null, "", `#${id}`);
+  show(id, { scroll: true });
+});
+
+$(".tabs").addEventListener("keydown", (e) => {
+  const i = tabs.indexOf(document.activeElement);
+  if (i < 0) return;
+  const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+  if (j == null) return;
+  e.preventDefault();
+  const t = tabs[(j + tabs.length) % tabs.length];
+  history.replaceState(null, "", t.getAttribute("href"));
+  show(nameOf(t), { focus: true });
+});
+
+addEventListener("popstate", route);
+addEventListener("hashchange", route);
+route();

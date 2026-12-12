@@ -1,109 +1,1321 @@
 {
   "updated": "2026-12-12",
-  "headline": "PLACEHOLDER: one line on where the race stands right now.",
-  "goal": "PLACEHOLDER: the finish line, e.g. the first crewed landing",
-  "stages": [
+  "categories": [
     {
-      "id": "launch",
-      "label": "Heavy launch"
+      "id": "civil",
+      "label": "Civil space",
+      "color": "#9CC4FF"
     },
     {
-      "id": "orbit",
-      "label": "Crewed orbit"
+      "id": "science",
+      "label": "Science",
+      "color": "#7FD6B4"
     },
     {
-      "id": "flyby",
-      "label": "Crewed flyby"
+      "id": "international",
+      "label": "International",
+      "color": "#C9A6FF"
     },
     {
-      "id": "lander",
-      "label": "Lander test"
+      "id": "industrial",
+      "label": "Industry",
+      "color": "#F2C96B"
     },
     {
-      "id": "landing",
-      "label": "Crewed landing"
+      "id": "military",
+      "label": "Military",
+      "color": "#FF8F8F"
+    },
+    {
+      "id": "popculture",
+      "label": "Pop culture",
+      "color": "#FF9FD2"
     }
   ],
-  "racers": [
+  "news": [
     {
-      "id": "a",
-      "name": "Racer A",
-      "emoji": "🚀",
-      "color": "#5ea8ff",
-      "summary": "PLACEHOLDER",
-      "sources": [
+      "date": "2026-12-08",
+      "cat": "international",
+      "camp": "us",
+      "title": "Italy will build a Moon Base habitat",
+      "text": "Italy joins ESA, Japan and Canada as a partner supplying hardware, and gets two astronaut flight opportunities in return.",
+      "src": [
+        "moonbase"
+      ],
+      "link": "https://nasa.gov/news-release/nasa-italian-space-agency-partner-to-build-launch-moon-base-habitat"
+    },
+    {
+      "date": "2026-11",
+      "cat": "industrial",
+      "camp": "us",
+      "title": "A Starship ship is caught on its return",
+      "text": "On Flight 15, seven weeks after Starship first reached orbit. Ship-to-ship refuelling, needed before it can land a crew, still has no date.",
+      "src": [
+        "starship"
+      ],
+      "link": "https://earthsky.org/space/glorious-starship-capture-spacex-makes-spaceflight-history-again/"
+    },
+    {
+      "date": "2026-10-31",
+      "cat": "civil",
+      "camp": "cn",
+      "title": "China publishes its crew-landing plan",
+      "text": "Two Long March 10 launches; the Mengzhou crew ship and Lanyue lander meet in lunar orbit. Target: before 2030.",
+      "src": [
+        "cn-plan"
+      ]
+    },
+    {
+      "date": "2026-10-28",
+      "cat": "international",
+      "camp": "us",
+      "title": "Vietnam signs the Artemis Accords",
+      "text": "The newest of 19 signatories this year, taking the total to 78.",
+      "src": [
+        "accords"
+      ],
+      "link": "https://nasa.gov/organizations/oiir/nasa-welcomes-vietnam-as-newest-artemis-accords-signatory"
+    },
+    {
+      "date": "2026-09-28",
+      "cat": "industrial",
+      "camp": "us",
+      "title": "Starship reaches orbit",
+      "text": "The vehicle behind one of NASA's two crew landers.",
+      "src": [
+        "starship"
+      ]
+    },
+    {
+      "date": "2026-08-23",
+      "cat": "science",
+      "camp": "cn",
+      "title": "Chang'e-7 is postponed",
+      "text": "China's south-pole ice mission, aimed at the rim of Shackleton crater as its preferred site, slips to 2027 at the earliest.",
+      "src": [
+        "change7"
+      ]
+    },
+    {
+      "date": "2026-08-31",
+      "cat": "international",
+      "camp": "mid",
+      "title": "Türkiye signs the Artemis Accords",
+      "text": "Having applied to join the China–Russia ILRS first.",
+      "src": [
+        "accords"
+      ],
+      "link": "https://nasa.gov/organizations/oiir/artemis-accords/nasa-welcomes-turkiye-as-newest-artemis-accords-signatory"
+    },
+    {
+      "date": "2026-07-10",
+      "cat": "civil",
+      "camp": "cn",
+      "title": "Long March 10B reaches orbit",
+      "text": "Its booster is caught in a net on a platform at sea.",
+      "src": [
+        "lm10b"
+      ]
+    },
+    {
+      "date": "2026-06",
+      "cat": "industrial",
+      "camp": "us",
+      "title": "SpaceX lists at about $1.75T",
+      "text": "The listing raised about $75B, the largest IPO on record.",
+      "src": [
+        "spacex-ipo"
+      ]
+    },
+    {
+      "date": "2026-05-28",
+      "cat": "industrial",
+      "camp": "us",
+      "title": "New Glenn explodes on its pad",
+      "text": "Blue Origin's only pad is wrecked. The company aims to fly again in January 2027; the Blue Moon lander waits on it.",
+      "src": [
+        "newglenn"
+      ]
+    },
+    {
+      "date": "2026-04-01",
+      "when": "1–10 Apr 2026",
+      "cat": "civil",
+      "camp": "us",
+      "title": "Artemis II flies four astronauts around the Moon",
+      "text": "The first crew beyond low Earth orbit since 1972, including a Canadian.",
+      "src": [
+        "artemis2",
+        "canada"
+      ]
+    },
+    {
+      "date": "2026-03-24",
+      "cat": "civil",
+      "camp": "us",
+      "title": "NASA pauses Gateway for a surface Moon Base",
+      "text": "The lunar-orbit station is paused indefinitely. ESA says more than half of its modules were European-built.",
+      "src": [
+        "gateway",
+        "moonbase"
+      ]
+    },
+    {
+      "date": "2026-02-11",
+      "cat": "civil",
+      "camp": "cn",
+      "title": "Long March 10 flies, with a Mengzhou abort test",
+      "text": "A low-altitude flight of a single core. The full three-core rocket has not flown.",
+      "src": [
+        "lm10"
+      ]
+    },
+    {
+      "date": "2026-01",
+      "cat": "science",
+      "camp": "us",
+      "title": "Mars Sample Return left unfunded",
+      "text": "Congress leaves NASA's mission without money, making China's Tianwen-3 the front-runner.",
+      "src": [
+        "msr",
+        "tianwen3"
+      ]
+    },
+    {
+      "date": "2026-04-24",
+      "cat": "military",
+      "camp": "us",
+      "title": "Golden Dome lets 20 space-based interceptor contracts",
+      "text": "Worth up to $3.2B, to 12 companies, with integration planned by 2028.",
+      "src": [
+        "goldendome"
+      ]
+    },
+    {
+      "date": "2026",
+      "cat": "military",
+      "camp": "mid",
+      "title": "13 countries are building counterspace weapons",
+      "text": "The Secure World Foundation's 2026 count. Jamming and spoofing are what is used day to day.",
+      "src": [
+        "swf"
+      ]
+    },
+    {
+      "date": "2025-12",
+      "cat": "civil",
+      "camp": "us",
+      "title": "Executive order sets a US Moon return by 2028",
+      "text": "It also directs detecting and countering threats out to cislunar space, including nuclear weapons in space.",
+      "src": [
+        "eo14369"
+      ]
+    }
+  ],
+  "years": [
+    {
+      "id": "2026",
+      "label": "2026",
+      "us": [
         {
-          "title": "PLACEHOLDER official program page",
-          "publisher": "PLACEHOLDER publisher",
-          "url": "https://example.com/",
-          "date": "2026-01-01"
+          "s": "done",
+          "t": "Artemis II: four astronauts fly around the Moon, 1–10 April",
+          "src": [
+            "artemis2"
+          ]
+        },
+        {
+          "s": "done",
+          "t": "NASA pauses Gateway indefinitely for a surface Moon Base, March",
+          "src": [
+            "gateway"
+          ]
+        },
+        {
+          "s": "slipped",
+          "t": "New Glenn explodes on its pad, 28 May; Blue Origin aims to return in January 2027",
+          "src": [
+            "newglenn"
+          ]
+        },
+        {
+          "s": "done",
+          "t": "Starship reaches orbit (28 Sept); ship caught on return (November)",
+          "src": [
+            "starship"
+          ]
+        }
+      ],
+      "cn": [
+        {
+          "s": "done",
+          "t": "Long March 10 low-altitude flight with Mengzhou abort test, 11 Feb",
+          "src": [
+            "lm10"
+          ]
+        },
+        {
+          "s": "done",
+          "t": "Long March 10B reaches orbit; its booster is caught in a net at sea, July",
+          "src": [
+            "lm10b"
+          ]
+        },
+        {
+          "s": "slipped",
+          "t": "Chang'e-7 south-pole mission postponed, 23 August",
+          "src": [
+            "change7"
+          ]
+        },
+        {
+          "s": "done",
+          "t": "Crew-landing plan published: two launches, meeting in lunar orbit, 31 Oct",
+          "src": [
+            "cn-plan"
+          ]
+        }
+      ],
+      "ot": [
+        {
+          "s": "slipped",
+          "t": "India: first uncrewed Gaganyaan orbital test slips into 2027",
+          "src": [
+            "gaganyaan"
+          ]
+        },
+        {
+          "s": "slipped",
+          "t": "Vast: Haven-1 commercial station moved to Q1 2027",
+          "src": [
+            "haven1"
+          ]
         }
       ]
     },
     {
-      "id": "b",
-      "name": "Racer B",
-      "emoji": "🛰️",
-      "color": "#ff6b5e",
-      "summary": "PLACEHOLDER",
-      "sources": [
+      "id": "2027",
+      "label": "2027",
+      "us": [
         {
-          "title": "PLACEHOLDER official program page",
-          "publisher": "PLACEHOLDER publisher",
-          "url": "https://example.com/",
-          "date": "2026-01-01"
+          "s": "target",
+          "t": "Blue Moon Mark 1 cargo lander, first flight, early 2027",
+          "src": [
+            "bluemoon"
+          ]
+        },
+        {
+          "s": "target",
+          "t": "Starship ship-to-ship propellant transfer, no date set",
+          "src": [
+            "starship"
+          ]
+        },
+        {
+          "s": "target",
+          "t": "Artemis III: crew docks with lander prototypes in Earth orbit, mid to late year",
+          "src": [
+            "artemis3"
+          ]
+        },
+        {
+          "s": "target",
+          "t": "VIPER ice-prospecting rover to the south pole, as soon as late 2027",
+          "src": [
+            "viper"
+          ]
+        }
+      ],
+      "cn": [
+        {
+          "s": "target",
+          "t": "Mengzhou-1: first orbital flight of the crew ship and Long March 10A, reportedly early 2027",
+          "src": [
+            "mengzhou"
+          ]
+        },
+        {
+          "s": "target",
+          "t": "Chang'e-7 to the south pole (preferred site: Shackleton's rim), no date announced",
+          "src": [
+            "change7"
+          ]
+        }
+      ],
+      "ot": [
+        {
+          "s": "target",
+          "t": "India: first uncrewed Gaganyaan flight, no earlier than February",
+          "src": [
+            "gaganyaan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2028",
+      "label": "2028",
+      "us": [
+        {
+          "s": "target",
+          "t": "Artemis IV: first crewed landing, early 2028",
+          "key": true,
+          "src": [
+            "artemis4"
+          ]
+        },
+        {
+          "s": "target",
+          "t": "Artemis V: second landing, late 2028",
+          "src": [
+            "artemis4"
+          ]
+        },
+        {
+          "s": "target",
+          "t": "Golden Dome: prototype missile-defence demonstrations due",
+          "src": [
+            "goldendome"
+          ]
+        }
+      ],
+      "cn": [
+        {
+          "s": "target",
+          "t": "Tianwen-3 Mars sample-return mission launches",
+          "src": [
+            "tianwen3"
+          ]
+        },
+        {
+          "s": "target",
+          "t": "Russia: Luna-26 orbiter",
+          "src": [
+            "luna"
+          ]
+        }
+      ],
+      "ot": [
+        {
+          "s": "target",
+          "t": "India: first space-station module; Chandrayaan-4 sample return",
+          "src": [
+            "gaganyaan"
+          ]
+        },
+        {
+          "s": "target",
+          "t": "India and Japan: polar ice rover, no earlier than 2028",
+          "src": [
+            "jaxa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2029",
+      "label": "2029",
+      "us": [
+        {
+          "s": "target",
+          "t": "Moon Base phase one ends: frequent cargo landings, rovers and power tests",
+          "src": [
+            "moonbase"
+          ]
+        }
+      ],
+      "cn": [
+        {
+          "s": "target",
+          "t": "Uncrewed Lanyue lands and lifts off from the Moon, date not public",
+          "src": [
+            "lanyue"
+          ]
+        },
+        {
+          "s": "target",
+          "t": "Chang'e-8 tests building with lunar soil, around 2029",
+          "src": [
+            "change8"
+          ]
+        },
+        {
+          "s": "target",
+          "t": "Russia: first Luna-27 lander",
+          "src": [
+            "luna"
+          ]
+        },
+        {
+          "s": "target",
+          "t": "First crewed landing: deadline \"before 2030\"",
+          "key": true,
+          "src": [
+            "cn-plan"
+          ]
+        }
+      ],
+      "ot": []
+    },
+    {
+      "id": "2030",
+      "label": "2030",
+      "us": [
+        {
+          "s": "target",
+          "t": "Lunar fission reactor ready to launch",
+          "src": [
+            "us-reactor"
+          ]
+        },
+        {
+          "s": "target",
+          "t": "First elements of a permanent outpost on the surface",
+          "src": [
+            "moonbase"
+          ]
+        },
+        {
+          "s": "target",
+          "t": "ISS retires; commercial stations take over",
+          "src": [
+            "haven1"
+          ]
+        }
+      ],
+      "cn": [
+        {
+          "s": "target",
+          "t": "Russia: second Luna-27 lander; which pole comes first is undecided",
+          "src": [
+            "luna"
+          ]
+        }
+      ],
+      "ot": [
+        {
+          "s": "target",
+          "t": "Europe: first Argonaut cargo lander, end of 2030",
+          "src": [
+            "esa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2031",
+      "label": "2031–36",
+      "us": [
+        {
+          "s": "target",
+          "t": "Japan's pressurised rover delivered, 2031 or later",
+          "src": [
+            "jaxa"
+          ]
+        },
+        {
+          "s": "target",
+          "t": "Moon Base long-stay habitation begins, 2032",
+          "src": [
+            "moonbase"
+          ]
+        }
+      ],
+      "cn": [
+        {
+          "s": "target",
+          "t": "Tianwen-3 samples reach Earth, about 2031",
+          "src": [
+            "tianwen3"
+          ]
+        },
+        {
+          "s": "target",
+          "t": "China–Russia lunar reactor, 2033–36",
+          "src": [
+            "ilrs-reactor"
+          ]
+        },
+        {
+          "s": "target",
+          "t": "ILRS basic station complete, 2035",
+          "src": [
+            "ilrs"
+          ]
+        }
+      ],
+      "ot": [
+        {
+          "s": "target",
+          "t": "India: Bharatiya Antariksh Station complete, 2035",
+          "src": [
+            "gaganyaan"
+          ]
         }
       ]
     }
   ],
-  "milestones": [
-    {
-      "date": "2025-01-01",
-      "racer": "a",
-      "stage": "launch",
-      "status": "done",
-      "title": "PLACEHOLDER milestone",
-      "detail": "Sample entry: replace with real content.",
+  "claims": {
+    "artemis2": {
+      "label": "Artemis II flies four astronauts around the Moon, April 2026",
       "sources": [
         {
-          "title": "PLACEHOLDER article title",
-          "publisher": "PLACEHOLDER publisher",
-          "url": "https://example.com/",
-          "date": "2026-01-01"
+          "title": "Artemis II: NASA's First Crewed Lunar Flyby in 50 Years",
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/mission/artemis-ii/",
+          "date": "2026-10-06"
+        },
+        {
+          "title": "To the Moon: Canadian Space Agency astronaut Jeremy Hansen lifts off for Artemis II",
+          "publisher": "Canadian Space Agency",
+          "url": "https://www.canada.ca/en/space-agency/news/2026/03/april-1st-2026--longueuil-quebec.html",
+          "date": "2026-04-01"
+        },
+        {
+          "title": "WATCH: Artemis II crew splashes down on Earth after historic trip around the moon",
+          "publisher": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/science/watch-live-artemis-ii-crew-splashes-down-on-earth-after-historic-trip-around-the-moon",
+          "date": "2026-04-10"
         }
       ]
     },
-    {
-      "date": "2026-06-01",
-      "racer": "b",
-      "stage": "orbit",
-      "status": "done",
-      "title": "PLACEHOLDER milestone",
-      "detail": "Sample entry: replace with real content.",
+    "gateway": {
+      "label": "NASA pauses Gateway for a surface Moon Base",
       "sources": [
         {
-          "title": "PLACEHOLDER article title",
-          "publisher": "PLACEHOLDER publisher",
-          "url": "https://example.com/",
-          "date": "2026-01-01"
+          "title": "'Ignition': A new series of NASA initiatives",
+          "publisher": "The Planetary Society",
+          "url": "https://www.planetary.org/articles/ignition-new-nasa-initiatives",
+          "date": "2026-03-24"
+        },
+        {
+          "title": "Powering Artemis in 2025",
+          "publisher": "ESA (Orion blog)",
+          "url": "https://blogs.esa.int/orion/2026/01/28/powering-artemis-in-2025/",
+          "date": "2026-01-28"
+        },
+        {
+          "title": "With Artemis changes, Europe is left holding the bag",
+          "publisher": "Payload",
+          "url": "https://payloadspace.com/with-artemis-changes-europe-is-left-holding-the-bag/",
+          "date": "2026-03-27"
         }
       ]
     },
-    {
-      "date": "2027-06-01",
-      "racer": "a",
-      "stage": "flyby",
-      "status": "planned",
-      "title": "PLACEHOLDER upcoming milestone",
-      "detail": "Planned entries draw as hollow markers ahead of the racer.",
+    "moonbase": {
+      "label": "NASA's Moon Base plan, and Italy's habitat deal",
       "sources": [
         {
-          "title": "PLACEHOLDER article title",
-          "publisher": "PLACEHOLDER publisher",
-          "url": "https://example.com/",
-          "date": "2026-01-01"
+          "title": "NASA Unveils Plan to Establish America's First Moon Base (Building the Moon Base fact sheet)",
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/wp-content/uploads/2026/03/building-the-moon-base.pdf",
+          "date": "2026-03-24"
+        },
+        {
+          "title": "NASA outlines ambitious $20 billion plan for moon base",
+          "publisher": "Spaceflight Now",
+          "url": "https://spaceflightnow.com/2026/03/25/nasa-outlines-ambitious-20-billion-plan-for-moon-base/",
+          "date": "2026-03-25"
+        },
+        {
+          "title": "NASA, Italian Space Agency Partner to Build, Launch Moon Base Habitat",
+          "publisher": "NASA",
+          "url": "https://nasa.gov/news-release/nasa-italian-space-agency-partner-to-build-launch-moon-base-habitat",
+          "date": "2026-12-08"
+        }
+      ]
+    },
+    "artemis3": {
+      "label": "Artemis III: docking test in Earth orbit, 2027",
+      "sources": [
+        {
+          "title": "NASA's Artemis III Mission to Test Future Moon Lander Operations",
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/missions/artemis/artemis-iii/nasas-artemis-iii-mission-to-test-future-moon-lander-operations/",
+          "date": "2026-10-23"
+        },
+        {
+          "title": "ESA astronaut Luca Parmitano joins NASA's Artemis III Mission as Pilot",
+          "publisher": "ESA",
+          "url": "https://www.esa.int/Newsroom/Press_Releases/ESA_astronaut_Luca_Parmitano_assigned_as_Artemis_III_pilot",
+          "date": "2026-06-09"
+        },
+        {
+          "title": "NASA eyeing year-end tanking test and summer 2027 launch for Artemis III",
+          "publisher": "Aerospace America (AIAA)",
+          "url": "https://aerospaceamerica.aiaa.org/nasa-eyeing-year-end-tanking-test-and-summer-2027-launch-for-artemis-iii/",
+          "date": "2026-10-23"
+        }
+      ]
+    },
+    "artemis4": {
+      "label": "Artemis IV and V: landings in 2028",
+      "sources": [
+        {
+          "title": "Artemis IV",
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/event/artemis-iv",
+          "date": "2026-09-01"
+        },
+        {
+          "title": "NASA rethinks Artemis path forward, accelerating launch cadence and adding 2027 mission",
+          "publisher": "Aerospace America (AIAA)",
+          "url": "https://aerospaceamerica.aiaa.org/nasa-rethinks-artemis-path-forward-accelerating-launch-cadence-and-adding-2027-mission/",
+          "date": "2026-02-27"
+        },
+        {
+          "title": "NASA chief vows four Moon missions before Trump's term ends in ambitious 2028 timeline",
+          "publisher": "Fox News",
+          "url": "https://www.foxnews.com/politics/nasa-chief-vows-four-moon-missions-before-trumps-term-ends-ambitious-2028-timeline",
+          "date": "2026-02-27"
+        }
+      ]
+    },
+    "eo14369": {
+      "label": "Executive Order 14369: a US return by 2028, and cislunar security",
+      "sources": [
+        {
+          "title": "Ensuring American Space Superiority (Executive Order 14369)",
+          "publisher": "The White House",
+          "url": "https://www.whitehouse.gov/presidential-actions/2025/12/ensuring-american-space-superiority/",
+          "date": "2025-12-18"
+        }
+      ]
+    },
+    "sls3": {
+      "label": "Third SLS rolls out for a fuelling test",
+      "sources": [
+        {
+          "title": "NASA Invites Media to Artemis III Short Stack Tanking Test",
+          "publisher": "NASA",
+          "url": "https://nasa.gov/news-release/nasa-invites-media-to-artemis-iii-short-stack-tanking-test",
+          "date": "2026-12-09"
+        }
+      ]
+    },
+    "starship": {
+      "label": "Starship reaches orbit, a ship is caught, and refuelling",
+      "sources": [
+        {
+          "title": "SpaceX's showpiece Starship rocket reaches orbit for first time",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/9/28/spacexs-showpiece-starship-rocket-reaches-orbit-for-first-time",
+          "date": "2026-09-28"
+        },
+        {
+          "title": "Glorious Starship capture: SpaceX makes spaceflight history again",
+          "publisher": "EarthSky",
+          "url": "https://earthsky.org/space/glorious-starship-capture-spacex-makes-spaceflight-history-again/",
+          "date": "2026-11-14"
+        },
+        {
+          "title": "How many orbital refills will SpaceX Starship need to land astronauts on the Moon?",
+          "publisher": "NewSpace Economy",
+          "url": "https://newspaceeconomy.ca/2026/11/09/how-many-orbital-refills-will-spacex-starship-need-to-land-astronauts-on-the-moon/",
+          "date": "2026-11-09"
+        }
+      ]
+    },
+    "newglenn": {
+      "label": "New Glenn's pad explosion and grounding",
+      "sources": [
+        {
+          "title": "Blue Origin's New Glenn rocket explodes during prelaunch testing at Cape Canaveral",
+          "publisher": "Spaceflight Now",
+          "url": "https://spaceflightnow.com/2026/05/29/blue-origins-new-glenn-rocket-explodes-during-prelaunch-testing-at-cape-canaveral/",
+          "date": "2026-05-29"
+        },
+        {
+          "title": "Blue Origin delays New Glenn's return to flight until January",
+          "publisher": "The Next Web",
+          "url": "https://thenextweb.com/news/blue-origin-new-glenn-return-to-flight-delayed-january",
+          "date": "2026-11-05"
+        },
+        {
+          "title": "Blue Origin's Launch Pad Explosion Could Impact Timelines for Commercial Customers, NASA Missions",
+          "publisher": "Via Satellite",
+          "url": "https://www.satellitetoday.com/launch/2026/05/29/blue-origins-launch-pad-explosion-could-impact-timelines-for-commercial-customers-nasa-missions/",
+          "date": "2026-05-29"
+        }
+      ]
+    },
+    "bluemoon": {
+      "label": "Blue Moon Mark 1's first flight",
+      "sources": [
+        {
+          "title": "NASA expects one lunar launch this year, Moon Base manager says",
+          "publisher": "Aerospace America (AIAA)",
+          "url": "https://aerospaceamerica.aiaa.org/nasa-expects-one-lunar-launch-this-year-moon-base-manager-says/",
+          "date": "2026-09-15"
+        },
+        {
+          "title": "Moon Base: Blue Origin Blue Moon Mark 1",
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/event/clps-flight-blue-origins-blue-moon-mark-1/",
+          "date": "2026-10-21"
+        }
+      ]
+    },
+    "viper": {
+      "label": "VIPER rover on a Blue Moon lander",
+      "sources": [
+        {
+          "title": "NASA Selects Blue Origin to Deliver VIPER Rover to Moon's South Pole",
+          "publisher": "NASA",
+          "url": "https://nasa.gov/news-release/nasa-selects-blue-origin-to-deliver-viper-rover-to-moons-south-pole/",
+          "date": "2025-09-19"
+        }
+      ]
+    },
+    "us-reactor": {
+      "label": "A US lunar fission reactor by 2030",
+      "sources": [
+        {
+          "title": "Ensuring American Space Superiority (Executive Order 14369)",
+          "publisher": "The White House",
+          "url": "https://www.whitehouse.gov/presidential-actions/2025/12/ensuring-american-space-superiority/",
+          "date": "2025-12-18"
+        },
+        {
+          "title": "NASA, Department of Energy to Develop Lunar Surface Reactor by 2030",
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/news-release/nasa-department-of-energy-to-develop-lunar-surface-reactor-by-2030",
+          "date": "2026-01-13"
+        }
+      ]
+    },
+    "msr": {
+      "label": "Mars Sample Return left unfunded",
+      "sources": [
+        {
+          "title": "You just saved NASA's budget",
+          "publisher": "The Planetary Society",
+          "url": "https://www.planetary.org/articles/advocacy-success-fy2026-nasa-budget",
+          "date": "2026-01-15"
+        },
+        {
+          "title": "NASA is funded. Now what?",
+          "publisher": "The Planetary Society",
+          "url": "https://www.planetary.org/articles/nasa-is-funded-now-what",
+          "date": "2026-01-30"
+        }
+      ]
+    },
+    "accords": {
+      "label": "Artemis Accords signatories",
+      "sources": [
+        {
+          "title": "NASA Welcomes Vietnam as Newest Artemis Accords Signatory",
+          "publisher": "NASA",
+          "url": "https://nasa.gov/organizations/oiir/nasa-welcomes-vietnam-as-newest-artemis-accords-signatory",
+          "date": "2026-10-28"
+        },
+        {
+          "title": "NASA Welcomes Türkiye as Newest Artemis Accords Signatory",
+          "publisher": "NASA",
+          "url": "https://nasa.gov/organizations/oiir/artemis-accords/nasa-welcomes-turkiye-as-newest-artemis-accords-signatory",
+          "date": "2026-08-31"
+        },
+        {
+          "title": "NASA Welcomes Portugal as 60th Artemis Accords Signatory",
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/news-release/nasa-welcomes-portugal-as-60th-artemis-accords-signatory",
+          "date": "2026-01-11"
+        },
+        {
+          "title": "NASA Welcomes India as 27th Artemis Accords Signatory",
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/news-release/nasa-welcomes-india-as-27th-artemis-accords-signatory",
+          "date": "2023-06-21"
+        },
+        {
+          "title": "NASA, International Partners Advance Cooperation with First Signings of Artemis Accords",
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/news-release/nasa-international-partners-advance-cooperation-with-first-signings-of-artemis-accords/",
+          "date": "2020-10-13"
+        }
+      ]
+    },
+    "esa": {
+      "label": "ESA: Orion's service module, Artemis III seat, Argonaut",
+      "sources": [
+        {
+          "title": "European Service Module",
+          "publisher": "ESA",
+          "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Orion/European_Service_Module",
+          "date": "2015-11-30"
+        },
+        {
+          "title": "Argonaut",
+          "publisher": "ESA",
+          "url": "https://www.esa.int/argonaut",
+          "date": "2026-10-12"
+        }
+      ]
+    },
+    "jaxa": {
+      "label": "Japan: pressurised rover, Artemis seats, polar rover with India",
+      "sources": [
+        {
+          "title": "NASA, Japan Advance Space Cooperation, Sign Agreement for Lunar Rover",
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/news-release/nasa-japan-advance-space-cooperation-sign-agreement-for-lunar-rover",
+          "date": "2024-04-10"
+        },
+        {
+          "title": "Yokogawa and Toyota partner on Lunar Cruiser rover development with JAXA",
+          "publisher": "Military & Aerospace Electronics",
+          "url": "https://www.militaryaerospace.com/commercial-aerospace/news/55318330/yokogawa-and-toyota-partner-on-lunar-cruiser-rover-development-with-jaxa",
+          "date": "2025-09-23"
+        },
+        {
+          "title": "Lunar Polar Exploration Mission (LUPEX)",
+          "publisher": "JAXA",
+          "url": "https://www.exploration.jaxa.jp/e/program/lunarpolar/",
+          "date": ""
+        }
+      ]
+    },
+    "haven1": {
+      "label": "Haven-1 slips; the ISS retires around 2030",
+      "sources": [
+        {
+          "title": "Vast delays Haven-1 launch to 2027",
+          "publisher": "Payload",
+          "url": "https://payloadspace.com/vast-delays-haven-1-launch-to-2027/",
+          "date": "2026-01-20"
+        },
+        {
+          "title": "Vast Maintains Early 2027 Haven-1 Launch",
+          "publisher": "Aviation Week",
+          "url": "https://aviationweek.com/space/space-exploration/vast-maintains-early-2027-haven-1-launch",
+          "date": "2026-09-18"
+        },
+        {
+          "title": "NASA retiring International Space Station in 4 years: what will replace it",
+          "publisher": "Newsweek",
+          "url": "https://newsweek.com/nasa-retiring-international-space-station-in-4-years-what-will-replace-it-12808473",
+          "date": ""
+        }
+      ]
+    },
+    "canada": {
+      "label": "A Canadian astronaut on Artemis II",
+      "sources": [
+        {
+          "title": "To the Moon: Canadian Space Agency astronaut Jeremy Hansen lifts off for Artemis II",
+          "publisher": "Canadian Space Agency",
+          "url": "https://www.canada.ca/en/space-agency/news/2026/03/april-1st-2026--longueuil-quebec.html",
+          "date": "2026-04-01"
+        },
+        {
+          "title": "Artemis II mission",
+          "publisher": "Canadian Space Agency",
+          "url": "https://www.asc-csa.gc.ca/eng/missions/artemis-ii/mission.asp",
+          "date": ""
+        }
+      ]
+    },
+    "lm10": {
+      "label": "Long March 10 test flight and Mengzhou abort test",
+      "sources": [
+        {
+          "title": "China takes key step toward manned lunar landing with successful Long March-10 rocket test",
+          "publisher": "CGTN",
+          "url": "https://news.cgtn.com/news/2026-02-11/China-conducts-low-altitude-flight-test-for-Long-March-10-rocket-1KFK9b0VBiU/p.html",
+          "date": "2026-02-11"
+        },
+        {
+          "title": "How China could still win the new moon race",
+          "publisher": "Scientific American",
+          "url": "https://www.scientificamerican.com/article/how-china-could-still-win-the-new-moon-race/",
+          "date": "2026-04-09"
+        },
+        {
+          "title": "China Advances 2030 Lunar Timeline with Successful Long March 10 Integrated Test",
+          "publisher": "SatNews",
+          "url": "https://satnews.com/2026/02/11/china-advances-2030-lunar-timeline-with-successful-long-march-10-integrated-test/",
+          "date": "2026-02-11"
+        }
+      ]
+    },
+    "lm10b": {
+      "label": "Long March 10B reaches orbit; booster recovered",
+      "sources": [
+        {
+          "title": "China's Long March 10B rocket successfully launches—and lands—in a global spaceflight milestone",
+          "publisher": "Scientific American",
+          "url": "https://scientificamerican.com/article/chinas-long-march-10b-rocket-successfully-launches-and-lands-in-a-global-spaceflight-milestone",
+          "date": "2026-07-10"
+        },
+        {
+          "title": "China successfully recovers Long March 10B rocket following maiden flight, marking a breakthrough in rocket reusability",
+          "publisher": "China Daily",
+          "url": "https://global.chinadaily.com.cn/a/202607/10/WS6a507465a310986e2b464988_2.html",
+          "date": "2026-07-10"
+        }
+      ]
+    },
+    "mengzhou": {
+      "label": "Mengzhou crew ship and its first orbital flight",
+      "sources": [
+        {
+          "title": "China's Long March 5B Launches New Experimental Crew Spacecraft",
+          "publisher": "SpacePolicyOnline",
+          "url": "https://spacepolicyonline.com/news/chinas-long-march-5b-launches-new-experimental-crew-spacecraft/",
+          "date": "2020-05-05"
+        },
+        {
+          "title": "China takes key step toward manned lunar landing with successful Long March-10 rocket test",
+          "publisher": "CGTN",
+          "url": "https://news.cgtn.com/news/2026-02-11/China-conducts-low-altitude-flight-test-for-Long-March-10-rocket-1KFK9b0VBiU/p.html",
+          "date": "2026-02-11"
+        },
+        {
+          "title": "China Details Plan to Land Astronauts on the Moon by 2030 With Two Long March 10 Rockets",
+          "publisher": "XenoSpectrum",
+          "url": "https://xenospectrum.com/en/china-crewed-moon-landing-uncrewed-lander/",
+          "date": "2026-11-03"
+        }
+      ]
+    },
+    "lanyue": {
+      "label": "Lanyue lander's landing-and-takeoff test",
+      "sources": [
+        {
+          "title": "China conducts key landing and ascent test for new crewed lunar lander",
+          "publisher": "CGTN",
+          "url": "https://news.cgtn.com/news/2025-08-07/China-completes-first-landing-takeoff-test-of-manned-lunar-lander-1FE4zcrO4ve/p.html",
+          "date": "2025-08-07"
+        },
+        {
+          "title": "China Details Plan to Land Astronauts on the Moon by 2030 With Two Long March 10 Rockets",
+          "publisher": "XenoSpectrum",
+          "url": "https://xenospectrum.com/en/china-crewed-moon-landing-uncrewed-lander/",
+          "date": "2026-11-03"
+        }
+      ]
+    },
+    "cn-plan": {
+      "label": "China's crew-landing plan, before 2030",
+      "sources": [
+        {
+          "title": "China unveils detailed plan for manned moon landing",
+          "publisher": "People's Daily Online (Xinhua)",
+          "url": "https://en.people.cn/n3/2026/1101/c90000-20514327.html",
+          "date": "2026-11-01"
+        },
+        {
+          "title": "'Two launches, lunar orbit rendezvous': China unveils detailed plan for manned moon landing",
+          "publisher": "CGTN",
+          "url": "https://news.cgtn.com/news/2026-11-01/China-unveils-detailed-two-launch-plan-for-first-manned-moon-landing-1RIAlmmOVgI/p.html",
+          "date": "2026-11-01"
+        },
+        {
+          "title": "China Unveils Their Plan for a Crewed Moon Landing",
+          "publisher": "Universe Today",
+          "url": "https://www.universetoday.com/articles/china-unveils-their-plan-for-a-crewed-moon-landing",
+          "date": "2026-11-03"
+        }
+      ]
+    },
+    "change7": {
+      "label": "Chang'e-7 postponed",
+      "sources": [
+        {
+          "title": "China delays ambitious Chang'e 7 moon mission until 2027",
+          "publisher": "Scientific American",
+          "url": "https://scientificamerican.com/article/china-delays-ambitious-change-7-moon-mission-until-2027",
+          "date": "2026-08-24"
+        },
+        {
+          "title": "China abruptly postpones ambitious Chang'e-7 lunar mission launch",
+          "publisher": "Associated Press (via News4Jax)",
+          "url": "https://www.news4jax.com/tech/2026/08/23/china-abruptly-postpones-ambitious-change-7-lunar-mission-launch/",
+          "date": "2026-08-23"
+        },
+        {
+          "title": "Chang'e-7: China's water-hunting lunar south pole mission",
+          "publisher": "The Planetary Society",
+          "url": "https://www.planetary.org/space-missions/change-7",
+          "date": ""
+        }
+      ]
+    },
+    "change8": {
+      "label": "Chang'e-8",
+      "sources": [
+        {
+          "title": "China to launch Chang'e-8 lunar mission around 2029, collaborating with int'l partners",
+          "publisher": "People's Daily Online (Xinhua)",
+          "url": "https://en.people.cn/n3/2025/0424/c90000-20306806.html",
+          "date": "2025-04-24"
+        },
+        {
+          "title": "China's Chang'e-8 Mission Will Try to Make Bricks on the Moon",
+          "publisher": "Universe Today",
+          "url": "https://www.universetoday.com/articles/chinas-change-8-mission-will-try-to-make-bricks-on-the-moon",
+          "date": ""
+        }
+      ]
+    },
+    "tianwen3": {
+      "label": "Tianwen-3 Mars sample return",
+      "sources": [
+        {
+          "title": "Chinese scientist details first planned Mars sample-return mission Tianwen-3",
+          "publisher": "Xinhua (via english.gov.cn)",
+          "url": "https://english.www.gov.cn/news/202507/23/content_WS68803af3c6d0868f4e8f45d3.html",
+          "date": "2025-07-23"
+        },
+        {
+          "title": "China's Tianwen 3 mission aims to lead in Mars sample return",
+          "publisher": "China Daily (via Henan provincial gov't)",
+          "url": "https://english.henan.gov.cn/2026/09-04/3411380.html",
+          "date": "2026-09-04"
+        }
+      ]
+    },
+    "tiangong": {
+      "label": "Tiangong crews since 2022",
+      "sources": [
+        {
+          "title": "China's Shenzhou-21 Crew Returns to Earth",
+          "publisher": "SpacePolicyOnline",
+          "url": "https://spacepolicyonline.com/news/chinas-shenzhou-21-crew-returns-to-earth/",
+          "date": "2026-05-29"
+        },
+        {
+          "title": "Shenzhou-23, Shenzhou-24 astronauts complete in-orbit handover",
+          "publisher": "People's Daily Online (Xinhua)",
+          "url": "https://en.people.cn/n3/2026/1129/c90000-20524151.html",
+          "date": "2026-11-29"
+        }
+      ]
+    },
+    "ilrs": {
+      "label": "International Lunar Research Station members",
+      "sources": [
+        {
+          "title": "International Lunar Research Station attracts more partners: CNSA",
+          "publisher": "People's Daily Online (Xinhua)",
+          "url": "https://en.people.cn/n3/2025/0424/c90000-20306953.html",
+          "date": "2025-04-24"
+        },
+        {
+          "title": "Serbia, Mauritius Bring Artemis Accords to 70",
+          "publisher": "SpacePolicyOnline",
+          "url": "https://spacepolicyonline.com/news/serbia-mauritius-bring-artemis-accords-to-70/",
+          "date": "2026-07-17"
+        },
+        {
+          "title": "Twelve states join Russian-Chinese lunar base project - Roscosmos",
+          "publisher": "Interfax",
+          "url": "https://interfax.com/newsroom/top-stories/102730/",
+          "date": "2024-05-28"
+        },
+        {
+          "title": "Turkey becomes 10th nation to join Chinese-Russian led International Lunar Research Station program",
+          "publisher": "Global Times",
+          "url": "https://globaltimes.cn/page/202404/1310311.shtml",
+          "date": "2024-04-10"
+        },
+        {
+          "title": "International Lunar Research Station",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/International_Lunar_Research_Station",
+          "date": ""
+        }
+      ]
+    },
+    "ilrs-reactor": {
+      "label": "China–Russia lunar power plant",
+      "sources": [
+        {
+          "title": "Russia and China planning nuclear power plant on Moon by 2035",
+          "publisher": "Power Technology",
+          "url": "https://www.power-technology.com/news/russia-china-nuclear-power-plant-moon",
+          "date": "2024-03-06"
+        },
+        {
+          "title": "Roscosmos, CNSA sign memorandum of cooperation to build lunar power plant",
+          "publisher": "Interfax",
+          "url": "https://interfax.com/newsroom/top-stories/111329/",
+          "date": "2025-05-12"
+        },
+        {
+          "title": "Russia targeting lunar power station by 2036",
+          "publisher": "World Nuclear News",
+          "url": "https://www.world-nuclear-news.org/articles/russia-targeting-lunar-power-station-by-2036",
+          "date": "2026-01-29"
+        }
+      ]
+    },
+    "luna": {
+      "label": "Russia's Luna-26 and Luna-27",
+      "sources": [
+        {
+          "title": "Russia's Luna-25 probe crashes on the moon",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2023/8/19/russias-luna-25-spacecraft-suffers-abnormal-situation-before-moon-stop",
+          "date": "2023-08-19"
+        },
+        {
+          "title": "Russia delays missions to Moon, Venus - Russian Academy of Sciences head",
+          "publisher": "Interfax",
+          "url": "https://interfax.com/newsroom/top-stories/113389/",
+          "date": "2025-08-22"
+        },
+        {
+          "title": "Launch of Russia's Luna 27 spacecraft moved to 2029 - Academy member Zelyony",
+          "publisher": "Interfax",
+          "url": "https://interfax.com/newsroom/top-stories/113182/",
+          "date": "2025-08-11"
+        }
+      ]
+    },
+    "gaganyaan": {
+      "label": "India: Gaganyaan, space station, Chandrayaan",
+      "sources": [
+        {
+          "title": "When will Indians fly to space? ISRO's Gaganyaan mission may face another launch delay",
+          "publisher": "Business Today",
+          "url": "https://www.businesstoday.in/science/story/when-will-indians-fly-to-space-isros-gaganyaan-mission-may-face-another-launch-delay-568958-2026-11-23",
+          "date": "2026-11-23"
+        },
+        {
+          "title": "First Module Of Bharatiya Antariksh Station To Launch By 2028, Says Government",
+          "publisher": "Free Press Journal",
+          "url": "https://www.freepressjournal.in/tech/first-module-of-bharatiya-antariksh-station-to-launch-by-2028-says-government",
+          "date": "2025-12-03"
+        },
+        {
+          "title": "Chandrayaan-4: How India plans to bring a piece of the moon back to earth",
+          "publisher": "The Week",
+          "url": "https://www.theweek.in/news/sci-tech/2025/12/01/chandrayaan-4-how-india-plans-to-bring-a-piece-of-the-moon-back-to-earth.html",
+          "date": "2025-12-01"
+        }
+      ]
+    },
+    "launches": {
+      "label": "Orbital launch counts, 2026",
+      "sources": [
+        {
+          "title": "Space exploration in 2026",
+          "publisher": "RussianSpaceWeb (Anatoly Zak)",
+          "url": "https://www.russianspaceweb.com/2026.html",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "Orbital launch attempts by country (tab1a)",
+          "publisher": "Jonathan McDowell, planet4589.org",
+          "url": "https://planet4589.org/space/stats/out/tab1a.txt",
+          "date": "2026-11-26"
+        }
+      ]
+    },
+    "satellites": {
+      "label": "Working satellites and constellations",
+      "sources": [
+        {
+          "title": "Satellite statistics: active satellites",
+          "publisher": "Jonathan McDowell, planet4589.org",
+          "url": "https://planet4589.org/space/stats/active.html",
+          "date": "2026-11-26"
+        },
+        {
+          "title": "Kuiper (Amazon Leo) constellation statistics",
+          "publisher": "Jonathan McDowell, planet4589.org",
+          "url": "https://planet4589.org/space/con/kp/stats.html",
+          "date": "2026-12-08"
+        },
+        {
+          "title": "NTN's New Power Player: Is China Aiming to Take the Lead in Space-Based Connectivity?",
+          "publisher": "Via Satellite",
+          "url": "https://www.satellitetoday.com/opinion/2025/08/26/ntns-new-power-player-is-china-aiming-to-take-the-lead-in-space-based-connectivity/",
+          "date": "2025-08-25"
+        }
+      ]
+    },
+    "spaceforce": {
+      "label": "US Space Force budget",
+      "sources": [
+        {
+          "title": "Space Force Funding Could Be Record High, If Congress Agrees",
+          "publisher": "SpacePolicyOnline",
+          "url": "https://spacepolicyonline.com/news/space-force-funding-could-be-record-high-if-congress-agrees/",
+          "date": "2026-08-19"
+        },
+        {
+          "title": "Senate Backs Bigger Space Force, but Trims Pentagon Plans",
+          "publisher": "Air & Space Forces Magazine",
+          "url": "https://www.airandspaceforces.com/senate-backs-bigger-space-force-but-trims-pentagon-plans/",
+          "date": "2026-11-18"
+        }
+      ]
+    },
+    "goldendome": {
+      "label": "Golden Dome costs, contracts and budget",
+      "sources": [
+        {
+          "title": "Space Force Reveals $3.2B in Space-Based Interceptor Awards for Golden Dome",
+          "publisher": "Air & Space Forces Magazine",
+          "url": "https://www.airandspaceforces.com/space-force-reveals-space-based-interceptor-awards-golden-dome/",
+          "date": "2026-04-24"
+        },
+        {
+          "title": "Golden Dome Could Cost $1.2 Trillion Over 20 Years, CBO Says",
+          "publisher": "Air & Space Forces Magazine",
+          "url": "https://www.airandspaceforces.com/golden-dome-could-cost-1-2-trillion-over-20-years-cbo-says/",
+          "date": "2026-05-12"
+        },
+        {
+          "title": "CBO Estimates Golden Dome at $1.2 Trillion, Space-Based Interceptors Biggest Cost",
+          "publisher": "SpacePolicyOnline",
+          "url": "https://spacepolicyonline.com/news/cbo-estimates-golden-dome-at-1-2-trillion-space-based-interceptors-biggest-cost/",
+          "date": "2026-05-12"
+        }
+      ]
+    },
+    "swf": {
+      "label": "Secure World Foundation: Global Counterspace 2026",
+      "sources": [
+        {
+          "title": "The Counterspace Surge: A Year of Acceleration",
+          "publisher": "Secure World Foundation",
+          "url": "https://www.swfound.org/publications-and-reports/global-counterspace-capabilities-report-insight-counterspace-surge-2026",
+          "date": "2026-04-16"
+        },
+        {
+          "title": "As more nations seek counterspace chops, GPS jamming also rises: Report",
+          "publisher": "Breaking Defense",
+          "url": "https://breakingdefense.com/2026/04/as-more-nations-seek-counterspace-chops-gps-jamming-also-rises-report/",
+          "date": "2026-04-08"
+        }
+      ]
+    },
+    "spacex-ipo": {
+      "label": "SpaceX's IPO",
+      "sources": [
+        {
+          "title": "SpaceX prices record-setting $75 billion IPO at $135, as expected",
+          "publisher": "Renaissance Capital",
+          "url": "https://www.renaissancecapital.com/IPO-Center/News/119775/SpaceX-prices-record-setting-$75-billion-IPO-at-$135-as-expected",
+          "date": "2026-06-11"
+        },
+        {
+          "title": "SpaceX Blasts Off With a Record-Breaking $75 Billion IPO",
+          "publisher": "NPR (via KQED)",
+          "url": "https://www.kqed.org/news/12087212/spacex-blasts-off-with-a-record-breaking-75-billion-ipo",
+          "date": "2026-06-11"
+        },
+        {
+          "title": "SpaceX stock soars 19% on first day of trading following record-breaking $75 billion IPO",
+          "publisher": "CBS News",
+          "url": "https://cbsnews.com/news/spacex-stock-price-ipo-spcx-initial-public-offering",
+          "date": "2026-06-12"
         }
       ]
     }
-  ]
+  }
 }

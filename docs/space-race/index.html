@@ -1,56 +1,354 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Space Race · Alexander Varga</title>
-    <meta name="description" content="Where the current space race stands: every contender's progress from launch pad to landing, updated after each major milestone." />
-    <!-- Stub: drop noindex (and add a home-page card) once the real content is in. -->
-    <meta name="robots" content="noindex" />
-    <link rel="canonical" href="https://asvarga.com/space-race/" />
-    <link rel="icon" href="/files/triangle-wave.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <canvas id="stars" aria-hidden="true"></canvas>
-    <main>
-      <header>
-        <p class="crumbs"><a href="/">← Home</a></p>
-        <h1>Space Race</h1>
-        <p id="headline" class="lede"></p>
-        <p class="dim small">Updated <time id="updated"></time> · Goal: <span id="goal"></span></p>
-      </header>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Space Race 2027 · Alexander Varga</title>
+<meta name="description" content="Two camps are racing to land crews, then build a base, at the Moon's south pole. Who is in the race, who is allied with whom, how far each has got, the latest space news, and what it changes on Earth, with links to public sources.">
+<meta property="og:title" content="Space Race 2027">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://asvarga.com/space-race/">
+<meta property="og:site_name" content="Alexander Varga">
+<meta property="og:image" content="https://asvarga.com/files/og/space-race.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Space Race 2027: the US-led and China-led camps racing to the Moon's south pole">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Who is in the race to the Moon's south pole, who is allied with whom, how far each has got, and what it changes on Earth.">
+<link rel="canonical" href="https://asvarga.com/space-race/">
+<link rel="icon" href="/files/triangle-wave.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
 
-      <section class="card track-card" aria-label="Progress toward the goal">
-        <svg id="track" role="img" aria-label="Each racer's progress from Earth to the goal"></svg>
-        <ul id="legend" class="legend"></ul>
-      </section>
+<header class="top">
+  <div class="topline">
+    <a class="lab home" href="/">← Home</a>
+    <span class="lab">State of play · <time id="updated" datetime="2026-12-12">12 December 2026</time></span>
+    <span class="lab dim-lab">Dates shown are each programme's own targets</span>
+  </div>
+  <h1>Space Race 2027</h1>
+</header>
 
-      <div class="cols">
-        <section class="card">
-          <h2>Milestones</h2>
-          <div id="filters" class="filters" role="group" aria-label="Show racers"></div>
-          <ol id="timeline" class="timeline"></ol>
-        </section>
-        <section class="card" id="detail" aria-live="polite">
-          <h2>Details</h2>
-          <p class="dim">Pick a milestone on the track or in the list.</p>
-        </section>
-      </div>
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <a role="tab" href="#overview" id="tab-overview" aria-controls="panel-overview">Overview</a>
+  <a role="tab" href="#news" id="tab-news" aria-controls="panel-news">News</a>
+  <a role="tab" href="#goals" id="tab-goals" aria-controls="panel-goals">Goals</a>
+  <a role="tab" href="#players" id="tab-players" aria-controls="panel-players">Players</a>
+  <a role="tab" href="#alliances" id="tab-alliances" aria-controls="panel-alliances">Alliances</a>
+  <a role="tab" href="#progress" id="tab-progress" aria-controls="panel-progress">Progress</a>
+  <a role="tab" href="#timeline" id="tab-timeline" aria-controls="panel-timeline">Timeline</a>
+  <a role="tab" href="#earth" id="tab-earth" aria-controls="panel-earth">On Earth</a>
+  <a role="tab" href="#watch" id="tab-watch" aria-controls="panel-watch">2027 watch</a>
+  <a role="tab" href="#sources" id="tab-sources" aria-controls="panel-sources">Sources</a>
+</nav>
 
-      <details class="card" id="sources">
-        <summary><h2>Sources <span id="source-count" class="dim"></span></h2></summary>
-        <div id="all-sources"></div>
-      </details>
+<main>
 
-      <p class="dim small foot">
-        All information here comes from public sources: space agencies' and launch providers' own
-        announcements and mission pages, and news reporting. Every milestone links to the articles it's
-        drawn from, and every source is listed above. This is an unofficial summary, not affiliated with
-        any agency or company on it.
-      </p>
-    </main>
+<!-- ============ Overview ============ -->
+<section class="panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+<svg viewBox="0 0 1300 268" role="img" aria-label="Diagram, not to scale. A blue path loops from Earth around the Moon and back, the route Artemis II flew in April 2026. An orange path circles Earth in low orbit, where Chinese crews fly. A marker shows the Moon's south pole, which no crew has reached." class="hero">
+<circle class="st" cx="52" cy="40" r="1.4" fill="#C9CEDA"/><circle class="st" cx="330" cy="28" r="1" fill="#C9CEDA" style="animation-delay:-1s"/><circle class="st" cx="420" cy="236" r="1.5" fill="#C9CEDA" style="animation-delay:-2.2s"/><circle class="st" cx="505" cy="92" r="1" fill="#C9CEDA" style="animation-delay:-.6s"/><circle class="st" cx="610" cy="182" r="1.3" fill="#C9CEDA" style="animation-delay:-3s"/><circle class="st" cx="700" cy="60" r="1.6" fill="#C9CEDA" style="animation-delay:-1.6s"/><circle class="st" cx="792" cy="214" r="1" fill="#C9CEDA" style="animation-delay:-2.8s"/><circle class="st" cx="880" cy="104" r="1.3" fill="#C9CEDA" style="animation-delay:-.3s"/><circle class="st" cx="960" cy="30" r="1" fill="#C9CEDA" style="animation-delay:-3.4s"/><circle class="st" cx="1010" cy="238" r="1.5" fill="#C9CEDA" style="animation-delay:-1.2s"/><circle class="st" cx="1236" cy="52" r="1.2" fill="#C9CEDA" style="animation-delay:-2s"/><circle class="st" cx="1268" cy="204" r="1" fill="#C9CEDA" style="animation-delay:-.9s"/>
+<ellipse cx="660" cy="134" rx="545" ry="110" fill="none" stroke="#9CC4FF" stroke-width="1.5" stroke-dasharray="2 8" stroke-linecap="round"/>
+<g transform="translate(660 134) scale(1 0.2018)"><g class="orb"><ellipse cx="545" cy="0" rx="7" ry="34.7" fill="#9CC4FF"/></g></g>
+<circle cx="190" cy="134" r="78" fill="#12233F" stroke="#9CC4FF" stroke-width="1.5"/>
+<ellipse cx="190" cy="134" rx="78" ry="26" fill="none" stroke="#2C4672" stroke-width="1"/>
+<ellipse cx="190" cy="134" rx="30" ry="78" fill="none" stroke="#2C4672" stroke-width="1"/>
+<circle cx="190" cy="134" r="104" fill="none" stroke="#F08A3C" stroke-width="1.5" opacity=".8"/>
+<g transform="translate(190 134)"><g class="orb2"><circle cx="104" cy="0" r="6" fill="#F08A3C"/></g></g>
+<circle cx="1105" cy="134" r="46" fill="#2A2F3A" stroke="#C9CEDA" stroke-width="1.5"/>
+<circle cx="1090" cy="118" r="9" fill="none" stroke="#4A5368" stroke-width="1.5"/><circle cx="1122" cy="140" r="6" fill="none" stroke="#4A5368" stroke-width="1.5"/><circle cx="1096" cy="152" r="4" fill="none" stroke="#4A5368" stroke-width="1.5"/>
+<circle cx="1105" cy="180" r="11" fill="none" stroke="#ECEEF2" stroke-width="1" opacity=".6"/>
+<circle class="st" cx="1105" cy="180" r="5" fill="#ECEEF2" style="animation-duration:2s"/>
+<text x="190" y="139" text-anchor="middle" fill="#9CC4FF" class="svglab" aria-hidden="true">EARTH</text>
+<text x="1105" y="72" text-anchor="middle" fill="#C9CEDA" class="svglab" aria-hidden="true">MOON</text>
+<text x="1105" y="222" text-anchor="middle" fill="#ECEEF2" class="svglab" aria-hidden="true">SOUTH POLE</text>
+</svg>
+<div class="intro">
+<p class="big">Two camps are racing to land crews, and then build a permanent base, at the Moon's south pole. Washington says early 2028.<a class="cite" data-cite="artemis4"></a> Beijing says before 2030.<a class="cite" data-cite="cn-plan"></a> Neither has flown a crew lander yet. This is who is in the race, who is allied with whom, how far each has got, and what it changes on Earth.</p>
+<div class="key">
+<span class="lab">Where crews have actually flown · not to scale</span>
+<div class="kr"><span class="dot" style="background:var(--us)"></span><span><strong>US-led camp.</strong> Artemis II took four astronauts around the Moon and back, April 2026.<a class="cite" data-cite="artemis2"></a></span></div>
+<div class="kr"><span class="dot" style="background:var(--cn)"></span><span><strong>China-led camp.</strong> Crews fly in low Earth orbit aboard the Tiangong station.<a class="cite" data-cite="tiangong"></a></span></div>
+<div class="kr"><span class="dot" style="background:var(--fg)"></span><span><strong>The target.</strong> No crew from either camp has reached the south pole.</span></div>
+</div>
+</div>
+<div class="stats">
+<div><span class="num us" data-count="78">78</span><span>countries have signed the US-led Artemis Accords, up from 59 a year ago<a class="cite" data-cite="accords"></a></span></div>
+<div><span class="num cn" data-count="13">13</span><span>states are in the China–Russia lunar station project (Beijing counts 17 with organisations)<a class="cite" data-cite="ilrs"></a></span></div>
+<div><span class="num" data-count="292">292</span><span>orbital launch attempts in 2026 to 11 December. US 166, China 90, Russia 19<a class="cite" data-cite="launches"></a></span></div>
+<div><span class="num" data-count="65" data-suffix="%">65%</span><span>of all working satellites belong to one company's network: Starlink, 11,177 of 17,316<a class="cite" data-cite="satellites"></a></span></div>
+</div>
+<div class="latest">
+<div class="row-between"><span class="lab">Latest</span><a class="more" href="#news">All news →</a></div>
+<ol class="feed" id="latest"></ol>
+</div>
+</section>
 
-    <script type="module" src="app.js"></script>
-  </body>
+<!-- ============ News ============ -->
+<section class="panel" id="panel-news" role="tabpanel" aria-labelledby="tab-news" hidden>
+<div class="hd"><span class="lab">The news</span><h2 class="h2">Everything that moved the race</h2></div>
+<div class="pills" id="cats" role="group" aria-label="Filter by topic"></div>
+<ol class="feed" id="news-list"></ol>
+</section>
+
+<!-- ============ Goals ============ -->
+<section class="panel" id="panel-goals" role="tabpanel" aria-labelledby="tab-goals" hidden>
+<div class="hd"><span class="lab">The goals</span><h2 class="h2">What they are racing for</h2></div>
+<div class="grid g340">
+<div class="card"><svg width="30" height="30" viewBox="0 0 28 28" class="ico" aria-hidden="true"><path d="M6 25V4M6 5h14l-3 4.5 3 4.5H6"/></svg><h3 class="h3">Boots back on the Moon</h3><p class="p">Nobody has stood on the Moon since Apollo 17 in December 1972. Landing a crew first is the headline contest, and the one both capitals have put a date on.</p>
+<div class="vs"><div class="ev"><span class="bk us">US-led</span><span>Artemis IV, early 2028<a class="cite" data-cite="artemis4"></a></span></div><div class="ev"><span class="bk cn">China-led</span><span>Mengzhou and Lanyue, before 2030<a class="cite" data-cite="cn-plan"></a></span></div></div></div>
+<div class="card"><svg width="30" height="30" viewBox="0 0 28 28" class="ico" aria-hidden="true"><path d="M14 3c4 6 8 9.5 8 14a8 8 0 0 1-16 0c0-4.5 4-8 8-14z"/></svg><h3 class="h3">The south pole's water ice</h3><p class="p">Craters near the pole never see sunlight and may hold ice: drinking water, oxygen and rocket propellant that would not have to be hauled from Earth. How much is reachable is still unmeasured.</p>
+<div class="vs"><div class="ev"><span class="bk us">US-led</span><span>VIPER rover on a Blue Moon lander, as soon as late 2027<a class="cite" data-cite="viper"></a></span></div><div class="ev"><span class="bk cn">China-led</span><span>Chang'e-7 with a crater hopper, slipped to 2027<a class="cite" data-cite="change7"></a></span></div></div></div>
+<div class="card"><svg width="30" height="30" viewBox="0 0 28 28" class="ico" aria-hidden="true"><path d="M3 23h22M6 23a8 8 0 0 1 16 0M12 23v-5h4v5"/></svg><h3 class="h3">A base, not a visit</h3><p class="p">In March 2026 NASA paused Gateway, its planned station in lunar orbit, indefinitely, to build on the surface instead.<a class="cite" data-cite="gateway"></a> China and Russia have planned a surface station since 2021.</p>
+<div class="vs"><div class="ev"><span class="bk us">US-led</span><span>Moon Base: $20B over seven years, long-stay habitation from 2032<a class="cite" data-cite="moonbase"></a></span></div><div class="ev"><span class="bk cn">China-led</span><span>ILRS basic station by 2035<a class="cite" data-cite="ilrs"></a></span></div></div></div>
+<div class="card"><svg width="30" height="30" viewBox="0 0 28 28" class="ico" aria-hidden="true"><circle cx="14" cy="14" r="1.8"/><ellipse cx="14" cy="14" rx="11.5" ry="4.5"/><ellipse cx="14" cy="14" rx="11.5" ry="4.5" transform="rotate(60 14 14)"/><ellipse cx="14" cy="14" rx="11.5" ry="4.5" transform="rotate(120 14 14)"/></svg><h3 class="h3">Nuclear power on the surface</h3><p class="p">Lunar night lasts two weeks, so a permanent base needs a reactor. Whoever installs one first also gets to draw a safety perimeter around it.</p>
+<div class="vs"><div class="ev"><span class="bk us">US-led</span><span>Reactor ready to launch by 2030<a class="cite" data-cite="us-reactor"></a></span></div><div class="ev"><span class="bk cn">China-led</span><span>Joint reactor with Russia, 2033–36<a class="cite" data-cite="ilrs-reactor"></a></span></div></div></div>
+<div class="card"><svg width="30" height="30" viewBox="0 0 28 28" class="ico" aria-hidden="true"><circle cx="11" cy="17" r="7.5"/><path d="M17 11l7-7M18.5 4H24v5.5"/></svg><h3 class="h3">First samples from Mars</h3><p class="p">Congress left NASA's Mars Sample Return unfunded in January 2026.<a class="cite" data-cite="msr"></a> That leaves China's mission as the front-runner to bring Martian rock to Earth.</p>
+<div class="vs"><div class="ev"><span class="bk us">US-led</span><span>Sample return unfunded since January 2026</span></div><div class="ev"><span class="bk cn">China-led</span><span>Tianwen-3 launches 2028, samples about 2031<a class="cite" data-cite="tianwen3"></a></span></div></div></div>
+<div class="card"><svg width="30" height="30" viewBox="0 0 28 28" class="ico" aria-hidden="true"><circle cx="14" cy="14" r="4"/><ellipse cx="14" cy="14" rx="12" ry="5" transform="rotate(-25 14 14)"/><circle cx="24" cy="8.5" r="1.4" fill="#ECEEF2"/></svg><h3 class="h3">Command of Earth orbit</h3><p class="p">Broadband megaconstellations, missile-defence layers, and whichever stations replace the ISS when it retires around 2030.</p>
+<div class="vs"><div class="ev"><span class="bk us">US-led</span><span>Starlink at 11,177 satellites; first commercial station, Haven-1, due Q1 2027<a class="cite" data-cite="haven1"></a></span></div><div class="ev"><span class="bk cn">China-led</span><span>Guowang and Qianfan: roughly 530 of 28,000 planned; Tiangong crewed since 2022<a class="cite" data-cite="satellites"></a></span></div></div></div>
+</div>
+<figure class="card crater">
+<span class="lab">Why the south pole: a crater in cross-section · schematic</span>
+<div class="split">
+<svg viewBox="0 0 1300 230" role="img" aria-label="Cross-section of a polar crater. Low sunlight grazes the rim, which stays lit, while the crater floor stays in permanent shadow where ice may survive. A hopping probe and a rover are shown heading down into the dark." class="wide">
+<path d="M0 110L360 110C400 110 420 96 450 84L486 96C530 190 580 204 650 204C720 204 770 190 814 96L850 84C880 96 900 110 940 110L1300 110L1300 230L0 230Z" fill="#1A2030" stroke="#4A5368" stroke-width="1.5"/>
+<path d="M486 96C530 190 580 204 650 204C720 204 770 190 814 96Z" fill="#05070B"/>
+<circle cx="56" cy="66" r="17" fill="#ECEEF2"/>
+<path d="M84 67L448 82M84 67L848 82M84 70L1290 100" fill="none" stroke="#ECEEF2" stroke-width="1" stroke-dasharray="3 7" opacity=".5"/>
+<path d="M441 82l4-11h10l4 11M439 86l4-4M461 86l-4-4" fill="none" stroke="#F08A3C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M458 70Q520 6 596 190" fill="none" stroke="#F08A3C" stroke-width="1.5" stroke-dasharray="5 6" stroke-linecap="round"/>
+<circle cx="596" cy="192" r="5" fill="#F08A3C"/>
+<path d="M840 82L726 188" fill="none" stroke="#9CC4FF" stroke-width="1.5" stroke-dasharray="5 6" stroke-linecap="round"/>
+<rect x="708" y="184" width="18" height="9" rx="2" fill="#9CC4FF"/>
+<path class="st" d="M640 196l4-5 4 5-4 5zM668 198l3-4 3 4-3 4zM618 198l3-4 3 4-3 4z" fill="#ECEEF2"/>
+<g class="num-pin"><circle cx="450" cy="40" r="13"/><text x="450" y="45">1</text><circle cx="650" cy="150" r="13"/><text x="650" y="155">2</text><circle cx="560" cy="44" r="13"/><text x="560" y="49">3</text></g>
+</svg>
+<div class="notes">
+<p class="p"><strong>1 · The sunlit rim.</strong> The Sun sits low, so high ground stays lit for long stretches. That means power, and the rim of Shackleton crater is Chang'e-7's preferred landing site.<a class="cite" data-cite="change7"></a></p>
+<p class="p"><strong>2 · The permanent shadow.</strong> Floors the Sun never reaches are among the coldest places in the Solar System, cold enough for ice to survive.</p>
+<p class="p"><strong>3 · Going in to check.</strong> China's mission carries a hopping probe (orange); NASA's VIPER is a rover (blue).<a class="cite" data-cite="viper"></a> Both exist to measure what is down there.</p>
+</div>
+</div>
+</figure>
+</section>
+
+<!-- ============ Players ============ -->
+<section class="panel" id="panel-players" role="tabpanel" aria-labelledby="tab-players" hidden>
+<div class="hd"><span class="lab">The players</span><h2 class="h2">Who is in the race</h2></div>
+<div class="scroll-x">
+<table class="t">
+<thead><tr><th scope="col" style="width:17%">Player</th><th scope="col" style="width:15%">Camp</th><th scope="col" style="width:42%">Where it stands</th><th scope="col" style="width:26%">Next up</th></tr></thead>
+<tbody>
+<tr><th scope="row"><div class="pl">United States</div><div class="sub">NASA, SpaceX, Blue Origin</div></th><td class="us">Leads Artemis</td><td>Flew a crew around the Moon in April 2026<a class="cite" data-cite="artemis2"></a> and got Starship to orbit.<a class="cite" data-cite="starship"></a> Neither crew lander has flown; refuelling in orbit is unproven.</td><td>Artemis III docking test, 2027.<a class="cite" data-cite="artemis3"></a> Landing: Artemis IV, early 2028.<a class="cite" data-cite="artemis4"></a></td></tr>
+<tr><th scope="row"><div class="pl">China</div><div class="sub">CMSA, CNSA</div></th><td class="cn">Leads ILRS</td><td>Runs its own station, Tiangong.<a class="cite" data-cite="tiangong"></a> Tested Long March 10 and Mengzhou's abort system in February.<a class="cite" data-cite="lm10"></a> Postponed Chang'e-7 in August.<a class="cite" data-cite="change7"></a></td><td>Mengzhou-1 orbital flight, reportedly early 2027.<a class="cite" data-cite="mengzhou"></a> Crew landing before 2030.<a class="cite" data-cite="cn-plan"></a></td></tr>
+<tr><th scope="row"><div class="pl">Russia</div><div class="sub">Roscosmos</div></th><td class="cn">ILRS co-founder</td><td>The junior partner. No lunar mission since Luna-25 crashed in 2023; its main offer is the plan for a lunar reactor.<a class="cite" data-cite="ilrs-reactor"></a></td><td>Luna-26 orbiter, 2028. Luna-27 landers, 2029–30.<a class="cite" data-cite="luna"></a></td></tr>
+<tr><th scope="row"><div class="pl">Europe</div><div class="sub">ESA</div></th><td class="us">Artemis partner</td><td>Builds Orion's service module and has the pilot's seat on Artemis III.<a class="cite" data-cite="esa"></a> Exposed by the Gateway pause: more than half its modules were European-built.<a class="cite" data-cite="gateway"></a></td><td>Argonaut cargo lander, end of 2030.<a class="cite" data-cite="esa"></a></td></tr>
+<tr><th scope="row"><div class="pl">India</div><div class="sub">ISRO</div></th><td class="mid">Accords signatory, own programme</td><td>Landed near the south pole in 2023. Human spaceflight has slipped: its first uncrewed orbital test has not flown, and is now no earlier than February 2027.<a class="cite" data-cite="gaganyaan"></a></td><td>First uncrewed Gaganyaan flight, February 2027 at the earliest; a crew follows three uncrewed flights.<a class="cite" data-cite="gaganyaan"></a></td></tr>
+<tr><th scope="row"><div class="pl">Japan</div><div class="sub">JAXA</div></th><td class="us">Artemis partner</td><td>Trading a crew rover developed with Toyota for two seats on Artemis landings; the shared goal is that a Japanese astronaut is the first non-American on the Moon.<a class="cite" data-cite="jaxa"></a></td><td>Polar ice rover with India, no earlier than 2028.<a class="cite" data-cite="jaxa"></a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ============ Alliances ============ -->
+<section class="panel" id="panel-alliances" role="tabpanel" aria-labelledby="tab-alliances" hidden>
+<div class="hd"><span class="lab">The alliances</span><h2 class="h2">Two camps, and a growing middle</h2></div>
+<div class="card map-card">
+<div class="row-between">
+<span class="lab">Map of the camps · December 2026</span>
+<div class="pills" id="camps" role="group" aria-label="Highlight a camp">
+<button data-camp="all" aria-pressed="true"><span class="dot" style="background:#6B7488"></span>All</button>
+<button data-camp="A" aria-pressed="false"><span class="dot" style="background:var(--us)"></span>Artemis Accords · 78</button>
+<button data-camp="I" aria-pressed="false"><span class="dot" style="background:var(--cn)"></span>ILRS · 13</button>
+<button data-camp="B" aria-pressed="false"><span class="dot" style="background:var(--fg)"></span>Both · 3</button>
+</div>
+</div>
+<svg viewBox="0 0 1295 466" role="img" aria-label="Dotted world map. Blue marks the 78 Artemis Accords signatories, including the Americas, most of Europe, India, Japan and Australia. Orange marks the 13 ILRS states, led by China and Russia. White marks Thailand, Senegal and Serbia, which have signed both. Grey land has signed neither." class="map">
+<path d="M995.3 70.3h7.42M1017.5 70.3h0.02M965.7 77.7h14.82M995.3 77.7h59.22M736.3 85.1h0.02M965.7 85.1h88.82M691.9 92.5h7.42M973.1 92.5h74.02M632.7 99.9h7.42M699.3 99.9h0.02M780.7 99.9h14.82M899.1 99.9h7.42M921.3 99.9h0.02M987.9 99.9h51.82M1098.9 99.9h0.02M706.7 107.3h0.02M780.7 107.3h0.02M795.5 107.3h0.02M832.5 107.3h22.22M899.1 107.3h22.22M1017.5 107.3h0.02M1091.5 107.3h14.82M832.5 114.7h29.62M884.3 114.7h14.82M1091.5 114.7h7.42M662.3 122.1h0.02M780.7 122.1h7.42M802.9 122.1h7.42M832.5 122.1h59.22M625.3 129.5h37.02M765.9 129.5h118.42M625.3 136.9h44.42M765.9 136.9h0.02M780.7 136.9h103.62M617.9 144.3h74.02M706.7 144.3h14.82M788.1 144.3h81.42M928.7 144.3h14.82M603.1 151.7h111.02M802.9 151.7h0.02M817.7 151.7h44.42M921.3 151.7h22.22M958.3 151.7h0.02M987.9 151.7h7.42M580.9 159.1h140.62M832.5 159.1h22.22M936.1 159.1h14.82M965.7 159.1h0.02M987.9 159.1h7.42M580.9 166.5h133.22M817.7 166.5h0.02M950.9 166.5h0.02M980.5 166.5h7.42M329.3 173.9h0.02M573.5 173.9h148.02M817.7 173.9h0.02M973.1 173.9h22.22M344.1 181.3h0.02M566.1 181.3h192.42M973.1 181.3h29.62M358.9 188.7h0.02M573.5 188.7h192.42M980.5 188.7h7.42M1002.7 188.7h7.42M299.7 196.1h0.02M580.9 196.1h185.02M795.5 196.1h0.02M810.3 196.1h7.42M980.5 196.1h7.42M1017.5 196.1h0.02M292.3 203.5h22.22M588.3 203.5h185.02M788.1 203.5h22.22M1024.9 203.5h0.02M595.7 210.9h44.42M654.9 210.9h7.42M677.1 210.9h111.02M995.3 210.9h0.02M1010.1 210.9h14.82M314.5 218.3h0.02M373.7 218.3h0.02M573.5 218.3h66.62M684.5 218.3h96.22M810.3 218.3h0.02M995.3 218.3h0.02M1017.5 218.3h0.02M321.9 225.7h0.02M580.9 225.7h14.82M625.3 225.7h14.82M677.1 225.7h133.22M410.7 233.1h0.02M588.3 233.1h7.42M625.3 233.1h14.82M677.1 233.1h133.22M928.7 233.1h0.02M410.7 240.5h14.82M595.7 240.5h0.02M669.7 240.5h133.22M987.9 240.5h0.02M1054.5 240.5h0.02M410.7 247.9h14.82M669.7 247.9h125.82M995.3 247.9h0.02M1054.5 247.9h7.42M669.7 255.3h118.42M995.3 255.3h7.42M1032.3 255.3h29.62M662.3 262.7h81.42M758.5 262.7h22.22M1002.7 262.7h7.42M1039.7 262.7h22.22M1121.1 262.7h0.02M669.7 270.1h103.62M1010.1 270.1h7.42M1039.7 270.1h14.82M1076.7 270.1h0.02M1121.1 270.1h0.02M1135.9 270.1h14.82M684.5 277.5h88.82M1017.5 277.5h0.02M1135.9 277.5h29.62M699.3 284.9h0.02M714.1 284.9h59.22M1024.9 284.9h14.82M1143.3 284.9h29.62M714.1 292.3h59.22M1091.5 292.3h0.02M1150.7 292.3h7.42M1172.9 292.3h0.02M373.7 299.7h0.02M388.5 299.7h0.02M721.5 299.7h51.82M381.1 307.1h7.42M403.3 307.1h0.02M721.5 307.1h51.82M810.3 307.1h0.02M381.1 314.5h14.82M714.1 314.5h59.22M802.9 314.5h7.42M373.7 321.9h37.02M721.5 321.9h44.42M795.5 321.9h14.82M381.1 329.3h29.62M677.1 329.3h22.22M728.9 329.3h29.62M795.5 329.3h14.82M381.1 336.7h14.82M684.5 336.7h14.82M736.3 336.7h22.22M795.5 336.7h7.42M684.5 344.1h14.82M751.1 344.1h7.42M795.5 344.1h7.42M684.5 351.5h14.82M751.1 351.5h0.02M795.5 351.5h0.02M691.9 358.9h7.42M743.7 358.9h0.02M728.9 366.3h7.42" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 7.4" stroke="#465069"></path>
+<path d="M25.9 3.7h214.62M270.1 3.7h0.02M284.9 3.7h14.82M314.5 3.7h7.42M351.5 3.7h22.22M440.3 3.7h88.82M691.9 3.7h44.42M25.9 11.1h296.02M366.3 11.1h22.22M432.9 11.1h66.62M684.5 11.1h51.82M18.5 18.5h281.22M314.5 18.5h0.02M344.1 18.5h37.02M440.3 18.5h37.02M551.3 18.5h22.22M677.1 18.5h29.62M721.5 18.5h14.82M18.5 25.9h266.42M366.3 25.9h14.82M447.7 25.9h22.22M662.3 25.9h29.62M714.1 25.9h29.62M18.5 33.3h59.22M92.5 33.3h185.02M344.1 33.3h22.22M455.1 33.3h14.82M647.5 33.3h44.42M714.1 33.3h14.82M33.3 40.7h22.22M122.1 40.7h155.42M344.1 40.7h29.62M388.5 40.7h0.02M654.9 40.7h37.02M714.1 40.7h22.22M136.9 48.1h162.82M351.5 48.1h44.42M610.5 48.1h7.42M662.3 48.1h0.02M677.1 48.1h7.42M714.1 48.1h14.82M144.3 55.5h177.62M344.1 55.5h66.62M603.1 55.5h0.02M617.9 55.5h0.02M662.3 55.5h7.42M714.1 55.5h7.42M151.7 62.9h266.42M595.7 62.9h7.42M617.9 62.9h14.82M647.5 62.9h66.62M159.1 70.3h259.02M617.9 70.3h148.02M166.5 77.7h214.62M418.1 77.7h7.42M625.3 77.7h155.42M173.9 85.1h125.82M314.5 85.1h74.02M625.3 85.1h103.62M743.7 85.1h22.22M173.9 92.5h125.82M314.5 92.5h0.02M336.7 92.5h59.22M625.3 92.5h44.42M684.5 92.5h0.02M714.1 92.5h22.22M758.5 92.5h0.02M173.9 99.9h125.82M314.5 99.9h51.82M603.1 99.9h22.22M669.7 99.9h7.42M714.1 99.9h14.82M839.9 99.9h29.62M1158.1 99.9h0.02M173.9 107.3h185.02M603.1 107.3h29.62M684.5 107.3h0.02M714.1 107.3h51.82M788.1 107.3h0.02M862.1 107.3h29.62M1150.7 107.3h0.02M173.9 114.7h177.62M595.7 114.7h29.62M706.7 114.7h7.42M728.9 114.7h59.22M802.9 114.7h0.02M869.5 114.7h7.42M1150.7 114.7h0.02M181.3 122.1h162.82M610.5 122.1h7.42M736.3 122.1h37.02M795.5 122.1h0.02M1098.9 122.1h7.42M1143.3 122.1h0.02M188.7 129.5h155.42M610.5 129.5h7.42M906.5 129.5h14.82M1098.9 129.5h0.02M1121.1 129.5h14.82M196.1 136.9h133.22M603.1 136.9h14.82M773.3 136.9h0.02M906.5 136.9h14.82M1113.7 136.9h0.02M203.5 144.3h118.42M595.7 144.3h14.82M758.5 144.3h22.22M913.9 144.3h7.42M218.3 151.7h51.82M321.9 151.7h7.42M595.7 151.7h0.02M758.5 151.7h37.02M906.5 151.7h7.42M210.9 159.1h0.02M225.7 159.1h37.02M329.3 159.1h0.02M765.9 159.1h44.42M884.3 159.1h44.42M958.3 159.1h0.02M973.1 159.1h7.42M1024.9 159.1h0.02M233.1 166.5h29.62M773.3 166.5h37.02M832.5 166.5h0.02M884.3 166.5h59.22M958.3 166.5h14.82M1024.9 166.5h0.02M240.5 173.9h22.22M773.3 173.9h37.02M825.1 173.9h22.22M884.3 173.9h81.42M1010.1 173.9h14.82M240.5 181.3h22.22M299.7 181.3h0.02M780.7 181.3h59.22M891.7 181.3h59.22M1010.1 181.3h14.82M247.9 188.7h22.22M292.3 188.7h7.42M366.3 188.7h0.02M788.1 188.7h51.82M899.1 188.7h37.02M1017.5 188.7h0.02M262.7 196.1h29.62M788.1 196.1h0.02M802.9 196.1h0.02M825.1 196.1h0.02M906.5 196.1h22.22M1024.9 196.1h0.02M1076.7 196.1h0.02M906.5 203.5h14.82M1076.7 203.5h0.02M647.5 210.9h0.02M669.7 210.9h0.02M906.5 210.9h14.82M1032.3 210.9h0.02M358.9 218.3h0.02M647.5 218.3h29.62M788.1 218.3h0.02M913.9 218.3h7.42M1024.9 218.3h0.02M351.5 225.7h7.42M603.1 225.7h14.82M647.5 225.7h22.22M913.9 225.7h0.02M1091.5 225.7h0.02M344.1 233.1h22.22M381.1 233.1h0.02M603.1 233.1h14.82M647.5 233.1h22.22M1091.5 233.1h0.02M344.1 240.5h29.62M432.9 240.5h0.02M603.1 240.5h0.02M654.9 240.5h7.42M1002.7 240.5h7.42M1061.9 240.5h0.02M344.1 247.9h29.62M395.9 247.9h7.42M432.9 247.9h7.42M1002.7 247.9h7.42M1047.1 247.9h0.02M336.7 255.3h44.42M395.9 255.3h51.82M1010.1 255.3h0.02M336.7 262.7h118.42M336.7 270.1h140.62M329.3 277.5h162.82M677.1 277.5h0.02M336.7 284.9h162.82M677.1 284.9h14.82M706.7 284.9h0.02M344.1 292.3h148.02M684.5 292.3h22.22M344.1 299.7h22.22M381.1 299.7h0.02M395.9 299.7h88.82M684.5 299.7h29.62M351.5 307.1h22.22M395.9 307.1h0.02M410.7 307.1h74.02M684.5 307.1h29.62M1113.7 307.1h14.82M1158.1 307.1h0.02M351.5 314.5h22.22M403.3 314.5h81.42M677.1 314.5h29.62M1098.9 314.5h29.62M1158.1 314.5h0.02M366.3 321.9h0.02M418.1 321.9h59.22M677.1 321.9h37.02M1084.1 321.9h81.42M373.7 329.3h0.02M418.1 329.3h59.22M706.7 329.3h14.82M1084.1 329.3h81.42M373.7 336.7h0.02M403.3 336.7h74.02M706.7 336.7h22.22M1061.9 336.7h111.02M373.7 344.1h88.82M706.7 344.1h22.22M1054.5 344.1h125.82M373.7 351.5h74.02M706.7 351.5h0.02M721.5 351.5h7.42M1054.5 351.5h133.22M373.7 358.9h74.02M1054.5 358.9h140.62M366.3 366.3h74.02M1054.5 366.3h140.62M366.3 373.7h74.02M1061.9 373.7h125.82M366.3 381.1h66.62M1061.9 381.1h22.22M1128.5 381.1h59.22M366.3 388.5h51.82M1143.3 388.5h37.02M358.9 395.9h59.22M1150.7 395.9h29.62M1276.5 395.9h0.02M358.9 403.3h44.42M1276.5 403.3h7.42M358.9 410.7h37.02M358.9 418.1h29.62M1172.9 418.1h0.02M1261.7 418.1h7.42M358.9 425.5h22.22M1254.3 425.5h0.02M358.9 432.9h22.22M351.5 440.3h22.22M358.9 447.7h14.82M358.9 455.1h14.82M373.7 462.5h7.42" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 7.4" stroke="#9CC4FF" data-camp="A"></path>
+<path d="M743.7 3.7h14.82M832.5 3.7h458.82M743.7 11.1h29.62M788.1 11.1h503.22M743.7 18.5h14.82M780.7 18.5h510.62M751.1 25.9h532.82M736.3 33.3h0.02M751.1 33.3h451.42M1224.7 33.3h37.02M743.7 40.7h407.02M1224.7 40.7h0.02M736.3 48.1h399.62M1209.9 48.1h14.82M706.7 55.5h0.02M728.9 55.5h399.62M1209.9 55.5h14.82M721.5 62.9h436.62M1209.9 62.9h7.42M773.3 70.3h214.62M1010.1 70.3h0.02M1024.9 70.3h118.42M1158.1 70.3h0.02M788.1 77.7h170.22M987.9 77.7h0.02M1061.9 77.7h81.42M1158.1 77.7h0.02M773.3 85.1h185.02M1061.9 85.1h74.02M765.9 92.5h37.02M817.7 92.5h148.02M1054.5 92.5h74.02M802.9 99.9h0.02M825.1 99.9h7.42M876.9 99.9h14.82M913.9 99.9h0.02M928.7 99.9h51.82M1047.1 99.9h44.42M1106.3 99.9h14.82M802.9 107.3h7.42M928.7 107.3h81.42M1024.9 107.3h59.22M795.5 114.7h0.02M810.3 114.7h0.02M906.5 114.7h170.22M899.1 122.1h177.62M891.7 129.5h7.42M928.7 129.5h140.62M891.7 136.9h7.42M928.7 136.9h148.02M728.9 144.3h0.02M743.7 144.3h7.42M876.9 144.3h29.62M950.9 144.3h125.82M721.5 151.7h29.62M869.5 151.7h29.62M950.9 151.7h0.02M965.7 151.7h14.82M1002.7 151.7h74.02M728.9 159.1h22.22M862.1 159.1h14.82M1002.7 159.1h14.82M1032.3 159.1h37.02M721.5 166.5h29.62M876.9 166.5h0.02M995.3 166.5h22.22M1032.3 166.5h37.02M728.9 173.9h29.62M1002.7 173.9h0.02M1032.3 173.9h22.22M1032.3 188.7h0.02M307.1 210.9h7.42M366.3 218.3h0.02M366.3 225.7h37.02M373.7 233.1h0.02M388.5 233.1h14.82M381.1 240.5h22.22M381.1 247.9h7.42M388.5 255.3h0.02M736.3 344.1h7.42M714.1 351.5h0.02M736.3 351.5h7.42M706.7 358.9h29.62M691.9 366.3h29.62M743.7 366.3h0.02M699.3 373.7h37.02M699.3 381.1h29.62" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 7.4" stroke="#F08A3C" data-camp="I"></path>
+<path d="M706.7 92.5h0.02M706.7 99.9h0.02M995.3 188.7h0.02M573.5 196.1h0.02M995.3 196.1h14.82M566.1 203.5h14.82M995.3 203.5h22.22M573.5 210.9h14.82M1002.7 210.9h0.02M995.3 225.7h0.02M1002.7 233.1h0.02" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 7.4" stroke="#ECEEF2" data-camp="B"></path>
+<g fill="#121722" stroke="#9CC4FF" stroke-width="1.6" data-camp="A"><circle cx="702.4" cy="106.1" r="3.6"></circle><circle cx="816.2" cy="161.4" r="3.6"></circle><circle cx="752.5" cy="128.9" r="3.6"></circle><circle cx="651.8" cy="75.5" r="3.6"></circle><circle cx="682.7" cy="126.2" r="3.6"></circle><circle cx="841.8" cy="333.6" r="3.6"></circle><circle cx="334.7" cy="225.8" r="3.6"></circle><circle cx="740.2" cy="266.2" r="3.6"></circle><circle cx="1013.2" cy="254.3" r="3.6"></circle><circle cx="682.7" cy="88.6" r="3.6"></circle><circle cx="675.1" cy="96.5" r="3.6"></circle></g>
+<g fill="#ECEEF2" text-anchor="middle" aria-hidden="true" class="maplab"><text x="240" y="47">CANADA</text><text x="263" y="118">UNITED STATES</text><text x="437" y="299">BRAZIL</text><text x="980" y="33">RUSSIA</text><text x="1010" y="133">CHINA</text><text x="921" y="181">INDIA</text><text x="1125" y="355">AUSTRALIA</text></g>
+<g fill="none" stroke="#ECEEF2" stroke-width="1" aria-hidden="true"><path d="M560 205H532M1002 222L1040 246M707 104L700 136"></path></g>
+<g fill="#ECEEF2" aria-hidden="true" class="maplab"><text x="526" y="209" text-anchor="end">SENEGAL</text><text x="1044" y="252">THAILAND</text><text x="700" y="148" text-anchor="middle">SERBIA</text></g>
+</svg>
+<div class="map-counts"><span><strong class="us">75</strong> Artemis Accords only</span><span><strong>3</strong> signed both: Thailand, Senegal, Serbia</span><span><strong class="cn">10</strong> ILRS only</span></div>
+<span class="fine">Each dot is about two degrees of land, so borders are approximate. Territories are shown with their sovereign state. Rings mark signatories too small to show at this scale.</span>
+</div>
+<div class="grid g320">
+<div class="card" style="border-color:var(--us)">
+<div class="bignum"><span class="us">78</span><h3 class="h3">Artemis Accords<a class="cite" data-cite="accords"></a></h3></div>
+<span class="lab">US-led · since 2020</span>
+<p class="p">A set of principles, not a treaty: transparency, compatible hardware, "safety zones" around operations, and the right to extract and use lunar resources.</p>
+<div class="stack"><span class="lab us">Partners supplying hardware</span><span class="sm">ESA (Orion service module),<a class="cite" data-cite="esa"></a> Japan (crew rover),<a class="cite" data-cite="jaxa"></a> Italy (Moon Base habitat, agreed this month),<a class="cite" data-cite="moonbase"></a> Canada (flew an astronaut on Artemis II)<a class="cite" data-cite="canada"></a></span></div>
+</div>
+<div class="card" style="border-color:#6B7488">
+<div class="bignum"><span>3</span><h3 class="h3">Signed with both</h3></div>
+<span class="lab">The overlap</span>
+<p class="p">One is a rulebook, the other a building project, so a state can join both. Vietnam was the newest Accords signatory, in October.<a class="cite" data-cite="accords"></a></p>
+<div class="stack"><span class="lab">Keeping options open</span><span class="sm"><strong>UAE.</strong> An Accords founder that Roscosmos also names as an ILRS participant.<a class="cite" data-cite="ilrs"></a></span><span class="sm"><strong>Türkiye.</strong> Applied to join the ILRS, then signed the Accords in August.<a class="cite" data-cite="accords"></a></span><span class="sm"><strong>India.</strong> Signed the Accords in 2023, while Russia supplies seats and suits for its crew programme.<a class="cite" data-cite="gaganyaan"></a></span></div>
+</div>
+<div class="card" style="border-color:var(--cn)">
+<div class="bignum"><span class="cn">13</span><h3 class="h3">International Lunar Research Station<a class="cite" data-cite="ilrs"></a></h3></div>
+<span class="lab">China and Russia · since 2021</span>
+<p class="p">A construction programme rather than a rulebook: a robotic, later crewed, research station at the south pole, due in basic form by 2035. Beijing counted 17 countries and organisations in 2025.</p>
+<div class="stack"><span class="lab cn">Member states</span><span class="sm">China, Russia, Venezuela, South Africa, Azerbaijan, Pakistan, Belarus, Egypt, Thailand, Nicaragua, Serbia, Kazakhstan, Senegal</span></div>
+</div>
+</div>
+<div class="aside">
+<span class="lab">The legal fault line</span>
+<p class="p">The 1967 Outer Space Treaty bans national claims to the Moon but is silent on mining it or cordoning off a work site. The Accords say both are permitted. China and Russia have not signed them. In practice, whoever operates at the south pole first sets the precedent.</p>
+</div>
+</section>
+
+<!-- ============ Progress ============ -->
+<section class="panel" id="panel-progress" role="tabpanel" aria-labelledby="tab-progress" hidden>
+<div class="hd"><span class="lab">Progress</span><h2 class="h2">Who is actually closer to landing</h2></div>
+<div class="card ladder">
+<div class="row-wrap"><span class="lab">How far each piece of hardware has got</span><span class="fine">Four steps: in development · tested on the ground or at low altitude · flown in space · flown with crew</span></div>
+<div class="rung"><h3 class="h3">Heavy rocket</h3><div class="pair">
+<div class="item"><strong class="us">SLS</strong><div class="steps us" data-steps="4" role="img" aria-label="4 of 4 steps"></div><span class="sm">Flown twice, once with crew. The third rolls out for a fuelling test no earlier than 28 December.<a class="cite" data-cite="sls3"></a></span></div>
+<div class="item"><strong class="cn">Long March 10</strong><div class="steps cn" data-steps="2" role="img" aria-label="2 of 4 steps"></div><span class="sm">One low-altitude test of a single core. The full three-core rocket has not flown.<a class="cite" data-cite="lm10"></a></span></div>
+</div></div>
+<div class="rung"><h3 class="h3">Crew ship</h3><div class="pair">
+<div class="item"><strong class="us">Orion</strong><div class="steps us" data-steps="4" role="img" aria-label="4 of 4 steps"></div><span class="sm">Carried four astronauts around the Moon and back in April 2026.<a class="cite" data-cite="artemis2"></a></span></div>
+<div class="item"><strong class="cn">Mengzhou</strong><div class="steps cn" data-steps="2" role="img" aria-label="2 of 4 steps"></div><span class="sm">Abort tests passed, and a prototype flew in 2020. First orbital flight of the real ship: reportedly early 2027.<a class="cite" data-cite="mengzhou"></a></span></div>
+</div></div>
+<div class="rung"><h3 class="h3">Lunar lander</h3><div class="pair">
+<div class="item"><strong class="us">Starship HLS and Blue Moon</strong><div class="steps us" data-steps="2" role="img" aria-label="2 of 4 steps"></div><span class="sm">Neither lander has flown. Blue Origin's rocket has been grounded since a pad explosion in May; the company aims to fly again in January.<a class="cite" data-cite="newglenn"></a></span></div>
+<div class="item"><strong class="cn">Lanyue</strong><div class="steps cn" data-steps="2" role="img" aria-label="2 of 4 steps"></div><span class="sm">Landing-and-takeoff test on Earth in August 2025. No spaceflight yet.<a class="cite" data-cite="lanyue"></a></span></div>
+</div></div>
+</div>
+<div class="card">
+<span class="lab">Rocket launches needed to land one crew</span>
+<div class="grid g380">
+<div class="stack14">
+<div class="bignum"><span class="us">≈13</span><span class="p">United States, on the Starship route</span></div>
+<div class="rockets">
+<div><div class="rk-row"><span class="rk us-fill"></span></div><span class="lab xs">Crew</span></div>
+<div><div class="rk-row"><span class="rk us-fill"></span></div><span class="lab xs">Lander</span></div>
+<div><div class="rk-row"><span class="rk us-line"></span></div><span class="lab xs">Depot</span></div>
+<div><div class="rk-row" data-tankers="10"></div><span class="lab xs">Tankers to refuel it, about ten</span></div>
+</div>
+<span class="fine">An estimate: published tanker counts run from six to more than twenty.<a class="cite" data-cite="starship"></a></span>
+</div>
+<div class="stack14">
+<div class="bignum"><span class="cn">2</span><span class="p">China</span></div>
+<div class="rockets">
+<div><div class="rk-row"><span class="rk cn-fill"></span></div><span class="lab xs">Crew</span></div>
+<div><div class="rk-row"><span class="rk cn-fill"></span></div><span class="lab xs">Lander</span></div>
+</div>
+<span class="fine">Two Long March 10 rockets; crew ship and lander meet in lunar orbit.<a class="cite" data-cite="cn-plan"></a></span>
+</div>
+</div>
+</div>
+<p class="takeaway">The United States has flown more of its system, but its plan has more moving parts. China has flown less, but its plan is simpler.</p>
+</section>
+
+<!-- ============ Timeline ============ -->
+<section class="panel" id="panel-timeline" role="tabpanel" aria-labelledby="tab-timeline" hidden>
+<div class="hd"><span class="lab">Timeline</span><h2 class="h2">Done, slipped and still to come</h2></div>
+<div class="legend">
+<span class="strong">Pick a year.</span>
+<div class="ev"><span class="tg done">DONE</span><span>Happened</span></div>
+<div class="ev"><span class="tg slipped">SLIPPED</span><span>Setback or delay</span></div>
+<div class="ev"><span class="tg target">TARGET</span><span>Stated plan, not yet flown</span></div>
+</div>
+<div class="years" id="years" role="group" aria-label="Choose a year"></div>
+<div class="lanes" aria-live="polite">
+<div class="lane"><span class="lab us">US-led · <span class="sel-label"></span></span><div id="lane-us"></div></div>
+<div class="lane"><span class="lab cn">China-led · <span class="sel-label"></span></span><div id="lane-cn"></div></div>
+<div class="lane"><span class="lab">Others · <span class="sel-label"></span></span><div id="lane-ot"></div></div>
+</div>
+</section>
+
+<!-- ============ On Earth ============ -->
+<section class="panel" id="panel-earth" role="tabpanel" aria-labelledby="tab-earth" hidden>
+<div class="hd"><span class="lab">Ramifications</span><h2 class="h2">What it changes on Earth</h2></div>
+<div class="grid g280">
+<div class="card"><span class="lab">Orbital launch attempts, 2026 to 11 Dec<a class="cite" data-cite="launches"></a></span>
+<div class="bars">
+<div><div class="bl"><span>United States</span><strong>166</strong></div><span class="bar" style="width:100%;background:var(--us)"></span></div>
+<div><div class="bl"><span>China</span><strong>90</strong></div><span class="bar" style="width:54.2%;background:var(--cn)"></span></div>
+<div><div class="bl"><span>Russia</span><strong>19</strong></div><span class="bar" style="width:11.4%;background:#6B7488"></span></div>
+<div><div class="bl"><span>Everyone else</span><strong>17</strong></div><span class="bar" style="width:10.2%;background:#6B7488"></span></div>
+</div>
+<span class="fine foot-note">Trackers differ slightly: Jonathan McDowell counted 278 through 26 November, listing Rocket Lab's New Zealand launches separately.</span></div>
+<div class="card"><span class="lab">Working satellites, 26 Nov 2026<a class="cite" data-cite="satellites"></a></span>
+<div class="waffle" data-on="65" data-total="100" role="img" aria-label="100 squares, 65 of them Starlink"></div>
+<div class="bl"><span><strong class="us">Starlink</strong> 11,177</span><span><strong>All others</strong> 6,139</span></div>
+<span class="fine foot-note">Next, as of 8 December: OneWeb 683, Amazon Leo 428, Guowang 282, Qianfan 254.</span></div>
+<div class="card"><span class="lab">US Space Force budget<a class="cite" data-cite="spaceforce"></a></span>
+<div class="bars">
+<div><div class="bl"><span>Fiscal 2026, enacted</span><strong>≈$32B</strong></div><span class="bar" style="width:45%;background:#6B7488"></span></div>
+<div><div class="bl"><span>2027, requested</span><strong>$71.1B</strong></div><span class="bar" style="width:100%;background:var(--us)"></span></div>
+<div><div class="bl"><span>2027, Senate bill</span><strong>$54.7B</strong></div><span class="bar" style="width:77%;background:var(--us)"></span></div>
+</div>
+<span class="fine foot-note">The 2026 request, with reconciliation money, was about $40B.</span></div>
+<div class="card"><span class="lab">Golden Dome: two price tags<a class="cite" data-cite="goldendome"></a></span>
+<div class="bars">
+<div><div class="bl"><span>Pentagon estimate, 10 years</span><strong>$185B</strong></div><span class="bar" style="width:15.4%;background:var(--us)"></span></div>
+<div><div class="bl"><span>Budget office, 20 years</span><strong>≈$1.2T</strong></div><span class="bar" style="width:100%;background:#6B7488"></span></div>
+</div>
+<span class="fine foot-note">The Congressional Budget Office costed a notional system across every layer; the space-based interceptors were about $743B of it.</span></div>
+</div>
+<div class="grid g320 gap40">
+<div class="col">
+<h3 class="h3c"><svg width="26" height="26" viewBox="0 0 28 28" class="ico" aria-hidden="true"><circle cx="14" cy="14" r="11"/><path d="M3 14h22M14 3c4 3 4 19 0 22M14 3c-4 3-4 19 0 22"/></svg>Political</h3>
+<div><div class="pt">Precedent beats paper</div><p class="p">With no agreed rules on lunar resources, the first long-term operator at the south pole defines what a "safety zone" means in practice.</p></div>
+<div><div class="pt">The dates are political</div><p class="p">A December 2025 executive order set a US return by 2028,<a class="cite" data-cite="eo14369"></a> and NASA's chief has promised it within this presidential term.<a class="cite" data-cite="artemis4"></a> Beijing has held to "before 2030".<a class="cite" data-cite="cn-plan"></a></p></div>
+<div><div class="pt">The middle is growing</div><p class="p">The Accords gained 19 signatories in 2026,<a class="cite" data-cite="accords"></a> yet three states sit in both camps and India, the UAE and Türkiye keep their options open.</p></div>
+</div>
+<div class="col">
+<h3 class="h3c"><svg width="26" height="26" viewBox="0 0 28 28" class="ico" aria-hidden="true"><path d="M14 3l9 3.5v7c0 6-4 9.5-9 11.5-5-2-9-5.5-9-11.5v-7z"/></svg>Military</h3>
+<div><div class="pt">Interceptors in orbit</div><p class="p">Golden Dome has let 20 contracts, worth up to $3.2B, to 12 companies for space-based interceptors, with integration planned by 2028.<a class="cite" data-cite="goldendome"></a></p></div>
+<div><div class="pt">13 countries building counterspace weapons</div><p class="p">That is the Secure World Foundation's 2026 count. What is used day to day is jamming and spoofing, not satellite-killing missiles.<a class="cite" data-cite="swf"></a></p></div>
+<div><div class="pt">The Moon's neighbourhood is in scope</div><p class="p">US policy now directs the detection and countering of threats out to cislunar space, including any nuclear weapon placed in space.<a class="cite" data-cite="eo14369"></a></p></div>
+</div>
+<div class="col">
+<h3 class="h3c"><svg width="26" height="26" viewBox="0 0 28 28" class="ico" aria-hidden="true"><path d="M3 24V13l7 4v-4l7 4V5h6v19z"/></svg>Industrial</h3>
+<div><div class="pt">A $1.75T launch company</div><p class="p">SpaceX's June 2026 listing raised about $75B, the largest IPO on record.<a class="cite" data-cite="spacex-ipo"></a> One firm now operates most of the world's working satellites<a class="cite" data-cite="satellites"></a> and builds one of NASA's two crew landers.</p></div>
+<div><div class="pt">Single points of failure</div><p class="p">Blue Origin's only New Glenn pad was wrecked in May. The backup US lander and Amazon's constellation have both waited on its repair.<a class="cite" data-cite="newglenn"></a></p></div>
+<div><div class="pt">China's catch-up is real but early</div><p class="p">90 launches by mid-December against 92 in all of 2025,<a class="cite" data-cite="launches"></a> a booster recovered at sea in July,<a class="cite" data-cite="lm10b"></a> and two broadband networks that are about 2% deployed.<a class="cite" data-cite="satellites"></a></p></div>
+</div>
+</div>
+</section>
+
+<!-- ============ 2027 watch ============ -->
+<section class="panel" id="panel-watch" role="tabpanel" aria-labelledby="tab-watch" hidden>
+<div class="hd"><span class="lab">What to watch</span><h2 class="h2">Six tests for 2027</h2></div>
+<div class="grid g340 watch">
+<div class="w"><span class="wn us">01</span><div><span class="lab">Early 2027</span><h3 class="h3">New Glenn returns, Blue Moon flies</h3><p class="p">Blue Origin's first lunar landing attempt, and the first flight data for NASA's second crew-lander family.<a class="cite" data-cite="bluemoon"></a></p></div></div>
+<div class="w"><span class="wn cn">02</span><div><span class="lab">Reportedly early 2027</span><h3 class="h3">Mengzhou-1</h3><p class="p">China's Moon-rocket family and new crew ship reach orbit for the first time. A clean flight keeps "before 2030" credible.<a class="cite" data-cite="mengzhou"></a></p></div></div>
+<div class="w"><span class="wn us">03</span><div><span class="lab">No date set</span><h3 class="h3">Starship refuelling in orbit</h3><p class="p">Until one Starship fills another, Starship cannot land a crew. The test was once planned for early 2025.<a class="cite" data-cite="starship"></a></p></div></div>
+<div class="w"><span class="wn us">04</span><div><span class="lab">Mid to late 2027</span><h3 class="h3">Artemis III</h3><p class="p">Which lander prototypes turn up to dock in Earth orbit will signal who lands Artemis IV, and when.<a class="cite" data-cite="artemis3"></a></p></div></div>
+<div class="w"><span class="wn">05</span><div><span class="lab">During 2027</span><h3 class="h3">The first look for ice</h3><p class="p">Chang'e-7 and VIPER are both due at the south pole.<a class="cite" data-cite="change7"></a><a class="cite" data-cite="viper"></a> Their findings decide whether the base sites are worth the contest.</p></div></div>
+<div class="w"><span class="wn us">06</span><div><span class="lab">Fiscal 2027 budget</span><h3 class="h3">Golden Dome's money</h3><p class="p">The administration asked for $17.5B; the Senate's bill provides $9.4B. The gap shows how far Congress will fund weapons in orbit.<a class="cite" data-cite="goldendome"></a></p></div></div>
+</div>
+</section>
+
+<!-- ============ Sources ============ -->
+<section class="panel" id="panel-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
+<div class="hd"><span class="lab">Sources</span><h2 class="h2">Where every claim comes from</h2></div>
+<p class="p lead">Everything here comes from public sources: space agencies' and companies' own announcements and mission pages, government documents, and news reporting. The small numbers throughout the page link straight to the article behind each claim. Here they all are, in the order they first appear.</p>
+<ol class="biblio" id="biblio"></ol>
+</section>
+
+</main>
+
+<footer class="foot">
+<span>Compiled <span id="compiled">12 December 2026</span>. Every future date is that programme's stated target; space schedules routinely slip. Counts of launches and satellites vary slightly between trackers. Diagrams are schematic and not to scale.</span>
+<span>All information is from public sources; see <a href="#sources">Sources</a>. An unofficial summary, not affiliated with any agency or company on it.</span>
+</footer>
+
+</div>
+<script type="module" src="app.js"></script>
+</body>
 </html>
