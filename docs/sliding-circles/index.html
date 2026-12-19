@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sliding Circles · Alexander Varga</title>
+    <meta name="description" content="Circles packed into a square: watch the search place and take back each one, then slide them around whatever they meet and fill the holes yourself." />
+    <link rel="canonical" href="https://asvarga.com/sliding-circles/" />
+    <link rel="icon" href="/files/triangle-wave.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="art/arcade.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Sliding Circles</h1>
+        <p class="lede">
+          Pack circles into a square. The search puts each circle snug against two things (a wall or
+          a circle) at the edge of a gap, and takes circles back out when the next one has nowhere to
+          go. The purple circles are the holes, the largest circle that fits each gap. Watch it
+          search, then take over: drag a circle and it slides around whatever it meets. From
+          <a href="https://github.com/asvarga/SlidingCircles" target="_blank" rel="noopener">SlidingCircles ↗</a>.
+        </p>
+      </header>
+
+      <section class="setup" aria-label="Which circles">
+        <label class="preset">
+          <span>Circles</span>
+          <select id="preset"></select>
+        </label>
+        <label class="radii">
+          <span>Radii, first placed first <small>(the cage is 750 across, or <code>cage</code>)</small></span>
+          <input id="radii" spellcheck="false" autocomplete="off" />
+        </label>
+        <p id="radii-error" class="error" role="alert" hidden></p>
+      </section>
+
+      <div class="stage">
+        <div class="board">
+          <canvas id="cage" aria-label="The cage and its circles"></canvas>
+          <p id="banner" class="banner" hidden></p>
+        </div>
+
+        <aside class="side">
+          <div class="controls" aria-label="Search">
+            <button id="play" class="primary"><span id="play-label">Search</span> <kbd>Space</kbd></button>
+            <button id="step" title="One placement or take-back">Step <kbd>S</kbd></button>
+            <button id="restart" title="Start the search again">Restart <kbd>R</kbd></button>
+          </div>
+          <label class="speed">
+            <span>Speed: <output id="speed-out"></output></span>
+            <input id="speed" type="range" min="0" max="6" step="1" value="3" />
+          </label>
+          <label class="check"><input id="shuffle" type="checkbox" /> Try each circle's places in a random order</label>
+          <label class="check" title="The same circles placed in another order, or the whole packing turned or mirrored, lead where the search has been: skip them"
+            ><input id="dedupe" type="checkbox" checked /> Skip packings it has tried, in any order, turned or mirrored</label
+          >
+          <label class="check"><input id="by-size" type="checkbox" checked /> Colour by size <kbd>C</kbd></label>
+          <label class="check"><input id="show-holes" type="checkbox" checked /> Show holes <kbd>H</kbd></label>
+
+          <dl class="stats">
+            <dt>Placed</dt>
+            <dd id="placed"></dd>
+            <dt>Next</dt>
+            <dd id="next"></dd>
+            <dt>Biggest hole</dt>
+            <dd id="biggest"></dd>
+            <dt>Steps</dt>
+            <dd id="steps"></dd>
+            <dt>Take-backs</dt>
+            <dd id="backtracks"></dd>
+            <dt>Repeats skipped</dt>
+            <dd id="skipped"></dd>
+          </dl>
+          <p id="status" class="status" aria-live="polite"></p>
+
+          <div class="controls">
+            <button id="best" title="The most circles the search has had in at once">Show its best</button>
+            <button id="clear" title="Empty the cage, and place the circles yourself">Empty the cage</button>
+          </div>
+
+          <ul class="help">
+            <li><b>Drag</b> a circle: it slides along walls and other circles, never through them.</li>
+            <li><b>Click</b> an empty spot to drop in the next circle (snug, if it doesn't fit just there). Holes that fit it glow.</li>
+            <li><b>Double-click</b> a circle, or select it and press <kbd>Delete</kbd>, to take it out.</li>
+            <li><kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd> slide the selected circle; <kbd>Shift</kbd> for further.</li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -237,6 +237,18 @@
    "text": "Solve puzzles like Sudoku, Akari and graph coloring by reduction to SAT, then watch the solver’s discoveries projected back into the puzzle, with the CDCL search steppable one event at a time. Runs in your browser via WebAssembly."
   },
   {
+   "url": "https://asvarga.com/sliding-circles/",
+   "kind": "project",
+   "title": "Sliding Circles",
+   "date": null,
+   "tags": [
+    "algorithms",
+    "pretty"
+   ],
+   "summary": "Circles packed into a square: watch the search place and take back each one, then slide them around whatever they meet and fill the holes yourself.",
+   "text": "Circles Radii, first placed first (the cage is 750 across, or cage) Speed: Try each circle's places in a random order Skip packings it has tried, in any order, turned or mirrored Colour by size C Show holes H Placed Next Biggest hole Steps Take-backs Repeats skipped Drag a circle: it slides along walls and other circles, never through them. Click an empty spot to drop in the next circle (snug, if it doesn't fit just there). Holes that fit it glow. Double-click a circle, or select it and press Delete, to take it out. ← ↑ → ↓ slide the selected circle; Shift for further."
+  },
+  {
    "url": "https://asvarga.com/splotch/",
    "kind": "project",
    "title": "Paint Splotch Shadertoy",
