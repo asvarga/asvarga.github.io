@@ -145,6 +145,15 @@
   }
 }
 
+/* The 3D scene in the page (vr.js, `?3d`), in place of the board. */
+#view3d {
+  position: fixed;
+  inset: 0;
+}
+.three-d #view {
+  visibility: hidden;
+}
+
 /* On a Quest (quest.js): the pad shows, bigger, for the controller's laser. */
 .quest #pad {
   display: grid;

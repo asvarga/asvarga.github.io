@@ -1,7 +1,9 @@
 // Full Tilt offline: the page and everything it loads, kept so the installed
 // app (on a Quest, a phone, anywhere) plays without a connection. Network
 // first, so a new version shows as soon as it's online; the cache is the
-// fallback. Bump VERSION when the list below changes.
+// fallback. Bump VERSION when the list below changes. The VR version (vr.js,
+// vr-input.js, vendor/three) isn't listed, to spare everyone else its
+// download: a headset fetches it when it finds VR, and that caches it.
 const VERSION = "fulltilt-1";
 const FILES = [
   "./",

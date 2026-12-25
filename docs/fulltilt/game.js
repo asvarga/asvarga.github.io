@@ -284,13 +284,12 @@ function drawGoal() {
 }
 
 
-function draw(now) {
-  requestAnimationFrame(draw);
-  if (!level) return;
-  if (canvas.width !== Math.round(innerWidth * (devicePixelRatio || 1))) resize();
-  const { cell, ox, oy } = size;
-  const { w, h, open } = level;
-
+// What's on the board at `now`: the state shown, which of its tiles are
+// sliding and how far (u, 0 to 1, in direction dir), the glue's flash, and
+// the board's lean in cells. It moves the animation on, so whichever view is
+// drawing (the page, or vr.js in a headset, where the page's frames stop)
+// calls it every frame.
+function frameAt(now) {
   // Which state is drawn, and how far through its step the moving tiles are.
   let shown = state;
   let moved = null;
@@ -318,12 +317,24 @@ function draw(now) {
 
   // The board leans the way it's tilted, and settles back when the tiles land.
   let lean = [0, 0];
-  if (dir) lean = DIRS[dir].map((v) => v * cell * 0.08);
+  if (dir) lean = DIRS[dir].map((v) => v * 0.08);
   else if (bump) {
     const t = (now - bump.t0) / 260;
     if (t >= 1) bump = null;
-    else lean = DIRS[bump.dir].map((v) => v * cell * (bump.small ? 0.06 : 0.1) * Math.sin(Math.PI * t) * (1 - t));
+    else lean = DIRS[bump.dir].map((v) => v * (bump.small ? 0.06 : 0.1) * Math.sin(Math.PI * t) * (1 - t));
   }
+  return { shown, moved, u, dir, glueFlash, lean };
+}
+
+function draw(now) {
+  requestAnimationFrame(draw);
+  if (!level) return;
+  if (canvas.width !== Math.round(innerWidth * (devicePixelRatio || 1))) resize();
+  const { cell, ox, oy } = size;
+  const { w, h, open } = level;
+  const f = frameAt(now);
+  const { shown, moved, u, dir, glueFlash } = f;
+  const lean = f.lean.map((v) => v * cell);
 
   // The sky, its snow blown the way the board leans.
   drawSky(ctx, innerWidth, innerHeight, now, dir ? DIRS[dir][0] : 0);
@@ -456,6 +467,58 @@ if (QUEST) {
   document.documentElement.classList.add("quest");
   thumbstickTilts(go, () => !menu.paused && !!level);
 }
+// VR (vr.js): where the browser has a headset (a Quest's), a button plays this
+// same game in 3D, on a tray you can hold; `?3d` shows that scene in the page
+// instead, to try it without one.
+const game = {
+  get level() {
+    return level;
+  },
+  get state() {
+    return state;
+  },
+  get hinted() {
+    return hinted;
+  },
+  get animating() {
+    return Boolean(anim);
+  },
+  get glues() {
+    return Boolean(level?.glue);
+  },
+  get playing() {
+    return Boolean(level) && !menu.paused;
+  },
+  get won() {
+    return !$("won").hidden;
+  },
+  built: () => (level && !anim ? built(level, state) : null),
+  frameAt,
+  do(what) {
+    if (what in DIRS) go(what);
+    else if (what === "glue") glue();
+    else if (what === "undo") undo();
+    else if (what === "restart") restart();
+    else if (what === "hint") hint();
+    else if (what === "again") $("again").click();
+    else if (what === "next") ($("next").hidden ? $("again") : $("next")).click();
+    else if (what === "play" && menu.paused && $("won").hidden) $("play").click();
+  },
+};
+const want3d = new URLSearchParams(location.search).has("3d");
+if (want3d) import("./vr.js").then((vr) => vr.preview(game));
+else
+  navigator.xr
+    ?.isSessionSupported("immersive-vr")
+    .then(async (ok) => {
+      if (!ok) return;
+      const vr = await import("./vr.js");
+      for (const id of ["vr", "home-vr"]) {
+        $(id).hidden = false;
+        $(id).addEventListener("click", () => vr.enter(game).catch((e) => say(`VR didn't start: ${e.message}`)));
+      }
+    })
+    .catch(() => {});
 // Installable, and plays offline once installed (sw.js).
 if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
 addEventListener("resize", () => {
