@@ -28,6 +28,8 @@
             pkgs.gh
             # Manages asvarga.com DNS in Route 53 (custom domain for GitHub Pages).
             pkgs.awscli2
+            # Full Tilt's level generator, survey and tests (fulltilt/).
+            pkgs.nodejs
           ];
         };
       }

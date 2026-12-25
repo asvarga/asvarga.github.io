@@ -27,6 +27,7 @@ and no framework: what's committed is what's served.
 | `docs/index.html` | Home page |
 | `docs/blog/` | Blog index; posts live at `blog/YYYY/MM/DD/<slug>/index.html` |
 | `docs/<project>/` | Each project's own folder (once `docs/site/<project>/`, which now redirects) |
+| `fulltilt/` | Full Tilt's level generator (`node tools/generate.mjs` writes `docs/fulltilt/levels.js`), its survey and tests (`node --test`), run from `fulltilt/` |
 | `docs/site/` | Redirects from the old `/site/…` addresses; `404.html` forwards the rest |
 | `docs/me/` | Redirect to `/wiki/Me/` |
 | `docs/wiki/` | Notes |
