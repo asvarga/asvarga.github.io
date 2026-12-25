@@ -1,0 +1,740 @@
+/* Full Tilt's own: art/arcade.css has the rest. Dressed for Christmas:
+   pine panels, gold trim, candy-cane red. */
+
+:root {
+  --ink: #fffaf0;
+  --dim: #d6dfe6;
+  --panel: rgb(16 52 38 / 90%);
+  --line: rgb(255 236 170 / 28%);
+  --accent: #ffd34d;
+  --night: #0a1630;
+  --berry: #d7263d;
+  --pine: #1f7a43;
+}
+
+#view {
+  -webkit-tap-highlight-color: transparent;
+  /* Swipes tilt: the page never pans or zooms under them. */
+  touch-action: none;
+}
+
+/* No double-tap zoom anywhere (iPhones zoomed in by accident, and then
+   couldn't reach Undo); game.js stops pinches too. */
+html,
+body,
+button {
+  touch-action: manipulation;
+}
+
+/* Up top: the HUD, the buttons, the moves and the rules on the left, the
+   wish list on the right; on a phone the HUD spans both. game.js fits the
+   board below all of it, so no text covers the board. */
+#top {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  left: 16px;
+  right: 16px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "hud goal" "tools goal" "word goal" "rules goal";
+  column-gap: 0.8rem;
+  row-gap: 0.35rem;
+  align-items: start;
+  pointer-events: none;
+}
+#top > * {
+  position: static;
+  min-width: 0;
+}
+#top .hud {
+  grid-area: hud;
+}
+#top .tools {
+  grid-area: tools;
+  justify-content: flex-start;
+  pointer-events: auto;
+}
+#top .tools button {
+  pointer-events: auto;
+}
+
+#goal-box {
+  grid-area: goal;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.6rem 0.6rem;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+
+#goal-box.done {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+#word {
+  grid-area: word;
+  margin: 0;
+  color: var(--dim);
+  font-size: 0.85rem;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+#word:empty,
+#rules:empty {
+  display: none;
+}
+
+#rules {
+  grid-area: rules;
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+
+#goal-where {
+  font-size: 0.7rem;
+}
+
+#glue.hinted {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+
+.sandbox {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.8rem;
+  align-items: end;
+  margin: 0.6rem 0 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.5rem 0.8rem 0.6rem;
+}
+
+
+.sandbox label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  color: var(--dim);
+  font-size: 0.8rem;
+}
+
+.sandbox select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--night);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.3rem;
+}
+
+
+#pad {
+  display: none;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(10px, env(safe-area-inset-bottom));
+  grid-template: repeat(2, 3.1rem) / repeat(3, 3.6rem);
+  grid-template-areas: ". up ." "left down right";
+  gap: 0.25rem;
+}
+
+#pad button {
+  padding: 0;
+  font-size: 1.2rem;
+  background: rgb(16 52 38 / 75%);
+}
+
+#pad .up {
+  grid-area: up;
+}
+#pad .left {
+  grid-area: left;
+}
+#pad .down {
+  grid-area: down;
+}
+#pad .right {
+  grid-area: right;
+}
+
+#pad button.hinted {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (pointer: coarse) {
+  #pad {
+    display: grid;
+  }
+}
+
+/* Messages sit in a slot under the board, above the pad: game.js places it
+   and keeps the board clear of it. */
+#message {
+  bottom: max(10px, env(safe-area-inset-bottom));
+  overflow: hidden;
+  font-size: 0.9rem;
+}
+
+/* The 3D scene in the page (vr.js, `?3d`), in place of the board. */
+#view3d {
+  position: fixed;
+  inset: 0;
+}
+.three-d #view {
+  visibility: hidden;
+}
+
+/* On a Quest (quest.js): the pad shows, bigger, for the controller's laser. */
+.quest #pad {
+  display: grid;
+  grid-template-rows: repeat(2, 4.2rem);
+  grid-template-columns: repeat(3, 4.8rem);
+  gap: 0.4rem;
+}
+.quest #pad button {
+  font-size: 1.6rem;
+}
+
+@media (max-width: 520px) {
+  #top {
+    grid-template-areas: "hud hud" "tools goal" "word goal" "rules goal";
+    column-gap: 0.5rem;
+  }
+  #top .hud h1 {
+    flex: 1 1 0;
+  }
+  #word {
+    font-size: 0.75rem;
+  }
+  #top .tools {
+    flex-wrap: wrap;
+  }
+  #top .tools button {
+    flex: 0 1 auto;
+    padding: 0.4rem 0.55rem;
+    font-size: 0.85rem;
+  }
+}
+
+.note {
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+
+.card a {
+  color: var(--accent);
+}
+
+/* The HUD and tools, trimmed in gold. */
+.hud h1 {
+  font-weight: 800;
+}
+
+.tools button,
+.hud button {
+  box-shadow: 0 2px 0 rgb(0 0 0 / 25%);
+}
+
+#goal-box {
+  background: linear-gradient(rgb(255 250 240 / 96%), rgb(240 232 214 / 96%));
+  color: #7a0f1e;
+  border: 2px solid var(--berry);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 35%);
+  font-weight: 700;
+  transform: rotate(2deg);
+}
+
+#goal-box small {
+  color: #6b6459;
+  font-weight: 400;
+}
+
+#goal-box.done {
+  border-color: var(--pine);
+  color: var(--pine);
+  animation: wiggle 0.5s ease-in-out 2;
+}
+
+#message {
+  border: 1px solid var(--line);
+}
+
+/* Menus: a deep night behind, pine cards with a candy-cane edge. */
+/* Centred by margins, so a card taller than the window scrolls from its top. */
+.overlay.festive {
+  place-items: start center;
+  background: radial-gradient(ellipse at top, rgb(26 45 82 / 72%), rgb(6 12 28 / 82%));
+}
+
+.festive .card {
+  position: relative;
+  background: linear-gradient(160deg, rgb(24 74 52 / 97%), rgb(12 44 31 / 97%));
+  border: 2px solid var(--line);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 45%);
+  overflow: hidden;
+  margin: auto;
+}
+
+.festive .card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8px;
+  background: repeating-linear-gradient(-45deg, var(--berry) 0 10px, #fffaf2 10px 20px);
+}
+
+.festive .card h2 {
+  color: var(--accent);
+  text-shadow: 0 2px 0 rgb(0 0 0 / 35%);
+}
+
+.festive button {
+  background: rgb(8 30 21 / 70%);
+  transition: transform 0.12s ease, border-color 0.12s;
+}
+
+.festive button:hover {
+  transform: translateY(-1px) rotate(-1deg);
+}
+
+.festive button.primary {
+  background: linear-gradient(var(--berry), #a91d31);
+  border-color: #ff8c99;
+  color: #fff;
+}
+
+/* The front page. */
+.home-card {
+  text-align: center;
+  width: min(32rem, 100%);
+}
+
+.kicker {
+  margin: 0.3rem 0 0 !important;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.logo {
+  font-size: clamp(2.6rem, 11vw, 4rem) !important;
+  margin: 0.1rem 0 0.2rem !important;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.logo span {
+  display: inline-block;
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+.logo span:nth-child(4n + 1) {
+  color: #ff5a6a;
+}
+.logo span:nth-child(4n + 2) {
+  color: #fffaf0;
+}
+.logo span:nth-child(4n + 3) {
+  color: #7dffa1;
+}
+.logo span:nth-child(4n) {
+  color: var(--accent);
+}
+
+.logo span:nth-child(1) { animation-delay: 0s; }
+.logo span:nth-child(2) { animation-delay: 0.1s; }
+.logo span:nth-child(3) { animation-delay: 0.2s; }
+.logo span:nth-child(4) { animation-delay: 0.3s; }
+.logo span:nth-child(5) { animation-delay: 0.5s; }
+.logo span:nth-child(6) { animation-delay: 0.6s; }
+.logo span:nth-child(7) { animation-delay: 0.7s; }
+.logo span:nth-child(8) { animation-delay: 0.8s; }
+
+.logo:hover {
+  animation: tilt 0.8s ease-in-out;
+}
+
+.tagline {
+  color: var(--dim);
+}
+
+.home-tree {
+  margin: 0.4rem auto 0;
+}
+
+#tree {
+  width: min(15rem, 60vw);
+  height: min(15rem, 60vw);
+  display: block;
+  margin: 0 auto;
+}
+
+#tree-count {
+  margin: 0 !important;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.big-actions {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.8rem 0 0.5rem;
+}
+
+button.big {
+  font-size: 1.1rem;
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+}
+
+button.big small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+#play {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.about {
+  text-align: left;
+  margin-top: 0.5rem;
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+
+.about summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+/* The advent calendar. */
+.card.wide {
+  width: min(52rem, 100%);
+}
+
+.menu-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.3rem;
+}
+
+.menu-head h2 {
+  flex: 1;
+  margin: 0 !important;
+  font-size: 1.7rem !important;
+}
+
+.star-count {
+  color: var(--accent);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chapter {
+  margin-top: 1rem;
+  padding: 0.6rem 0.7rem 0.8rem;
+  border-radius: 14px;
+  background: rgb(0 0 0 / 16%);
+  border: 1px dashed var(--line);
+}
+
+.chapter.complete {
+  border-style: solid;
+  border-color: var(--accent);
+  box-shadow: inset 0 0 22px rgb(255 211 77 / 18%);
+}
+
+.chapter h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.chapter h3 .icon {
+  font-size: 1.4rem;
+}
+
+.chapter h3 .title {
+  flex: 1;
+}
+
+.chapter h3 .count {
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.chapter .sub {
+  margin: 0.1rem 0 0.5rem !important;
+  color: var(--dim);
+  font-size: 0.85rem;
+}
+
+.doors {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr));
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+}
+
+.door {
+  --paper: #e23a4c;
+  --ribbon: #2f9e5b;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  padding: 0.3rem;
+  border-radius: 10px;
+  border: 2px solid rgb(0 0 0 / 25%);
+  background:
+    linear-gradient(90deg, transparent 44%, var(--ribbon) 44% 56%, transparent 56%),
+    linear-gradient(transparent 44%, var(--ribbon) 44% 56%, transparent 56%),
+    var(--paper) !important;
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 55%);
+  transform: rotate(var(--tilt));
+  transition: transform 0.15s ease;
+  box-shadow: 0 3px 0 rgb(0 0 0 / 30%);
+}
+
+.door[data-paper="b"] {
+  --paper: #3a83d6;
+  --ribbon: #dfe9f7;
+}
+
+.door[data-paper="c"] {
+  --paper: #e9a722;
+  --ribbon: #d7263d;
+}
+
+.door:hover,
+.door:focus-visible {
+  transform: rotate(calc(var(--tilt) * -3)) scale(1.07) !important;
+  border-color: var(--accent);
+  z-index: 1;
+}
+
+/* The number on a gift tag. */
+.door .num {
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 0.12rem 0.4rem;
+  border-radius: 6px 6px 6px 14px;
+  background: #fffaf2;
+  color: #7a0f1e;
+  text-shadow: none;
+  box-shadow: 0 2px 0 rgb(0 0 0 / 30%);
+}
+
+.door .name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  padding: 0 0.15rem;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 55%);
+}
+
+.door .mark {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: #fff3b0;
+  padding: 0 0.2rem;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 55%);
+}
+
+/* Not yet opened: wrapped. Opened: a little faded, its stars showing. */
+.door.done {
+  filter: saturate(0.75);
+}
+
+.door.perfect {
+  filter: none;
+  border-color: var(--accent);
+  box-shadow: 0 3px 0 rgb(0 0 0 / 30%), 0 0 14px rgb(255 211 77 / 55%);
+}
+
+.door.perfect::after {
+  content: "✨";
+  position: absolute;
+  top: -0.45rem;
+  right: -0.35rem;
+  font-size: 1rem;
+}
+
+.door.next {
+  animation: wiggle 1.4s ease-in-out infinite;
+  border-color: #fff;
+}
+
+.door.current {
+  outline: 3px dashed var(--accent);
+  outline-offset: 3px;
+}
+
+.workshop-link {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+  text-align: center;
+  border-style: dashed !important;
+}
+
+/* The workshop. */
+.sandbox {
+  border-color: var(--line);
+  margin-top: 0.8rem;
+}
+
+/* The won card. */
+.won-card {
+  text-align: center;
+  animation: pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+#cheer {
+  font-size: 2.2rem !important;
+}
+
+/* Christmas lights (menu.js lights()): bulbs on a green wire, lit or dark. */
+.lights {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.28em;
+  padding-top: 0.12em;
+  background: linear-gradient(#1f7a43, #1f7a43) 0 0.12em / 100% 0.1em no-repeat;
+  vertical-align: middle;
+}
+.bulb {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.8em;
+  border-radius: 50% 50% 45% 45% / 40% 40% 60% 60%;
+  border-top: 0.16em solid #2a5a3a;
+  background: #4a5568;
+  opacity: 0.55;
+  vertical-align: middle;
+}
+.bulb.on {
+  opacity: 1;
+}
+.bulb.on[data-colour="a"] {
+  background: radial-gradient(circle at 40% 35%, #ffd0d5, #e23a4c 60%);
+  box-shadow: 0 0 0.5em rgb(226 58 76 / 85%);
+}
+.bulb.on[data-colour="c"] {
+  background: radial-gradient(circle at 40% 35%, #fff3c4, #f4b531 60%);
+  box-shadow: 0 0 0.5em rgb(244 181 49 / 85%);
+}
+.bulb.on[data-colour="g"] {
+  background: radial-gradient(circle at 40% 35%, #d2ffd9, #2fbf5b 60%);
+  box-shadow: 0 0 0.5em rgb(47 191 91 / 85%);
+}
+.door .mark .lights {
+  font-size: 0.85rem;
+}
+
+.won-card .stars {
+  font-size: 2.4rem;
+  margin: 0.2rem 0 0.4rem;
+}
+.won-card .stars .bulb.on {
+  animation: star-in 0.45s cubic-bezier(0.2, 1.8, 0.4, 1) both;
+}
+.won-card .best {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.85rem;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.won-card .actions {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-6px) rotate(-4deg); }
+}
+
+@keyframes tilt {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-8deg); }
+  65% { transform: rotate(6deg); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(var(--tilt, 0deg)); }
+  20% { transform: rotate(calc(var(--tilt, 0deg) - 6deg)) scale(1.04); }
+  40% { transform: rotate(calc(var(--tilt, 0deg) + 6deg)) scale(1.04); }
+  60% { transform: rotate(var(--tilt, 0deg)); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 0 rgb(255 90 106 / 0%); }
+  50% { box-shadow: 0 0 18px rgb(255 90 106 / 65%); }
+}
+
+@keyframes pop {
+  from { transform: scale(0.6) rotate(-6deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes star-in {
+  from { transform: scale(0) rotate(-180deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo span,
+  .door.next,
+  #play,
+  #goal-box.done {
+    animation: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .doors {
+    grid-template-columns: repeat(auto-fill, minmax(4.9rem, 1fr));
+    gap: 0.45rem;
+  }
+  .door .name {
+    font-size: 0.62rem;
+  }
+  .menu-head h2 {
+    font-size: 1.3rem !important;
+  }
+}

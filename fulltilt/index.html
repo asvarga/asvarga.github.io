@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>Full Tilt · Alexander Varga</title>
+    <meta name="description" content="A Christmas tilt puzzle on the tilt model of the Full Tilt paper: tilt the board, every present slides as far as it can, touching presents stick, and you build the wish list's shape by tilts alone." />
+    <link rel="canonical" href="https://asvarga.com/fulltilt/" />
+    <link rel="icon" href="/files/triangle-wave.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0a1630" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="stylesheet" href="art/arcade.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="view" aria-label="Full Tilt: the board and its presents"></canvas>
+
+    <!-- Everything but the tilts is up here, away from the arrows, and the
+         board is fitted below it (game.js resize), so nothing covers it. -->
+    <div id="top">
+      <header class="hud">
+        <button id="menu" title="The advent calendar (Esc)">🗓️ Levels</button>
+        <button id="vr" title="Play in VR, on a tray you can hold" hidden>🥽 VR</button>
+        <h1 id="title"></h1>
+        <p id="stats"></p>
+      </header>
+      <div class="tools">
+        <button id="glue" title="Stick every two colours that touch (G)" hidden>🎀 Glue <kbd>G</kbd></button>
+        <button id="undo" title="Undo (Z)">Undo <kbd>Z</kbd></button>
+        <button id="restart" title="Restart (R)">Restart <kbd>R</kbd></button>
+        <button id="hint" title="The next tilt of a shortest way from here (H)">💡 Hint <kbd>H</kbd></button>
+        <button id="sound" title="Sound (M)" aria-pressed="true">Sound <kbd>M</kbd></button>
+      </div>
+      <p id="word" aria-live="polite"></p>
+      <p id="rules"></p>
+      <aside id="goal-box" aria-label="The goal">
+        <span>🎄 Wish list</span>
+        <canvas id="goal"></canvas>
+        <small id="goal-where"></small>
+      </aside>
+    </div>
+
+    <p id="message" role="status"></p>
+
+    <div id="pad" aria-label="Tilts">
+      <button data-move="up" aria-label="Tilt north" class="up">▲</button>
+      <button data-move="left" aria-label="Tilt west" class="left">◀</button>
+      <button data-move="down" aria-label="Tilt south" class="down">▼</button>
+      <button data-move="right" aria-label="Tilt east" class="right">▶</button>
+    </div>
+
+    <section id="home" class="overlay festive" hidden>
+      <div class="card home-card">
+        <p class="kicker">✦ A Christmas tilt puzzle ✦</p>
+        <h2 class="logo" aria-label="Full Tilt"><span>F</span><span>u</span><span>l</span><span>l</span> <span>T</span><span>i</span><span>l</span><span>t</span></h2>
+        <p class="tagline">
+          Santa's workshop is on a tilt! Lean it and every present slides as far as it can.
+          Presents with bows stick together when they touch, plain ones when you glue them, and
+          coal sticks to nothing. Build what's on the list.
+        </p>
+        <div class="home-tree">
+          <canvas id="tree" aria-label="The tree: a bulb for every light you've won"></canvas>
+          <p id="tree-count"></p>
+        </div>
+        <div class="big-actions">
+          <button id="play" class="primary big">▶ Play <small id="play-what"></small></button>
+          <button id="to-levels" class="big">🗓️ Advent calendar</button>
+          <button id="to-workshop" class="big">🎲 Elves' workshop</button>
+          <button id="home-vr" class="big" hidden>🥽 Play in VR</button>
+        </div>
+        <details class="about">
+          <summary>Where the puzzle comes from</summary>
+          <p class="note">
+            The model is from <i>Full Tilt: Universal Constructors for General Shapes with Uniform
+            External Forces</i> by Balanza-Martinez, Caballero, Cantu, Garcia, Gomez, Luchsinger,
+            Reyes, Schweller and Wylie (SODA 2019,
+            <a href="https://arxiv.org/abs/1907.06741" target="_blank" rel="noopener">arXiv ↗</a>), who
+            build one board that makes any pattern you like by tilts alone, and show that asking
+            whether a tile can ever reach a spot is PSPACE-complete. Their tiles are presents here,
+            and their spacer tiles are coal.
+          </p>
+          <p class="note">
+            Their tiles stick on touching, like the presents with bows here. Later chapters bring
+            plain presents, which stick only when you glue them, then both kinds on one board,
+            and polyominoes to start with.
+          </p>
+        </details>
+        <p class="keys">
+          <kbd>← ↑ → ↓</kbd> tilt, <kbd>G</kbd> glue, <kbd>Z</kbd> undo, <kbd>R</kbd> restart, <kbd>H</kbd> hint,
+          <kbd>Esc</kbd> the calendar
+        </p>
+      </div>
+    </section>
+
+    <section id="levels" class="overlay festive" hidden>
+      <div class="card wide">
+        <header class="menu-head">
+          <button id="levels-home" title="The front page">🏠</button>
+          <h2>Advent calendar</h2>
+          <span id="levels-stars" class="star-count"></span>
+          <button id="levels-close" title="Back to the board (Esc)">✕</button>
+        </header>
+        <p class="note">Every door is a puzzle with three lights to win, for building it near par, and each lights a bulb on the tree.</p>
+        <div id="chapters"></div>
+        <button id="levels-workshop" class="workshop-link">🎲 Done them all? The elves' workshop makes new boards forever →</button>
+      </div>
+    </section>
+
+    <section id="workshop" class="overlay festive" hidden>
+      <div class="card">
+        <header class="menu-head">
+          <button id="workshop-back" title="Back">←</button>
+          <h2>Elves' workshop</h2>
+        </header>
+        <p class="note">Pick the presents and the elves build a random board, with the hardest thing on it to make as the goal, its par found by trying every move.</p>
+        <fieldset class="sandbox">
+          <label>Presents
+            <select id="v-presents">
+              <option value="bows">With bows: stick on touching</option>
+              <option value="plain">Plain: stick when you glue</option>
+              <option value="mixed">Some of each</option>
+            </select>
+          </label>
+          <label>Start with
+            <select id="v-start">
+              <option value="singles">Single presents</option>
+              <option value="polys">Some polyominoes</option>
+            </select>
+          </label>
+        </fieldset>
+        <div class="actions">
+          <button id="surprise">🎁 Surprise me</button>
+          <button id="random" class="primary">🔨 Build me a board</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="won" class="overlay festive won" hidden>
+      <div class="card won-card">
+        <h2 id="cheer">Built!</h2>
+        <p id="stars" class="stars" aria-live="polite"></p>
+        <p id="score"></p>
+        <p id="best" class="best" hidden></p>
+        <p id="lights" class="note"></p>
+        <div class="actions">
+          <button id="won-menu">🗓️ Calendar</button>
+          <button id="again">↺ Again</button>
+          <button id="next" class="primary">Next door ▶ <kbd>Enter</kbd></button>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
