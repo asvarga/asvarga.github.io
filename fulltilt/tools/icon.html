@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- The app icon, drawn by the game's own theme: a red present with a bow on
+     the night sky. tools/icon.sh screenshots it at 512 and 192. -->
+<style>html,body{margin:0;background:#0a1630}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script type="module">
+  import { drawPresent } from "../../docs/fulltilt/theme.js";
+  const n = Number(new URLSearchParams(location.search).get("size")) || 512;
+  const c = document.getElementById("c");
+  c.width = c.height = n;
+  const x = c.getContext("2d");
+  const g = x.createLinearGradient(0, 0, 0, n);
+  g.addColorStop(0, "#0a1630");
+  g.addColorStop(1, "#2b3f63");
+  x.fillStyle = g;
+  x.fillRect(0, 0, n, n);
+  // Inside the middle 80%, so a round mask (maskable) keeps the whole present.
+  const cell = n * 0.6;
+  drawPresent(x, cell, (n - cell) / 2, (n - cell) / 2 + n * 0.03, "A");
+  document.title = "ready";
+</script>

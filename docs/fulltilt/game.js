@@ -8,6 +8,7 @@ import { COMPASS, DIRS, GLUE, actions, built, makeLevel, parseAction, play as pl
 import { randomLevel } from "./search.js";
 import { BOARDS } from "./variants.js";
 import { Menu } from "./menu.js";
+import { QUEST, thumbstickTilts } from "./quest.js";
 import { INK, JINGLE, NAMES, confetti, drawBits, drawBoard, drawBond, drawPresent, drawSky, sparkle } from "./theme.js";
 
 const STEP_MS = 42;
@@ -250,10 +251,10 @@ function resize() {
   canvas.height = innerHeight * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (!level) return;
-  const touch = matchMedia("(pointer: coarse)").matches;
+  const touch = QUEST || matchMedia("(pointer: coarse)").matches;
   const narrow = innerWidth < 520;
   const top = narrow ? 92 + 76 : 84;
-  const bottom = touch ? 230 : 124;
+  const bottom = QUEST ? 270 : touch ? 230 : 124;
   const side = narrow ? 12 : 140;
   const cell = Math.max(8, Math.floor(Math.min((innerWidth - 2 * side) / level.w, (innerHeight - top - bottom) / level.h)));
   size = { cell, ox: (innerWidth - cell * level.w) / 2, oy: top + (innerHeight - top - bottom - cell * level.h) / 2 };
@@ -450,6 +451,13 @@ $("hint").addEventListener("click", hint);
 $("sound").addEventListener("click", () => setSound(!sound.on));
 blurButtons();
 playWithPad({ connected: () => say("Controller ready: the D-pad tilts. 🎮") });
+// On a Quest: the tilt pad, and a thumbstick push tilts.
+if (QUEST) {
+  document.documentElement.classList.add("quest");
+  thumbstickTilts(go, () => !menu.paused && !!level);
+}
+// Installable, and plays offline once installed (sw.js).
+if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
 addEventListener("resize", () => {
   resize();
   if (level) drawGoal();
