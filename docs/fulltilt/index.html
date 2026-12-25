@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <title>Full Tilt · Alexander Varga</title>
     <meta name="description" content="A Christmas tilt puzzle on the tilt model of the Full Tilt paper: tilt the board, every present slides as far as it can, touching presents stick, and you build the wish list's shape by tilts alone." />
     <link rel="canonical" href="https://asvarga.com/fulltilt/" />
@@ -16,30 +16,32 @@
   <body>
     <canvas id="view" aria-label="Full Tilt: the board and its presents"></canvas>
 
-    <header class="hud">
-      <button id="menu" title="The advent calendar (Esc)">🗓️ Levels</button>
-      <button id="vr" title="Play in VR, on a tray you can hold" hidden>🥽 VR</button>
-      <h1 id="title"></h1>
-      <p id="stats"></p>
-    </header>
-    <p id="rules"></p>
+    <!-- Everything but the tilts is up here, away from the arrows, and the
+         board is fitted below it (game.js resize), so nothing covers it. -->
+    <div id="top">
+      <header class="hud">
+        <button id="menu" title="The advent calendar (Esc)">🗓️ Levels</button>
+        <button id="vr" title="Play in VR, on a tray you can hold" hidden>🥽 VR</button>
+        <h1 id="title"></h1>
+        <p id="stats"></p>
+      </header>
+      <div class="tools">
+        <button id="glue" title="Stick every two colours that touch (G)" hidden>🎀 Glue <kbd>G</kbd></button>
+        <button id="undo" title="Undo (Z)">Undo <kbd>Z</kbd></button>
+        <button id="restart" title="Restart (R)">Restart <kbd>R</kbd></button>
+        <button id="hint" title="The next tilt of a shortest way from here (H)">💡 Hint <kbd>H</kbd></button>
+        <button id="sound" title="Sound (M)" aria-pressed="true">Sound <kbd>M</kbd></button>
+      </div>
+      <p id="word" aria-live="polite"></p>
+      <p id="rules"></p>
+      <aside id="goal-box" aria-label="The goal">
+        <span>🎄 Wish list</span>
+        <canvas id="goal"></canvas>
+        <small id="goal-where"></small>
+      </aside>
+    </div>
 
-    <aside id="goal-box" aria-label="The goal">
-      <span>🎄 Wish list</span>
-      <canvas id="goal"></canvas>
-      <small id="goal-where"></small>
-    </aside>
-
-    <p id="word" aria-live="polite"></p>
     <p id="message" role="status"></p>
-
-    <footer class="tools">
-      <button id="glue" title="Stick every two colours that touch (G)" hidden>🎀 Glue <kbd>G</kbd></button>
-      <button id="undo" title="Undo (Z)">Undo <kbd>Z</kbd></button>
-      <button id="restart" title="Restart (R)">Restart <kbd>R</kbd></button>
-      <button id="hint" title="The next tilt of a shortest way from here (H)">💡 Hint <kbd>H</kbd></button>
-      <button id="sound" title="Sound (M)" aria-pressed="true">Sound <kbd>M</kbd></button>
-    </footer>
 
     <div id="pad" aria-label="Tilts">
       <button data-move="up" aria-label="Tilt north" class="up">▲</button>
@@ -58,7 +60,7 @@
           coal sticks to nothing. Build what's on the list.
         </p>
         <div class="home-tree">
-          <canvas id="tree" aria-label="The tree: a light for every star you've earned"></canvas>
+          <canvas id="tree" aria-label="The tree: a bulb for every light you've won"></canvas>
           <p id="tree-count"></p>
         </div>
         <div class="big-actions">
@@ -99,7 +101,7 @@
           <span id="levels-stars" class="star-count"></span>
           <button id="levels-close" title="Back to the board (Esc)">✕</button>
         </header>
-        <p class="note">Every door is a puzzle. Three stars lights three bulbs on the tree.</p>
+        <p class="note">Every door is a puzzle with three lights to win, for building it near par, and each lights a bulb on the tree.</p>
         <div id="chapters"></div>
         <button id="levels-workshop" class="workshop-link">🎲 Done them all? The elves' workshop makes new boards forever →</button>
       </div>
@@ -139,6 +141,7 @@
         <h2 id="cheer">Built!</h2>
         <p id="stars" class="stars" aria-live="polite"></p>
         <p id="score"></p>
+        <p id="best" class="best" hidden></p>
         <p id="lights" class="note"></p>
         <div class="actions">
           <button id="won-menu">🗓️ Calendar</button>

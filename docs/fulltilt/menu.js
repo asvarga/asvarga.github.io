@@ -1,5 +1,5 @@
 // Full Tilt's menus: the front page (with a tree that lights a bulb for every
-// star), the advent calendar of levels in chapters, the elves' workshop (the
+// light won), the advent calendar of levels in chapters, the elves' workshop (the
 // rules sandbox), and the won card. game.js plays; this only shows and asks.
 import { $, say } from "./art/arcade.js";
 import { JINGLE, PRESENTS, star } from "./theme.js";
@@ -14,7 +14,34 @@ const CHAPTERS = {
 };
 const DOOR_COLOURS = ["a", "b", "c"];
 
-// What the won card shouts, by stars.
+// Up to three Christmas lights a level, for how near par it was built (the
+// rules call them stars): a wire of bulbs, red, gold and green, lit or dark.
+// `ring` has them come on one by one, as on the won card.
+const BULBS = ["a", "c", "g"];
+export function lights(n, { ring = false } = {}) {
+  const wire = document.createElement("span");
+  wire.className = "lights";
+  wire.dataset.lit = n;
+  wire.setAttribute("role", "img");
+  wire.setAttribute("aria-label", `${n} of 3 lights`);
+  for (let k = 0; k < 3; k++) {
+    const b = document.createElement("span");
+    b.className = `bulb${k < n ? " on" : ""}`;
+    b.dataset.colour = BULBS[k];
+    if (ring && k < n) b.style.animationDelay = `${0.25 + k * 0.28}s`;
+    wire.append(b);
+  }
+  return wire;
+}
+// One lit bulb, for counts.
+const bulb = () => {
+  const b = document.createElement("span");
+  b.className = "bulb on";
+  b.dataset.colour = "c";
+  return b;
+};
+
+// What the won card shouts, by lights.
 const CHEERS = {
   3: ["Ho ho ho!", "Sleigh-tacular!", "Elf-ficient!", "Tree-mendous!", "Yule be proud!", "Jingle all the way!", "Snow way, perfect!", "Rudolph-level!"],
   2: ["Wrapped up!", "Nicely done!", "Merry and bright!", "Fa la la la la!", "Cracker of a build!"],
@@ -145,8 +172,11 @@ export class Menu {
       door.innerHTML = `<span class="num"></span><span class="name"></span><span class="mark"></span>`;
       door.querySelector(".num").textContent = i + 1;
       door.querySelector(".name").textContent = def.name;
-      door.querySelector(".mark").textContent = n ? "★".repeat(n) + "☆".repeat(3 - n) : i === next ? "open me!" : `par ${def.par}`;
-      door.title = `${i + 1}. ${def.name}: par ${def.par}${n ? `, ${n} star${n > 1 ? "s" : ""}` : ""}`;
+      const mark = door.querySelector(".mark");
+      if (n) mark.replaceChildren(lights(n));
+      else mark.textContent = i === next ? "open me!" : `par ${def.par}`;
+      const best = this.saved.data[i]?.best;
+      door.title = `${i + 1}. ${def.name}: par ${def.par}${n ? `, ${n} light${n > 1 ? "s" : ""}` : ""}${best ? `, your best ${best.length}` : ""}`;
       door.addEventListener("click", () => {
         JINGLE.open();
         this.load(i);
@@ -155,11 +185,11 @@ export class Menu {
       section.querySelector(".doors").append(item);
     });
     for (const s of sections) {
-      s.stats.head.querySelector(".count").textContent = `${s.stats.got}/${s.stats.of} ★`;
+      s.stats.head.querySelector(".count").replaceChildren(`${s.stats.got}/${s.stats.of} `, bulb());
       if (s.stats.got === s.stats.of) s.classList.add("complete");
     }
     $("chapters").replaceChildren(...sections);
-    $("levels-stars").textContent = `★ ${this.total} / ${this.levels.length * 3}`;
+    $("levels-stars").replaceChildren(bulb(), ` ${this.total} / ${this.levels.length * 3}`);
     $("levels-close").hidden = !this.hadLevel;
     this.open("levels");
     say("");
@@ -200,19 +230,14 @@ export class Menu {
     }
   }
 
-  // The won card: a cheer, stars that ring in one by one, and the lights it lit.
-  won(earned, score, { before = 0, random = false } = {}) {
+  // The won card: a cheer, lights that come on one by one, the best way
+  // found so far, and the bulbs it lit on the tree.
+  won(earned, score, { before = 0, random = false, best = "" } = {}) {
     $("cheer").textContent = pick(CHEERS[earned] ?? CHEERS[0]);
-    const starsEl = $("stars");
-    starsEl.replaceChildren(
-      ...[0, 1, 2].map((k) => {
-        const s = document.createElement("span");
-        s.textContent = k < earned ? "★" : "☆";
-        s.className = k < earned ? "got" : "";
-        s.style.animationDelay = `${0.25 + k * 0.28}s`;
-        return s;
-      }),
-    );
+    $("stars").replaceChildren(lights(earned, { ring: true }));
+    $("stars").dataset.lit = earned;
+    $("best").textContent = best;
+    $("best").hidden = !best;
     for (let k = 0; k < earned; k++) setTimeout(() => JINGLE.star(k), 250 + k * 280);
     $("score").textContent = score;
     const gained = Math.max(0, earned - before);
@@ -221,7 +246,7 @@ export class Menu {
       : gained
         ? `+${gained} light${gained > 1 ? "s" : ""} on the tree: ${this.total} of ${this.levels.length * 3} lit.`
         : earned < 3
-          ? `Par is the way to three stars and three lights.`
+          ? `Build it in par to light all three.`
           : `All three lights on this one already shine.`;
     $("next").hidden = random || this.current() + 1 >= this.levels.length;
     this.open("won");
@@ -253,7 +278,7 @@ export class Menu {
     this.home();
   }
 
-  // The tree on the front page: a bulb for every star there is, lit if earned.
+  // The tree on the front page: a bulb for every light there is, lit if won.
   treeLoop(now) {
     const canvas = $("tree");
     if ($("home").hidden) return;

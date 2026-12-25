@@ -14,12 +14,52 @@
 
 #view {
   -webkit-tap-highlight-color: transparent;
+  /* Swipes tilt: the page never pans or zooms under them. */
+  touch-action: none;
+}
+
+/* No double-tap zoom anywhere (iPhones zoomed in by accident, and then
+   couldn't reach Undo); game.js stops pinches too. */
+html,
+body,
+button {
+  touch-action: manipulation;
+}
+
+/* Up top: the HUD, the buttons, the moves and the rules on the left, the
+   wish list on the right; on a phone the HUD spans both. game.js fits the
+   board below all of it, so no text covers the board. */
+#top {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  left: 16px;
+  right: 16px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "hud goal" "tools goal" "word goal" "rules goal";
+  column-gap: 0.8rem;
+  row-gap: 0.35rem;
+  align-items: start;
+  pointer-events: none;
+}
+#top > * {
+  position: static;
+  min-width: 0;
+}
+#top .hud {
+  grid-area: hud;
+}
+#top .tools {
+  grid-area: tools;
+  justify-content: flex-start;
+  pointer-events: auto;
+}
+#top .tools button {
+  pointer-events: auto;
 }
 
 #goal-box {
-  position: fixed;
-  right: 16px;
-  top: calc(max(10px, env(safe-area-inset-top)) + 2.9rem);
+  grid-area: goal;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -39,11 +79,8 @@
 }
 
 #word {
-  position: fixed;
-  left: 16px;
-  top: calc(max(10px, env(safe-area-inset-top)) + 2.6rem);
+  grid-area: word;
   margin: 0;
-  max-width: calc(100vw - 32px - 7rem);
   color: var(--dim);
   font-size: 0.85rem;
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
@@ -51,10 +88,13 @@
   pointer-events: none;
 }
 
+#word:empty,
+#rules:empty {
+  display: none;
+}
+
 #rules {
-  position: fixed;
-  left: 16px;
-  top: calc(max(10px, env(safe-area-inset-top)) + 4rem);
+  grid-area: rules;
   margin: 0;
   color: var(--accent);
   font-size: 0.8rem;
@@ -106,7 +146,7 @@
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  bottom: calc(max(10px, env(safe-area-inset-bottom)) + 3.3rem);
+  bottom: max(10px, env(safe-area-inset-bottom));
   grid-template: repeat(2, 3.1rem) / repeat(3, 3.6rem);
   grid-template-areas: ". up ." "left down right";
   gap: 0.25rem;
@@ -140,9 +180,14 @@
   #pad {
     display: grid;
   }
-  #message {
-    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 10.4rem);
-  }
+}
+
+/* Messages sit in a slot under the board, above the pad: game.js places it
+   and keeps the board clear of it. */
+#message {
+  bottom: max(10px, env(safe-area-inset-bottom));
+  overflow: hidden;
+  font-size: 0.9rem;
 }
 
 /* The 3D scene in the page (vr.js, `?3d`), in place of the board. */
@@ -164,23 +209,24 @@
 .quest #pad button {
   font-size: 1.6rem;
 }
-.quest #message {
-  bottom: calc(max(10px, env(safe-area-inset-bottom)) + 12.6rem);
-}
 
 @media (max-width: 520px) {
+  #top {
+    grid-template-areas: "hud hud" "tools goal" "word goal" "rules goal";
+    column-gap: 0.5rem;
+  }
+  #top .hud h1 {
+    flex: 1 1 0;
+  }
   #word {
-    top: calc(max(10px, env(safe-area-inset-top)) + 3.9rem);
     font-size: 0.75rem;
   }
-  #goal-box {
-    top: calc(max(10px, env(safe-area-inset-top)) + 3.9rem);
+  #top .tools {
+    flex-wrap: wrap;
   }
-  #rules {
-    top: calc(max(10px, env(safe-area-inset-top)) + 5.1rem);
-  }
-  .tools button {
-    padding: 0.4rem 0.2rem;
+  #top .tools button {
+    flex: 0 1 auto;
+    padding: 0.4rem 0.55rem;
     font-size: 0.85rem;
   }
 }
@@ -581,15 +627,56 @@ button.big small {
   font-size: 2.2rem !important;
 }
 
-.won-card .stars span {
+/* Christmas lights (menu.js lights()): bulbs on a green wire, lit or dark. */
+.lights {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.28em;
+  padding-top: 0.12em;
+  background: linear-gradient(#1f7a43, #1f7a43) 0 0.12em / 100% 0.1em no-repeat;
+  vertical-align: middle;
+}
+.bulb {
   display: inline-block;
-  opacity: 0.35;
+  width: 0.55em;
+  height: 0.8em;
+  border-radius: 50% 50% 45% 45% / 40% 40% 60% 60%;
+  border-top: 0.16em solid #2a5a3a;
+  background: #4a5568;
+  opacity: 0.55;
+  vertical-align: middle;
+}
+.bulb.on {
+  opacity: 1;
+}
+.bulb.on[data-colour="a"] {
+  background: radial-gradient(circle at 40% 35%, #ffd0d5, #e23a4c 60%);
+  box-shadow: 0 0 0.5em rgb(226 58 76 / 85%);
+}
+.bulb.on[data-colour="c"] {
+  background: radial-gradient(circle at 40% 35%, #fff3c4, #f4b531 60%);
+  box-shadow: 0 0 0.5em rgb(244 181 49 / 85%);
+}
+.bulb.on[data-colour="g"] {
+  background: radial-gradient(circle at 40% 35%, #d2ffd9, #2fbf5b 60%);
+  box-shadow: 0 0 0.5em rgb(47 191 91 / 85%);
+}
+.door .mark .lights {
+  font-size: 0.85rem;
 }
 
-.won-card .stars span.got {
-  opacity: 0;
-  animation: star-in 0.45s cubic-bezier(0.2, 1.8, 0.4, 1) forwards;
-  text-shadow: 0 0 12px rgb(255 211 77 / 80%);
+.won-card .stars {
+  font-size: 2.4rem;
+  margin: 0.2rem 0 0.4rem;
+}
+.won-card .stars .bulb.on {
+  animation: star-in 0.45s cubic-bezier(0.2, 1.8, 0.4, 1) both;
+}
+.won-card .best {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.85rem;
+  color: var(--accent);
+  overflow-wrap: anywhere;
 }
 
 .won-card .actions {

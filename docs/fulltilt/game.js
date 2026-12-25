@@ -89,10 +89,14 @@ function loadRandom(seed, variant) {
   }, 20);
 }
 
+// The best way found to build a level so far, as its moves, if it's been built.
+const bestOf = () => (index >= 0 ? saved.data[index]?.best : null);
+
 function hud() {
   const n = moves.length;
-  $("stats").textContent = `moves ${n} · par ${level.def.par}`;
-  $("word").textContent = n ? word(moves) : "⟨⟩";
+  const best = bestOf();
+  $("stats").textContent = `moves ${n} · par ${level.def.par}${best ? ` · best ${best.length}` : ""}`;
+  $("word").textContent = n ? word(moves) : best ? `your best: ${word(best)}` : "⟨⟩";
   const done = built(level, state);
   $("goal-box").classList.toggle("done", Boolean(done));
   const pieces = state.polys.map((p) => (p.cells.length > 1 ? `${p.cells.length} presents stuck together` : `a ${NAMES[p.labels]}`));
@@ -152,7 +156,7 @@ function finish() {
   }
   if (a.glue) sparkleNewBonds(from, state);
   if (built(level, state)) return win();
-  checkStuck();
+  if (moves.length) say("");
   if (queued) {
     const next = queued;
     queued = null;
@@ -160,15 +164,17 @@ function finish() {
   }
 }
 
-// Once tiles stick wrong, there may be no way back: say so.
-function checkStuck() {
-  const at = state;
-  setTimeout(() => {
-    if (state !== at) return;
-    const { moves: way, exhausted } = solve(level, state, 40000);
-    if (!way && exhausted) say("Nothing can build the goal from here. Undo (Z) or restart (R).");
-    else if (moves.length) say("");
-  }, 30);
+// Once tiles stick wrong there may be no way back. Hint says so (nothing
+// else does): how many undos get back to a board the goal can still be
+// built from.
+function stuck() {
+  const gone = "Stuck: nothing can build the goal from here.";
+  for (let k = 1; k <= history.length; k++) {
+    const { moves: way, exhausted } = solve(level, history[history.length - k].state, 40000);
+    if (way) return `${gone} Undo ${k === 1 ? "once" : `${k} times`} (Z) to get back on track.`;
+    if (!exhausted) break;
+  }
+  return `${gone} Undo (Z) or restart (R).`;
 }
 
 // Sparkles on the bonds of every piece that's new since `before` (one made by
@@ -196,15 +202,21 @@ function win() {
   const n = moves.length;
   const earned = starsFor(n, level.def.par);
   const before = index >= 0 ? (saved.data[index]?.stars ?? 0) : 0;
+  // The best way found so far is kept, to beat next time.
+  let best = "";
   if (index >= 0) {
     const entry = (saved.data[index] ??= { stars: 0 });
     entry.stars = Math.max(entry.stars, earned);
+    const was = entry.best;
+    if (!was || n < was.length) entry.best = [...moves];
+    if (was && n < was.length) best = `A new best! It was ${was.length}: ${word(was)}.`;
+    else if (was) best = `Your best is ${was.length}: ${word(was)}.`;
     saved.save();
     report(`fulltilt-${index}`, n);
   }
   const extra = usedHint ? " (with a hint)" : "";
   const said = `: ${word(moves)}`;
-  setTimeout(() => menu.won(earned, `${n} moves${extra}${said}. Par is ${level.def.par}.`, { before, random: index < 0 }), 650);
+  setTimeout(() => menu.won(earned, `${n} moves${extra}${said}. Par is ${level.def.par}.`, { before, random: index < 0, best }), 650);
 }
 
 function undo() {
@@ -226,7 +238,7 @@ function hint() {
   const known = level.def.solution;
   const onPath = known && moves.length < known.length && moves.every((m, i) => m === known[i]);
   const { moves: way, exhausted } = onPath ? { moves: known.slice(moves.length) } : solve(level, state, 300000);
-  if (!way?.length) return say(exhausted ? "Nothing can build the goal from here. Undo (Z) or restart (R)." : "Too far to see from here.");
+  if (!way?.length) return say(exhausted ? stuck() : "Too far to see from here.");
   usedHint = true;
   const a = parseAction(way[0]);
   const left = `${way.length} move${way.length > 1 ? "s" : ""} to go from here.`;
@@ -251,13 +263,27 @@ function resize() {
   canvas.height = innerHeight * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (!level) return;
-  const touch = QUEST || matchMedia("(pointer: coarse)").matches;
+  // The board fits between what's up top and the message's slot, which sits
+  // above the pad when the pad shows: no text ever covers it.
   const narrow = innerWidth < 520;
-  const top = narrow ? 92 + 76 : 84;
-  const bottom = QUEST ? 270 : touch ? 230 : 124;
-  const side = narrow ? 12 : 140;
-  const cell = Math.max(8, Math.floor(Math.min((innerWidth - 2 * side) / level.w, (innerHeight - top - bottom) / level.h)));
-  size = { cell, ox: (innerWidth - cell * level.w) / 2, oy: top + (innerHeight - top - bottom - cell * level.h) / 2 };
+  const pad = $("pad");
+  const floor = getComputedStyle(pad).display === "none" ? innerHeight - 10 : pad.getBoundingClientRect().top - 8;
+  const slot = (narrow ? 4 : 3) * 19 + 16; // a few lines of message
+  const message = $("message");
+  message.style.bottom = `${innerHeight - floor}px`;
+  message.style.maxHeight = `${slot}px`;
+  const bottom = floor - slot - 8;
+  const side = narrow ? 12 : 40;
+  const fit = (top) => {
+    const cell = Math.max(8, Math.floor(Math.min((innerWidth - 2 * side) / level.w, (bottom - top) / level.h)));
+    return { cell, ox: (innerWidth - cell * level.w) / 2, oy: top + Math.max(0, bottom - top - cell * level.h) / 2 };
+  };
+  const above = [...$("top").children].filter((el) => el.id !== "goal-box");
+  const top = Math.max(...above.map((el) => el.getBoundingClientRect().bottom)) + 10;
+  size = fit(top);
+  // Below the wish list too, if the board would reach under it.
+  const goal = $("goal-box").getBoundingClientRect();
+  if (goal.height && goal.left < size.ox + size.cell * level.w + 8 && goal.bottom + 8 > size.oy) size = fit(Math.max(top, goal.bottom + 10));
 }
 
 function drawGoal() {
@@ -411,7 +437,8 @@ function draw(now) {
     }
     ctx.restore();
   }
-  // A hint's arrow, over the board's edge.
+  // A hint's arrow, on the wall at the board's edge (every board is walled
+  // round), so it's never under the text around the board.
   if (hinted && hinted !== GLUE && !anim) {
     const [hx, hy] = DIRS[hinted];
     const pulse = 0.55 + 0.45 * Math.sin(now / 180);
@@ -421,7 +448,7 @@ function draw(now) {
     ctx.font = `800 ${cell * 0.9}px system-ui, sans-serif`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    const [x, y] = [(w / 2 + hx * (w / 2 + 0.6)) * cell, (h / 2 + hy * (h / 2 + 0.6)) * cell];
+    const [x, y] = [(w / 2 + hx * (w / 2 - 0.5)) * cell, (h / 2 + hy * (h / 2 - 0.5)) * cell];
     ctx.strokeText(ARROW[hinted], x, y);
     ctx.fillText(ARROW[hinted], x, y);
   }
@@ -461,6 +488,21 @@ $("restart").addEventListener("click", restart);
 $("hint").addEventListener("click", hint);
 $("sound").addEventListener("click", () => setSound(!sound.on));
 blurButtons();
+// No zooming by accident (on iPhones, people zoomed in and then couldn't reach
+// Undo): Safari ignores the viewport's user-scalable=no, so stop pinches
+// here, and double taps off the buttons (style.css stops them on buttons).
+for (const type of ["gesturestart", "gesturechange"]) document.addEventListener(type, (e) => e.preventDefault(), { passive: false });
+document.addEventListener("touchmove", (e) => e.touches.length > 1 && e.preventDefault(), { passive: false });
+let lastTap = 0;
+document.addEventListener(
+  "touchend",
+  (e) => {
+    if (e.timeStamp - lastTap < 350 && !e.target.closest("button, select, a, input, summary, label")) e.preventDefault();
+    lastTap = e.timeStamp;
+  },
+  { passive: false },
+);
+document.fonts?.ready.then(() => level && resize());
 playWithPad({ connected: () => say("Controller ready: the D-pad tilts. 🎮") });
 // On a Quest: the tilt pad, and a thumbstick push tilts.
 if (QUEST) {

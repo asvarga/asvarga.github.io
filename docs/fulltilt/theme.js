@@ -31,10 +31,10 @@ const GINGER_DARK = "#7d4524";
 const ICING = "#fffaf2";
 const GUMDROPS = ["#e23a4c", "#2f9e5b", "#f4b531", "#3a83d6", "#c45ad6"];
 
-// A present seen from above: box, fold shadow, pattern, ribbon cross, and a
-// bow only if it's bowed (upper case: it sticks on touching). A plain one
-// (lower case, sticks when glued) has its ribbon tied flat. The goal's are
-// plain, since either kind will do.
+// A present seen from above: box, fold shadow, pattern, and, only if it's
+// bowed (upper case: it sticks on touching), a ribbon cross and a bow. A
+// plain one (lower case, sticks when glued) is bare paper, so the two kinds
+// are told apart at a glance. The goal's are plain, since either kind will do.
 export function drawPresent(c, cell, x, y, label, glow = false, wobble = 0) {
   if (label === "s") return drawCoal(c, cell, x, y);
   const bowed = "ABC".includes(label);
@@ -69,13 +69,14 @@ export function drawPresent(c, cell, x, y, label, glow = false, wobble = 0) {
   pattern(c, s, p);
   c.restore();
 
-  // Ribbon: a band each way, then where they cross a bow, or a flat knot.
-  const band = s * 0.17;
-  c.fillStyle = p.ribbon;
-  c.fillRect(s / 2 - band / 2, 0, band, s);
-  c.fillRect(0, s * 0.45 - band / 2, s, band);
-  if (bowed) bow(c, s / 2, s * 0.45, s, p);
-  else knot(c, s / 2, s * 0.45, s, p);
+  // Ribbon, on the bowed ones: a band each way, and a bow where they cross.
+  if (bowed) {
+    const band = s * 0.17;
+    c.fillStyle = p.ribbon;
+    c.fillRect(s / 2 - band / 2, 0, band, s);
+    c.fillRect(0, s * 0.45 - band / 2, s, band);
+    bow(c, s / 2, s * 0.45, s, p);
+  }
   if (p.pattern === "ask") ask(c, s / 2, s);
   if (glow) {
     c.strokeStyle = "#ffe27a";
@@ -150,15 +151,6 @@ function bow(c, x, y, s, p) {
   c.fillStyle = p.knot;
   c.beginPath();
   c.arc(x, y, l * 0.24, 0, Math.PI * 2);
-  c.fill();
-}
-
-// A plain present's ribbon, tied flat where the bands cross: no bow.
-function knot(c, x, y, s, p) {
-  const k = s * 0.09;
-  c.fillStyle = p.knot;
-  c.beginPath();
-  c.roundRect(x - k, y - k, 2 * k, 2 * k, k * 0.35);
   c.fill();
 }
 

@@ -34,8 +34,9 @@ function canvasTexture(w, h, paint) {
   return t;
 }
 
-// Every label's look: the top drawn by theme.js, sides of the same paper with
-// the ribbon running down them, and a 3D bow on the bowed ones.
+// Every label's look: the top drawn by theme.js, sides of the same paper (with
+// the ribbon running down them on the bowed ones), and a 3D bow on those.
+// Plain presents are bare paper, as on the page.
 function presentLooks() {
   const looks = {};
   for (const label of "abcABC") {
@@ -48,11 +49,12 @@ function presentLooks() {
       c.fillRect(0, 0, n, n);
       drawPresent(c, cell, -cell * 0.07, -cell * 0.07, label);
     });
+    const bowed = label === label.toUpperCase();
     const side = canvasTexture(128, 96, (c) => {
       c.fillStyle = p.paper;
       c.fillRect(0, 0, 128, 96);
       c.fillStyle = p.ribbon;
-      c.fillRect(64 - 11, 0, 22, 96);
+      if (bowed) c.fillRect(64 - 11, 0, 22, 96);
       const g = c.createLinearGradient(0, 60, 0, 96);
       g.addColorStop(0, "rgb(0 0 0 / 0%)");
       g.addColorStop(1, "rgb(0 0 0 / 28%)");
@@ -65,7 +67,7 @@ function presentLooks() {
       box: [sideM, sideM, topM, sideM, sideM, sideM],
       ribbon: new THREE.MeshLambertMaterial({ color: p.ribbon }),
       knot: new THREE.MeshLambertMaterial({ color: p.knot }),
-      bowed: label === label.toUpperCase(),
+      bowed,
     };
   }
   return looks;
@@ -482,7 +484,7 @@ function drawPanel(W, game) {
     text("stats"),
     text("word"),
     text("message"),
-    won && [text("cheer"), text("stars"), text("score"), $("next").hidden],
+    won && [text("cheer"), $("stars").dataset.lit, text("score"), text("best"), $("next").hidden],
     level?.goal.rows,
     level?.at,
     game.hinted,
@@ -558,11 +560,35 @@ function drawPanel(W, game) {
     c.fillStyle = "#ffd34d";
     c.font = font(76, 800);
     c.fillText(text("cheer"), CW / 2, 70);
-    c.font = font(96, 800);
-    c.fillText(text("stars"), CW / 2, 170);
+    // The lights won: three bulbs on a wire, lit or dark.
+    const lit = Number($("stars").dataset.lit) || 0;
+    c.strokeStyle = "#1f7a43";
+    c.lineWidth = 6;
+    c.beginPath();
+    c.moveTo(CW / 2 - 170, 178);
+    c.quadraticCurveTo(CW / 2, 205, CW / 2 + 170, 178);
+    c.stroke();
+    ["#e23a4c", "#f4b531", "#2fbf5b"].forEach((colour, k) => {
+      const x = CW / 2 + (k - 1) * 110;
+      c.fillStyle = "#2a5a3a";
+      c.fillRect(x - 12, 180, 24, 16);
+      c.save();
+      if (k < lit) {
+        c.shadowColor = colour;
+        c.shadowBlur = 40;
+      }
+      c.fillStyle = k < lit ? colour : "#4a5568";
+      c.beginPath();
+      c.ellipse(x, 230, 26, 38, 0, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+    });
     c.fillStyle = "#fffaf0";
     c.font = font(32, 500);
-    wrap(text("score"), CW / 2, 300, CW - 120, 42, 3);
+    const used = wrap(text("score"), CW / 2, 300, CW - 120, 40, 2);
+    c.fillStyle = "#ffd34d";
+    c.font = font(28, 600);
+    wrap(text("best"), CW / 2, 300 + used * 40 + 10, CW - 120, 36, 2);
     const items = $("next").hidden ? [["A", "play again"]] : [["A", "next door"], ["B", "again"]];
     c.font = font(38, 700);
     const width = items.reduce((n, [, what]) => n + 38 * 2.6 + c.measureText(what).width, 0);
