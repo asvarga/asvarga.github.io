@@ -11,5 +11,6 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
-      # Links resolve, every page shares the header/footer, feed and sitemap are fresh.
+      # Links resolve, every page shares the header/footer, feed and sitemap are fresh,
+      # every project and post has a share card.
       - run: python3 bin/check

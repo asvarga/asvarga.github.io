@@ -8,7 +8,8 @@ step), so this catches the ways hand edits drift:
   - internal links and images (href/src) that point at missing files;
   - pages whose header differs from the others (beyond which nav link is
     current) or whose footer differs;
-  - a stale blog feed or sitemap (fix with `bin/feeds`).
+  - a stale blog feed or sitemap (fix with `bin/feeds`);
+  - a project or post without a share card of its own (fix with `bin/cards`).
 Runs in CI before every publish.
 """
 import re
@@ -63,8 +64,13 @@ feeds = subprocess.run([sys.executable, str(ROOT / "bin/feeds"), "--check"], cap
 if feeds.returncode:
     problems.append(feeds.stdout.strip() or "feeds check failed")
 
+# 4. Every project and post has a share card.
+cards = subprocess.run([sys.executable, str(ROOT / "bin/cards"), "--check"], capture_output=True, text=True)
+if cards.returncode:
+    problems += cards.stdout.strip().splitlines() or [f"cards check failed: {cards.stderr.strip()}"]
+
 if problems:
     print(f"{len(problems)} problem(s):")
     print("\n".join("  " + p for p in problems))
     sys.exit(1)
-print(f"ok: {len(pages)} pages, links resolve, shared header/footer, feeds fresh")
+print(f"ok: {len(pages)} pages, links resolve, shared header/footer, feeds fresh, share cards set")

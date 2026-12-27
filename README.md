@@ -8,11 +8,15 @@ and no framework: what's committed is what's served.
 - Preview: `main` (serves `docs/` at http://127.0.0.1:8000, and fast-forwards
   to GitHub every 2 seconds while it runs; `MAIN_PULL_EVERY=0 main` to stop that)
 - Check: `check` (broken links, headers/footers that drifted apart, stale
-  feed, sitemap or search index; runs before every publish and on pull requests)
+  feed, sitemap or search index, missing share cards; runs before every publish and on pull requests)
 - Feed, sitemap and search index: `feeds` regenerates `docs/blog/feed.xml`,
   `docs/sitemap.xml` and `docs/search.json` after adding, renaming or editing
   pages. `search.json` lets other sites search this one: every post, project
   and note with its text, plus the projects that have no page here
+- Share cards: `cards` gives every project and post the title, summary and
+  picture that chat apps and social sites show for its link (`og:` tags), using
+  its picture from the home page's grid or the blog index. `check` fails if one
+  is missing
 - Dependencies: Dependabot opens weekly PRs for the GitHub Actions; the weekly
   "Update dependencies" workflow opens PRs for the cdnjs libraries the pages
   load (`bump-cdn`, also runnable by hand) and for `nix/flake.lock`
@@ -45,7 +49,16 @@ and no framework: what's committed is what's served.
 3. Give its blog-index entry a thumbnail: a ~640px-wide 3:2 image in
    `docs/files/thumbs/<slug>.jpg`.
 4. Point the neighbouring posts' Older/Newer links at it.
-5. Run `feeds` (updates the feed, sitemap and search index), then `check`.
+5. Run `cards` (adds the share card, from the thumbnail) and `feeds` (updates
+   the feed, sitemap and search index), then `check`. A copied post brings its
+   old `og:` tags along, so delete those first.
+
+## Adding a project
+
+Put its page in `docs/<project>/` and a card in the grid on `docs/index.html`,
+with a 640×400 picture in `docs/files/projects/`. Then run `cards`, `feeds` and
+`check`. Share cards can't use SVG: if a picture is one, put a `.png` of the
+same name beside it.
 
 Links that leave the site get `target="_blank" rel="noopener"`.
 
