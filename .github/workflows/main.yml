@@ -23,7 +23,8 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Check site
-        # Broken links, drifted headers/footers or a stale feed stop the publish.
+        # Broken links, drifted headers/footers, a stale feed or a missing share
+        # card stop the publish.
         run: python3 bin/check
 
       - name: Fetch latest SatSight web demo
@@ -38,6 +39,10 @@ jobs:
           tar -xzf /tmp/satsight-web.tar.gz -C docs/satsight
           # SatSight builds for its old address, /site/satsight/.
           sed -i "s#/site/satsight/#/satsight/#g" docs/satsight/index.html
+
+      - name: Give SatSight its share card
+        # Its page has only just arrived; every other card is already committed.
+        run: python3 bin/cards
 
       - name: Stamp build info
         # Read by the footer's ⓘ (assets/site.js): which commit, published when.

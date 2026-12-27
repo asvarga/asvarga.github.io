@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""bin/cards — give every project and post a social share card.
+
+A share card is the title, summary and picture that a chat app or social site
+shows for a link, read from the page's og:* and twitter:card tags.
+
+    cards            # add the tags to any project or post without its own card
+    cards --check    # exit 1 and list what's missing (used by bin/check)
+
+The picture is the one the site already shows for the page: its card in the
+home page's project grid, or its thumbnail in the blog index. A page below a
+project (/collision-trees/play/) uses the project's. Share cards can't be SVG,
+so an SVG picture needs a .png or .jpg of the same name beside it. A page that
+already names a picture of its own keeps it.
+
+Projects are the home page's cards that link to this site plus every other page
+in the sitemap that isn't a listing, post or note. SatSight's page is downloaded
+at publish time, so the Publish workflow runs this again once it's there.
+"""
+import html
+import re
+import struct
+import sys
+from importlib.machinery import SourceFileLoader
+from importlib.util import module_from_spec, spec_from_loader
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+loader = SourceFileLoader("feeds", str(Path(__file__).resolve().parent / "feeds"))
+feeds = module_from_spec(spec_from_loader("feeds", loader))
+loader.exec_module(feeds)
+DOCS, SITE, meta, strip_tags = feeds.DOCS, feeds.SITE, feeds.meta, feeds.strip_tags
+
+DEFAULT = f"{SITE}/files/og-default.png"  # the site's own card, not a page's
+SUFFIX = " · Alexander Varga"
+MIN_SIZE = (300, 157)  # the smallest picture X shows on a large card
+FETCHED = {"/satsight/"}  # not committed, so filled in but never checked
+
+
+def image_size(path):
+    """(width, height) of a PNG or JPEG, or None if it's neither."""
+    data = path.read_bytes()
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", data[16:24])
+    if data[:2] != b"\xff\xd8":
+        return None
+    i = 2
+    while i + 9 <= len(data) and data[i] == 0xFF:
+        marker, length = data[i + 1], struct.unpack(">H", data[i + 2 : i + 4])[0]
+        if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+            height, width = struct.unpack(">HH", data[i + 5 : i + 9])
+            return width, height
+        i += 2 + length
+    return None
+
+
+def project_cards():
+    """{path: (image, title, summary)} of the home page's cards for pages here."""
+    out = {}
+    for card in re.findall(r'<li class="card"[^>]*>(.*?)</li>', (DOCS / "index.html").read_text(), re.S):
+        link = re.search(r'<h3>.*?<a href="(/[^"]*)"[^>]*>(.*?)</a>', card, re.S)
+        if link:
+            img = re.search(r'<img src="([^"]+)"', card)
+            summary = re.search(r"<p>(.*?)</p>", card, re.S)
+            out[link.group(1)] = (img and img.group(1), strip_tags(link.group(2)), strip_tags(summary.group(1)) if summary else "")
+    return out
+
+
+def thumbs():
+    """{path: image} of the blog index's thumbnails."""
+    return dict(re.findall(r'<a class="thumb" href="([^"]+)"[^>]*><img src="([^"]+)"', (DOCS / "blog/index.html").read_text()))
+
+
+def targets():
+    """{path: (image, title, summary)} of every page that needs a share card."""
+    projects, posts = project_cards(), thumbs()
+    out = {p: card for p, card in projects.items() if p not in FETCHED or (DOCS / p.strip("/")).exists()}
+    for f in DOCS.glob("blog/[0-9][0-9][0-9][0-9]/*/*/*/index.html"):
+        path = f"/{f.parent.relative_to(DOCS)}/"
+        out[path] = (posts.get(path), "", "")
+    for url, _ in feeds.pages():
+        path = url.removeprefix(SITE)
+        if url in feeds.LISTINGS or path in out or path.split("/")[1] in feeds.KINDS:
+            continue
+        out[path] = (projects.get(f"/{path.split('/')[1]}/", (None,))[0], "", "")
+    return dict(sorted(out.items()))
+
+
+def raster(image):
+    """The PNG or JPEG to share for a site picture, or None."""
+    if not image:
+        return None
+    f = DOCS / image.lstrip("/")
+    for c in [f] if f.suffix != ".svg" else [f.with_suffix(".png"), f.with_suffix(".jpg")]:
+        if c.exists():
+            return c
+    return None
+
+
+def fill(page, path, image, title, summary):
+    """The page's html with whichever card tags it lacked."""
+    own = re.search(r"<title>(.*?)</title>", page, re.S)
+    own = html.unescape(own.group(1)).strip() if own else ""
+    title = meta(page, "og:title") or (own.removesuffix(SUFFIX) if own.endswith(SUFFIX) else title or own)
+    tags = {
+        "og:title": title,
+        "og:type": "article" if path.startswith("/blog/") else "website",
+        "og:url": SITE + path,
+        "og:site_name": "Alexander Varga",
+        "og:description": meta(page, "description") or summary,
+    }
+    picture = raster(image)
+    if picture and meta(page, "og:image") in ("", DEFAULT):
+        page = re.sub(r'[ \t]*<meta property="og:image(?::\w+)?" content="[^"]*"\s*/?>\n?', "", page)
+        tags["og:image"] = f"{SITE}/{picture.relative_to(DOCS)}"
+        size = image_size(picture)
+        if size:
+            tags["og:image:width"], tags["og:image:height"] = map(str, size)
+        tags["og:image:alt"] = title
+    tags["twitter:card"] = "summary_large_image"
+    # After the last card tag there is, or else after the title; in its style.
+    after = (re.findall(r'[ \t]*<meta (?:property="og:|name="twitter:)[^>]*>', page)
+             or re.findall(r"[ \t]*<title>.*?</title>", page, re.S))
+    if not after:
+        return page
+    indent = re.match(r"[ \t]*", after[-1]).group(0)
+    end = " />" if re.search(r"<meta [^>]* />", page) else ">"
+    new = "".join(
+        f'\n{indent}<meta {"name" if k.startswith("twitter:") else "property"}="{k}" content="{html.escape(v)}"{end}'
+        for k, v in tags.items()
+        if v and not meta(page, k)
+    )
+    return page.replace(after[-1], after[-1] + new, 1)
+
+
+def problems(page, path, image):
+    """What's wrong with the page's share card."""
+    out = [f"no {t}" for t in ("og:title", "og:description") if not meta(page, t)]
+    own = html.unescape((re.search(r"<title>(.*?)</title>", page, re.S) or ["", ""])[1]).strip()
+    if own.endswith(SUFFIX) and meta(page, "og:title") not in ("", own.removesuffix(SUFFIX)):
+        out.append(f"og:title should be {own.removesuffix(SUFFIX)!r}, like the page's <title>")
+    if meta(page, "og:url") != SITE + path:
+        out.append(f"og:url should be {SITE + path}")
+    if meta(page, "twitter:card") != "summary_large_image":
+        out.append("twitter:card should be summary_large_image")
+    url = meta(page, "og:image")
+    if url in ("", DEFAULT):
+        if raster(image):
+            return out + ["no picture of its own (run bin/cards)"]
+        if image:
+            return out + [f"no picture of its own: put a .png or .jpg beside {image}, then run bin/cards"]
+        where = "blog index" if path.startswith("/blog/") else "home page's project grid"
+        return out + [f"no picture of its own: add it with one to the {where}, then run bin/cards"]
+    f = DOCS / url.removeprefix(SITE + "/")
+    if not url.startswith(SITE + "/") or not f.is_file():
+        return out + [f"og:image isn't a file on this site: {url}"]
+    size = image_size(f)
+    if not size:
+        return out + [f"og:image must be a PNG or JPEG: {url}"]
+    if size[0] < MIN_SIZE[0] or size[1] < MIN_SIZE[1]:
+        out.append(f"og:image is {size[0]}x{size[1]}, smaller than {MIN_SIZE[0]}x{MIN_SIZE[1]}: {url}")
+    stated = meta(page, "og:image:width"), meta(page, "og:image:height")
+    if any(stated) and stated != tuple(map(str, size)):
+        out.append(f"og:image:width/height should be {size[0]} and {size[1]}")
+    return out
+
+
+def main():
+    check = "--check" in sys.argv[1:]
+    bad, pictures = [], {}
+    for path, (image, title, summary) in targets().items():
+        if check and path in FETCHED:
+            continue
+        f = DOCS / path.strip("/") / "index.html"
+        if not f.exists():
+            bad.append(f"{path}: no page")
+            continue
+        page = f.read_text()
+        if not check and problems(page, path, image):
+            filled = fill(page, path, image, title, summary)
+            if filled != page:
+                f.write_text(filled)
+                print("wrote", f.relative_to(DOCS.parent))
+                page = filled
+        bad += [f"{path.strip('/')}/index.html: share card: {p}" for p in problems(page, path, image)]
+        # A post started as a copy of another can keep the other's picture.
+        picture = meta(page, "og:image")
+        if path.startswith("/blog/") and picture not in ("", DEFAULT):
+            if picture in pictures:
+                bad.append(f"{path.strip('/')}/index.html: share card: same picture as {pictures[picture]}")
+            pictures[picture] = path
+    if bad:
+        print("\n".join(bad))
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
