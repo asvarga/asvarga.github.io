@@ -66,7 +66,7 @@ const SEED_COLORS = {
   honeycomb: ["#f6c85f", "#e0892b", "#ffe08a", "#b5651d", "#f2a93b", "#d9b36c", "#c8432f", "#fff1c1"],
 };
 export const PAPERS = {
-  night: { bg: "#16292c", bg2: "#0b1517", ink: "#f4f1e4", seed: "#f6c85f" },
+  night: { bg: "#150e2c", bg2: "#080512", ink: "#f3eeff", seed: "#ff85dc" },
   day: { bg: "#f6f1e3", bg2: "#e7dfca", ink: "#1d2a2c", seed: "#a8323a" },
   honeycomb: { bg: "#21160a", bg2: "#0c0804", ink: "#fff1c1", seed: "#f6c85f" },
 };

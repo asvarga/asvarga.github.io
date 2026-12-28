@@ -1,4 +1,15 @@
-/* Collision Trees' own: art/arcade.css has the rest. */
+/* Collision Trees' own: art/arcade.css has the rest. Neon tubes on a violet
+   night; render.js's night paper is the same violet. */
+
+:root {
+  color-scheme: dark;
+  --ink: #f3eeff;
+  --dim: #b9aed8;
+  --panel: rgb(25 17 50 / 88%);
+  --line: rgb(190 160 255 / 26%);
+  --accent: #ff85dc;
+  --night: #150e2c;
+}
 
 body.day {
   --night: #f3eee0;
@@ -223,4 +234,15 @@ textarea {
   #panel {
     max-height: 55%;
   }
+}
+
+#panel {
+  border-color: rgb(255 133 220 / 45%);
+  box-shadow: 0 0 22px rgb(255 90 210 / 18%);
+}
+
+#panel h1 {
+  font-family: "Chakra Petch", system-ui, sans-serif;
+  font-size: 1.3rem;
+  text-shadow: 0 0 12px rgb(255 90 210 / 70%);
 }
