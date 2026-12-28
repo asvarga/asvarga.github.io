@@ -118,13 +118,13 @@ function drawFigure() {
 
   // the seek's path, outlined as in the post
   const lit = el("g", { fill: "none", "stroke-linecap": "round", opacity: focus ? 0.35 : 1 }, svg);
-  for (const hop of path) el("path", { d: d(hop.from, hop.to), stroke: "#000", "stroke-width": thin * 2 + 5 }, lit);
+  for (const hop of path) el("path", { d: d(hop.from, hop.to), stroke: "var(--casing)", "stroke-width": thin * 2 + 5 }, lit);
   for (const hop of path) el("path", { d: d(hop.from, hop.to), stroke: COLOR[hop.kind], "stroke-width": thin * 2 + 1.5 }, lit);
 
   // what's in focus: a node's pointers, a push's walk, or the new head
   const hi = el("g", { fill: "none", "stroke-linecap": "round" }, svg);
   const glow = (a, b, k, dash) => {
-    el("path", { d: d(a, b), stroke: "#000", "stroke-width": 7 }, hi);
+    el("path", { d: d(a, b), stroke: "var(--casing)", "stroke-width": 7 }, hi);
     el("path", { d: d(a, b), stroke: COLOR[k], "stroke-width": 4, ...(dash ? { "stroke-dasharray": "6 5" } : {}) }, hi);
   };
   const ptrs = (i) => {
@@ -146,18 +146,18 @@ function drawFigure() {
   // nodes and the axis
   const dots = el("g", {}, svg);
   const r = state.n > 128 ? 1.6 : state.n > 64 ? 2.2 : 3;
-  for (let i = 1; i <= state.n; i++) el("circle", { cx: x(i), cy: y(i), r, fill: "#f4f1e4", opacity: 0.85 }, dots);
-  el("line", { x1: x(0), x2: x(state.n), y1: base + 6, y2: base + 6, stroke: "rgb(244 241 228 / 30%)" }, svg);
+  for (let i = 1; i <= state.n; i++) el("circle", { cx: x(i), cy: y(i), r, fill: "var(--ink)", opacity: 0.85 }, dots);
+  el("line", { x1: x(0), x2: x(state.n), y1: base + 6, y2: base + 6, stroke: "var(--ink)", "stroke-opacity": 0.3 }, svg);
   for (const t of ticks(state.n)) {
-    el("line", { x1: x(t), x2: x(t), y1: base + 6, y2: base + 10, stroke: "rgb(244 241 228 / 40%)" }, svg);
+    el("line", { x1: x(t), x2: x(t), y1: base + 6, y2: base + 10, stroke: "var(--ink)", "stroke-opacity": 0.4 }, svg);
     el("text", { x: x(t), y: base + 24, "text-anchor": "middle" }, svg).textContent = t;
   }
 
   // the head and the target
   const j = target();
-  el("circle", { cx: x(state.n), cy: y(state.n), r: r + 4, fill: "none", stroke: "#f4f1e4", "stroke-width": 2 }, svg);
+  el("circle", { cx: x(state.n), cy: y(state.n), r: r + 4, fill: "none", stroke: "var(--ink)", "stroke-width": 2 }, svg);
   el("circle", { cx: x(j), cy: y(j), r: r + 5, fill: "none", stroke: "var(--accent)", "stroke-width": 2.5 }, svg);
-  if (hover?.node) el("circle", { cx: x(hover.node), cy: y(hover.node), r: r + 4, fill: "none", stroke: "#fff", "stroke-dasharray": "3 3" }, svg);
+  if (hover?.node) el("circle", { cx: x(hover.node), cy: y(hover.node), r: r + 4, fill: "none", stroke: "var(--ink)", "stroke-dasharray": "3 3" }, svg);
 
   // Phibber, if he's hopping
   const frog = el("g", { id: "frog" }, svg);
@@ -258,7 +258,7 @@ function drawChart() {
   svg.replaceChildren();
   el("clipPath", { id: "plot" }, el("defs", {}, svg)).append(el("rect", { x: pad.l, y: pad.t, width: W - pad.l - pad.r, height: H - pad.t - pad.b }));
   for (let v = 0; v <= top; v += top > 20 ? 5 : 2) {
-    el("line", { x1: pad.l, x2: W - pad.r, y1: sy(v), y2: sy(v), stroke: "rgb(244 241 228 / 10%)" }, svg);
+    el("line", { x1: pad.l, x2: W - pad.r, y1: sy(v), y2: sy(v), stroke: "var(--ink)", "stroke-opacity": 0.12 }, svg);
     el("text", { x: pad.l - 6, y: sy(v) + 4, "text-anchor": "end" }, svg).textContent = v;
   }
   for (const t of ticks(n - 1)) el("text", { x: sx(t), y: H - 8, "text-anchor": "middle" }, svg).textContent = t;
@@ -270,7 +270,7 @@ function drawChart() {
   line(series.greedy, "var(--greedy)", state.mode === "greedy" ? 3 : 1.5);
   line(series.planned, "var(--planned)", state.mode === "planned" ? 3 : 1.5);
   line(series.optimal, "var(--optimal)", state.mode === "optimal" ? 3 : 1.5, { "stroke-dasharray": "6 3" });
-  line(Array.from({ length: n }, (_, i) => Math.log2(i + 1)), "rgb(244 241 228 / 45%)", 1, { "stroke-dasharray": "1 4" });
+  line(Array.from({ length: n }, (_, i) => Math.log2(i + 1)), "var(--ink)", 1, { "stroke-opacity": 0.5, "stroke-dasharray": "1 4" });
   el("line", { x1: sx(state.i), x2: sx(state.i), y1: pad.t, y2: H - pad.b, stroke: "var(--accent)", opacity: 0.6 }, svg);
   const v = SEEKS[state.mode](n, target()).length;
   el("circle", { cx: sx(state.i), cy: sy(Math.min(v, top)), r: 5, fill: "var(--accent)" }, svg);

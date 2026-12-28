@@ -1,16 +1,24 @@
-/* Fair Chess's own look; art/arcade.css has what every pond arcade game shares. */
+/* Fair Chess's own look; art/arcade.css has what every pond arcade game shares.
+   A chess club's back room: oxblood walls, a walnut and maple board, brass. */
 :root {
-  --light: #e9e2c9;
-  --dark: #6f9a83;
-  --white-req: #f6c85f;
-  --black-req: #ff7eb6;
+  color-scheme: dark;
+  --ink: #fbeed8;
+  --dim: #d6bfa3;
+  --panel: rgb(52 24 20 / 94%);
+  --line: rgb(236 196 128 / 28%);
+  --accent: #e8b850;
+  --night: #230d10;
+  --light: #f0d8ad;
+  --dark: #a56a3e;
+  --white-req: #1d6fd1;
+  --black-req: #c81d77;
   --stop: #ff5a4f;
   --held: #ff9f43;
   --size: min(92vw, calc(100vh - 11.5rem), 40rem);
 }
 
 body {
-  background: radial-gradient(circle at 50% 40%, #234044, var(--night) 70%);
+  background: radial-gradient(circle at 50% 40%, #6e272d, var(--night) 75%);
 }
 
 #stage {
@@ -19,7 +27,7 @@ body {
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: 0.4rem;
+  gap: 0.9rem;
   padding-top: 0.5rem;
 }
 
@@ -27,9 +35,9 @@ body {
   position: relative;
   width: var(--size);
   height: var(--size);
-  border-radius: 8px;
+  border-radius: 3px;
   overflow: hidden;
-  box-shadow: 0 10px 40px rgb(0 0 0 / 45%), 0 0 0 3px rgb(244 241 228 / 12%);
+  box-shadow: 0 0 0 1px #2a140a, 0 0 0 7px #5b3118, 0 0 0 9px #c9973d, 0 14px 40px rgb(0 0 0 / 55%);
   touch-action: manipulation;
   user-select: none;
 }
@@ -55,7 +63,7 @@ body {
   position: absolute;
   font-size: calc(var(--size) / 48);
   font-weight: 700;
-  color: rgb(30 50 45 / 55%);
+  color: rgb(60 28 8 / 75%);
   pointer-events: none;
 }
 
@@ -71,7 +79,7 @@ body {
 
 .sq.from {
   box-shadow: inset 0 0 0 calc(var(--size) / 120) var(--accent);
-  background-image: linear-gradient(rgb(246 200 95 / 35%), rgb(246 200 95 / 35%));
+  background-image: linear-gradient(rgb(255 214 60 / 45%), rgb(255 214 60 / 45%));
 }
 
 .sq.target::after {
@@ -79,13 +87,13 @@ body {
   position: absolute;
   inset: 37%;
   border-radius: 50%;
-  background: rgb(20 40 40 / 30%);
+  background: rgb(56 22 6 / 42%);
 }
 
 .sq.target.take::after {
   inset: 4%;
   background: none;
-  border: calc(var(--size) / 110) solid rgb(20 40 40 / 30%);
+  border: calc(var(--size) / 110) solid rgb(56 22 6 / 42%);
 }
 
 .sq.cursor {
@@ -95,7 +103,7 @@ body {
 }
 
 .sq.chosen {
-  background-image: linear-gradient(rgb(246 200 95 / 55%), rgb(246 200 95 / 55%));
+  background-image: linear-gradient(rgb(255 214 60 / 62%), rgb(255 214 60 / 62%));
 }
 
 #pieces {
@@ -369,4 +377,28 @@ body {
 #arrows text.stop,
 #arrows text.held {
   fill: #fff;
+}
+
+.hud h1,
+.card h2,
+#trace h2 {
+  font-family: "Playfair Display", ui-serif, Georgia, serif;
+}
+
+.hud h1 {
+  font-size: 1.25rem;
+}
+
+.card a {
+  color: var(--accent);
+}
+
+.overlay {
+  background: rgb(26 8 10 / 60%);
+}
+
+@media (max-width: 520px) {
+  #board {
+    box-shadow: 0 0 0 4px #5b3118, 0 0 0 5px #c9973d;
+  }
 }

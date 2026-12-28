@@ -60,6 +60,13 @@ with a 640×400 picture in `docs/files/projects/`. Then run `cards`, `feeds` and
 `check`. Share cards can't use SVG: if a picture is one, put a `.png` of the
 same name beside it.
 
+The playable projects share `art/arcade.css` (an identical copy in each, so don't
+edit one), and each has a look of its own in its `style.css`: colour tokens on
+`:root`, a display font, and a background. Rainbow Lists is a sky after rain,
+Transfinite Zippers denim and brass, Transfinite Lists mountains at dusk,
+Plotting on Ordinals graph paper and a boxwood ruler, Fair Chess a chess club,
+Sliding Circles a Bauhaus poster, Collision Trees neon, Full Tilt Christmas.
+
 Links that leave the site get `target="_blank" rel="noopener"`.
 
 Div Jumper (the footer's 🐸) stands on divs up to 800px wide, images, buttons
