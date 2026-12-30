@@ -1,0 +1,19 @@
+{
+  "name": "Full Tilt",
+  "short_name": "Full Tilt",
+  "description": "A Christmas tilt puzzle: tilt the board, every present slides as far as it can, and you build the wish list's shape by tilts alone.",
+  "id": "/fulltilt/",
+  "start_url": "/fulltilt/",
+  "scope": "/fulltilt/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0a1630",
+  "theme_color": "#0a1630",
+  "categories": ["games", "puzzle"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "ovr_package_name": "com.asvarga.fulltilt"
+}

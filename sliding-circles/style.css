@@ -1,0 +1,273 @@
+/* Sliding Circles' own: art/arcade.css has the rest. A Bauhaus poster in the
+   circles' own colours: navy, sea green, gold and coral on sand. */
+
+:root {
+  color-scheme: light;
+  --ink: #17264d;
+  --dim: #48536f;
+  --panel: #fffaf0;
+  --line: rgb(23 38 77 / 30%);
+  --accent: #b8341b;
+  --night: #f8ecd4;
+}
+
+html,
+body {
+  overflow: auto;
+}
+
+main {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: max(14px, env(safe-area-inset-top)) 16px 2rem;
+  line-height: 1.45;
+}
+
+h1 {
+  margin: 0.2rem 0 0.3rem;
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+
+.lede {
+  margin: 0 0 0.8rem;
+  color: var(--dim);
+  max-width: 56rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+code,
+input#radii {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.92em;
+}
+
+.setup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: end;
+  margin-bottom: 0.8rem;
+}
+
+.setup label {
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+
+.setup .radii {
+  flex: 1 1 22rem;
+}
+
+select,
+input#radii {
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.45rem 0.6rem;
+}
+
+input#radii,
+.setup select {
+  width: 100%;
+}
+
+select:focus-visible,
+input:focus-visible,
+canvas:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.error {
+  flex-basis: 100%;
+  margin: 0;
+  color: #a32012;
+}
+
+.stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.board {
+  position: relative;
+  flex: 1 1 26rem;
+  max-width: min(100%, calc(100vh - 7rem));
+  min-width: min(100%, 18rem);
+}
+
+canvas#cage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--line);
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.banner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--accent);
+  font-size: 1.4rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.side {
+  flex: 1 1 17rem;
+  max-width: 24rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.speed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  color: var(--dim);
+}
+
+.speed input {
+  accent-color: var(--accent);
+}
+
+.check {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  color: var(--dim);
+}
+
+.check input {
+  accent-color: var(--accent);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.8rem;
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.stats dt {
+  color: var(--dim);
+}
+
+.stats dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  margin: 0;
+  min-height: 2.9em;
+}
+
+.help {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+
+.help li + li {
+  margin-top: 0.25rem;
+}
+
+/* the poster */
+
+body {
+  background: var(--night);
+}
+
+h1 {
+  color: var(--ink);
+  font: 700 2.8rem/1 Jost, "Futura", "Century Gothic", system-ui, sans-serif;
+}
+
+.lede {
+  color: var(--ink);
+}
+
+button,
+select,
+input#radii,
+.stats {
+  border: 2px solid var(--ink);
+  border-radius: 0;
+}
+
+.controls button {
+  border-radius: 999px;
+  padding-inline: 0.9rem;
+}
+
+button.primary {
+  border-color: var(--accent);
+  color: #fff;
+}
+
+canvas#cage {
+  border-radius: 0;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.banner {
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+
+@media (min-width: 1100px) {
+  body {
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 13rem;
+    z-index: -1;
+    background:
+      radial-gradient(circle at calc(100% - 13.6rem) 8.6rem, #e46a58 2rem, transparent 2.06rem),
+      radial-gradient(circle at calc(100% - 15.6rem) 4.2rem, #deac54 2.8rem, transparent 2.86rem),
+      radial-gradient(circle at calc(100% - 5rem) 3rem, #243e70 7.8rem, transparent 7.86rem);
+  }
+  body {
+    background: none;
+  }
+  .lede {
+    max-width: 48rem;
+  }
+}
